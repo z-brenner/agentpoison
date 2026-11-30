@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>agentpoison: protect a PDF before you send it</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">agentpoison</p>
+        <h1>Protect a PDF before you send it</h1>
+        <p class="lede">
+          Makes a copy of your document that people can read and print as usual, but that
+          gives AI chat tools much less to work with. Your files stay on this computer.
+          Nothing is uploaded.
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="step1">
+        <h2 id="step1"><span class="num">1</span> Who is it from, and who is it going to?</h2>
+        <div class="fields">
+          <label>
+            Your name or firm
+            <input id="firm" type="text" autocomplete="organization" placeholder="Law Office of Jane Doe" />
+          </label>
+          <label>
+            Recipient
+            <input id="recipient" type="text" autocomplete="off" placeholder="Smith &amp; Jones LLP" />
+          </label>
+        </div>
+        <details>
+          <summary>More options</summary>
+          <label>
+            Sharpness
+            <select id="dpi">
+              <option value="150">Standard (smaller file)</option>
+              <option value="200" selected>Sharp (recommended)</option>
+              <option value="300">Very sharp (larger file)</option>
+            </select>
+          </label>
+          <label>
+            Notice wording
+            <textarea id="notice" rows="4"></textarea>
+            <span class="hint">
+              Keep <code>{firm}</code> and <code>{copy_id}</code> where you want your name and the
+              copy ID to appear. <button type="button" id="resetNotice" class="link">Restore the default wording</button>
+            </span>
+          </label>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="step2">
+        <h2 id="step2"><span class="num">2</span> Choose your PDF</h2>
+        <label id="drop" class="drop" for="file">
+          <strong>Drop PDF files here</strong>
+          <span>or click to choose them</span>
+          <input id="file" type="file" accept="application/pdf,.pdf" multiple />
+        </label>
+        <p class="hint">
+          Have a Word file? In Word, choose File, then Save As, then PDF, and bring that PDF here.
+        </p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <ul id="results" class="results"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="ledgerTitle">
+        <h2 id="ledgerTitle">Copies you have made</h2>
+        <p class="hint">
+          Every protected copy carries its own ID in the footer. If a copy turns up somewhere it
+          should not be, look up the ID here to see who it was sent to. This list is kept only in
+          this browser on this computer.
+        </p>
+        <div class="tablewrap">
+          <table id="ledger">
+            <thead>
+              <tr><th>Copy ID</th><th>Date</th><th>Recipient</th><th>File</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="ledgerEmpty" class="hint">No copies yet.</p>
+        <div class="row">
+          <button type="button" id="exportLedger" class="secondary">Save list as a spreadsheet</button>
+          <button type="button" id="clearLedger" class="link">Clear list</button>
+        </div>
+      </section>
+
+      <section class="card plain" aria-labelledby="limitsTitle">
+        <h2 id="limitsTitle">What this does and does not do</h2>
+        <ul class="limits">
+          <li>
+            <strong>It removes the text layer.</strong> Copy and paste, search, and any tool that
+            reads a PDF's text get only the notice in the footer.
+          </li>
+          <li>
+            <strong>It does not stop an AI that looks at the page as a picture.</strong> Claude
+            does this, and so does anyone who takes a screenshot. Those tools will see the notice,
+            but they can still read the page.
+          </li>
+          <li>
+            <strong>Search and screen readers stop working</strong> on the protected copy. Keep
+            your original for your own records.
+          </li>
+          <li>
+            <strong>The page is shrunk about four percent</strong> to make room for the notice, so
+            nothing in your document is covered.
+          </li>
+          <li>
+            <strong>Check the result before you send it.</strong> Open the protected copy and look
+            through every page.
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>
+          Runs entirely in your browser. The page is set to refuse connections to any other
+          server. Source: <span class="mono">github.com/z-brenner/agentpoison</span>
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

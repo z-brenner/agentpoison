@@ -1,0 +1,21 @@
+{
+  "name": "agentpoison",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser tool that prepares PDFs for sending so they are harder to feed into AI chat tools. Runs entirely on your own computer.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/copy-assets.mjs",
+    "dev": "npm run assets && vite",
+    "build": "npm run assets && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}
