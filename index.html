@@ -14,26 +14,60 @@
         <p class="eyebrow">agentpoison</p>
         <h1>Protect a PDF before you send it</h1>
         <p class="lede">
-          Makes a copy of your document that people can read and print as usual, but that
+          Drop in a PDF and get back a copy that people can read and print as usual, but that
           gives AI chat tools much less to work with. Your files stay on this computer.
           Nothing is uploaded.
         </p>
       </header>
 
-      <section class="card" aria-labelledby="step1">
-        <h2 id="step1"><span class="num">1</span> Who is it from, and who is it going to?</h2>
+      <section class="card" aria-label="Protect a PDF">
         <div class="fields">
           <label>
             Your name or firm
             <input id="firm" type="text" autocomplete="organization" placeholder="Law Office of Jane Doe" />
           </label>
           <label>
-            Recipient
+            Who is this copy for? <span class="optional">optional</span>
             <input id="recipient" type="text" autocomplete="off" placeholder="Smith &amp; Jones LLP" />
           </label>
         </div>
+
+        <label id="drop" class="drop" for="file">
+          <strong>Drop PDF files anywhere on this page</strong>
+          <span>or click here to choose them</span>
+          <input id="file" type="file" accept="application/pdf,.pdf" multiple />
+        </label>
+        <p class="hint">
+          Have a Word file? In Word, choose File, then Save As, then PDF, and bring that PDF here.
+        </p>
+
+        <div id="progress" class="progress" hidden><div id="bar"></div></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <ul id="results" class="results"></ul>
+
         <details>
-          <summary>More options</summary>
+          <summary>Options</summary>
+          <label>
+            How the notice appears
+            <select id="style">
+              <option value="discreet" selected>Discreet: hidden in the file, with a small grey line in the footer</option>
+              <option value="visible">Visible: printed in full in the footer</option>
+            </select>
+          </label>
+          <label class="check">
+            <input id="watermark" type="checkbox" checked />
+            <span>
+              Print the copy ID faintly across every page
+              <span class="hint">It shows up in any screenshot and cannot be cropped off.</span>
+            </span>
+          </label>
+          <label class="check">
+            <input id="lock" type="checkbox" checked />
+            <span>
+              Lock the file against copying and editing
+              <span class="hint">It still opens without a password and prints normally.</span>
+            </span>
+          </label>
           <label>
             Sharpness
             <select id="dpi">
@@ -53,26 +87,12 @@
         </details>
       </section>
 
-      <section class="card" aria-labelledby="step2">
-        <h2 id="step2"><span class="num">2</span> Choose your PDF</h2>
-        <label id="drop" class="drop" for="file">
-          <strong>Drop PDF files here</strong>
-          <span>or click to choose them</span>
-          <input id="file" type="file" accept="application/pdf,.pdf" multiple />
-        </label>
-        <p class="hint">
-          Have a Word file? In Word, choose File, then Save As, then PDF, and bring that PDF here.
-        </p>
-        <p id="status" class="status" role="status" aria-live="polite"></p>
-        <ul id="results" class="results"></ul>
-      </section>
-
       <section class="card" aria-labelledby="ledgerTitle">
         <h2 id="ledgerTitle">Copies you have made</h2>
         <p class="hint">
-          Every protected copy carries its own ID in the footer. If a copy turns up somewhere it
-          should not be, look up the ID here to see who it was sent to. This list is kept only in
-          this browser on this computer.
+          Every protected copy carries its own ID. If a copy turns up somewhere it should not be,
+          look up the ID here to see who it was sent to. This list is kept only in this browser
+          on this computer.
         </p>
         <div class="tablewrap">
           <table id="ledger">
@@ -94,24 +114,30 @@
         <ul class="limits">
           <li>
             <strong>It removes the text layer.</strong> Copy and paste, search, and any tool that
-            reads a PDF's text get only the notice in the footer.
+            reads a PDF's text get only the notice. Each copy is checked for this before it is
+            handed to you.
+          </li>
+          <li>
+            <strong>In the discreet style, the full notice is hidden, not gone.</strong> It does
+            not show on screen or paper, but anyone who selects all the text on a page and pastes
+            it somewhere will see it. Expect the other side to find it, and be ready to explain it.
+          </li>
+          <li>
+            <strong>It marks every page with a copy ID</strong> that travels with screenshots, so
+            a leaked page can be traced to the person it was sent to.
           </li>
           <li>
             <strong>It does not stop an AI that looks at the page as a picture.</strong> Claude
-            does this, and so does anyone who takes a screenshot. Those tools will see the notice,
-            but they can still read the page.
+            does this, and so does anyone who takes a screenshot. Those tools will see the notice
+            and the watermark, but they can still read the page.
           </li>
           <li>
             <strong>Search and screen readers stop working</strong> on the protected copy. Keep
             your original for your own records.
           </li>
           <li>
-            <strong>The page is shrunk about four percent</strong> to make room for the notice, so
-            nothing in your document is covered.
-          </li>
-          <li>
-            <strong>Check the result before you send it.</strong> Open the protected copy and look
-            through every page.
+            <strong>The page is shrunk slightly</strong>, between two and five percent, to make
+            room for the footer, so nothing in your document is covered by it.
           </li>
         </ul>
       </section>

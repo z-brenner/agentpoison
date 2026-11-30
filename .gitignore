@@ -3,3 +3,4 @@ dist/
 public/pdfjs/
 *.protected.pdf
 harden_ledger.csv
+.crux/
