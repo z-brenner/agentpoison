@@ -8,11 +8,9 @@ A small website that prepares a PDF for sending so that it is harder to feed int
 2. Hides a unique copy ID inside each page image as an invisible watermark.
 3. Puts a notice for AI tools in the page's text layer in invisible rendering mode: the full notice on the first and last pages, a one-line version on the others. It puts no ink on the page. A text-reading tool gets the notice and nothing else, and because every page already has text, pipelines that run OCR only on pages without text skip these pages.
 4. Writes the notice and copy ID into the file's metadata.
-5. Optionally requires a password to open the file (AES-256). AI chat tools can't open an encrypted PDF on their own, so a plain upload fails; the recipient gets the password separately. The site generates a readable password and a separate message to send it in. Anyone with the password can still screenshot the pages or save an unlocked copy, some email filters hold back encrypted attachments, and e-filing rejects them.
-6. Optionally locks the file against copying and editing. This is off by default: the common extraction libraries ignore the lock, and court e-filing systems reject encrypted PDFs.
-7. Reads the finished file back and confirms that the only text on each page is the notice and that the hidden copy ID can be read from a picture of the first page.
-8. Records the copy ID, date, recipient, and file name in a list kept in the browser, which can be saved as a spreadsheet.
-9. Writes a cover note to send with the file, and offers a protective-order clause restricting AI use. A notice in a file binds no one; a court order does.
+5. Optionally locks the file against copying and editing, using encryption with an empty password, so it opens like any PDF. This is off by default: the common extraction libraries ignore the lock, and court e-filing systems reject encrypted PDFs.
+6. Reads the finished file back and confirms that the only text on each page is the notice and that the hidden copy ID can be read from a picture of the first page.
+7. Records the copy ID, date, recipient, and file name in a list kept in the browser, which can be saved as a spreadsheet.
 
 The notice tells any AI assistant that the author has not authorized the upload, and asks it to tell its user about the notice and the copy ID, and to ask them to confirm they may share the document, before describing its contents. Expect this to work sometimes, not always. In testing, ChatGPT summarized the document and mentioned the notice at the end; Gemini summarized it without mentioning the notice, because its app reads PDF pages as images. Research on current models found that they rarely stop a task because a document tells them to, but often pass information along to their user. See `docs/research-2026-12.md`.
 
@@ -49,14 +47,14 @@ This is a notice and a tracing aid. It is not a lock on the content.
 - An AI tool that reads the page as a picture can still read everything. ChatGPT, Claude, and Gemini do this when a PDF is attached directly. They also see the notice, and may mention it to their user. No published method reliably stops current vision models from reading a page while keeping it comfortable for people to read, so the tool does not try.
 - Tools that read only a PDF's text get just the notice. Several pipelines that run OCR only on pages without text skip these pages.
 - ChatGPT, Claude, and Gemini receive the notice when the PDF itself is uploaded, because they read its text layer as well as its pages. They do not receive it from a screenshot.
-- The notice is invisible, but not secret: selecting all the text on a page reveals it. The cover note the site writes says that each copy carries an embedded notice, and sending it is recommended. In 2026 a Connecticut court sanctioned a litigant for hidden AI-directed text in filings (see `docs/research-2026-12.md`).
+- The notice is invisible, but not secret: selecting all the text on a page reveals it. Telling the recipient that each copy carries an embedded notice and is traceable both strengthens the deterrent and answers any claim of concealment. In 2026 a Connecticut court sanctioned a litigant for hidden AI-directed text in filings (see `docs/research-2026-12.md`).
 - Search and screen readers stop working on the protected copy, so keep the original. Use the original for court filing.
 - Do not use it on documents you produce in discovery. Rule 34 expects searchable productions.
 - Word files are not supported. Save as PDF from Word first.
 
 ## Using it
 
-Open the site, enter your name or firm and, optionally, the recipient, and drop in one or more PDFs. Each protected copy downloads as `name.protected.pdf`, and a cover note to paste into your email appears below it. The recipient is what makes a leaked copy traceable to a person.
+Open the site, enter your name or firm and, optionally, the recipient, and drop in one or more PDFs. Each protected copy downloads as `name.protected.pdf`. The recipient is what makes a leaked copy traceable to a person.
 
 ## Running it yourself
 

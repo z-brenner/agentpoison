@@ -29,42 +29,7 @@
             </label>
           </div>
 
-          <div class="password">
-            <label class="toggle">
-              <input id="usePassword" type="checkbox" />
-              <span>
-                Require a password to open
-                <small>AI tools can't open the file on their own. Send the password separately.</small>
-              </span>
-            </label>
-            <div id="passwordRow" class="password-row" hidden>
-              <input id="password" type="text" autocomplete="off" spellcheck="false" aria-label="Password" />
-              <button type="button" id="newPassword" class="button quiet">New password</button>
-            </div>
-          </div>
-
           <ul id="results" class="results" aria-live="polite"></ul>
-
-          <div id="note" class="note" hidden>
-            <div class="note-head">
-              <h2>Send this note with it</h2>
-              <button type="button" id="copyNote" class="button quiet">Copy note</button>
-            </div>
-            <p id="noteText"></p>
-            <div id="passwordNote" class="password-note" hidden>
-              <div class="note-head">
-                <h2>Send the password separately</h2>
-                <button type="button" id="copyPassword" class="button quiet">Copy message</button>
-              </div>
-              <p id="passwordText"></p>
-              <p class="fineprint">By text or a separate email. Don't use password-protected files for court filing: e-filing rejects them.</p>
-            </div>
-            <details class="clause">
-              <summary>Protective order clause for AI use</summary>
-              <p id="clauseText"></p>
-              <button type="button" id="copyClause" class="button quiet">Copy clause</button>
-            </details>
-          </div>
 
           <details class="settings">
             <summary>Settings</summary>
@@ -165,7 +130,6 @@
             <li>Each page becomes a picture, so copying, search and text extraction find nothing. Keep your original.</li>
             <li>The notice sits in the file as invisible text. Tools that read a PDF's text get only the notice.</li>
             <li>AI that looks at the page as a picture can still read it. ChatGPT, Claude and Gemini also receive the notice when the PDF itself is uploaded, but not from a screenshot.</li>
-            <li>With a password, a plain upload to an AI tool fails. Anyone with the password can still screenshot the pages or save an unlocked copy, and some email filters hold back password-protected files.</li>
             <li>The copy ID survives screenshots and crops of a few inches. Heavy compression or a photo at an angle can defeat it.</li>
             <li>Don't use this on documents you produce in discovery. They need to stay searchable.</li>
           </ul>
