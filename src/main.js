@@ -2,7 +2,8 @@ import '@fontsource/libre-caslon-display/400.css';
 import '@fontsource-variable/schibsted-grotesk/index.css';
 import './style.css';
 import { hardenPdf, traceFile, DEFAULT_NOTICE } from './harden.js';
-import { coverNote, PROTECTIVE_ORDER_CLAUSE } from './paperwork.js';
+import { coverNote, passwordMessage, PROTECTIVE_ORDER_CLAUSE } from './paperwork.js';
+import { newPassword } from './password.js';
 
 const $ = (id) => document.getElementById(id);
 const firm = $('firm');
@@ -15,6 +16,8 @@ const sheet = $('drop');
 const fileInput = $('file');
 const status = $('status');
 const results = $('results');
+const usePassword = $('usePassword');
+const password = $('password');
 
 // ---- small saved settings (this browser only) ------------------------------
 const store = {
@@ -45,6 +48,19 @@ notice.addEventListener('change', () => store.set('noticeWording', notice.value)
 watermark.addEventListener('change', () => store.set('watermark', watermark.checked));
 lock.addEventListener('change', () => store.set('lockFile', lock.checked));
 dpi.addEventListener('change', () => store.set('dpi', dpi.value));
+// The password setting is remembered; the password itself is not, so each
+// recipient gets a fresh one. A new recipient gets a new password.
+usePassword.checked = store.get('usePassword', false);
+password.value = newPassword();
+const showPassword = () => ($('passwordRow').hidden = !usePassword.checked);
+showPassword();
+usePassword.addEventListener('change', () => {
+  store.set('usePassword', usePassword.checked);
+  showPassword();
+});
+$('newPassword').addEventListener('click', () => (password.value = newPassword()));
+recipient.addEventListener('change', () => (password.value = newPassword()));
+
 $('resetNotice').addEventListener('click', () => {
   notice.value = DEFAULT_NOTICE;
   store.set('noticeWording', DEFAULT_NOTICE);
@@ -93,8 +109,8 @@ function download(bytes, name, type, { keep = false } = {}) {
 
 $('exportLedger').addEventListener('click', () => {
   const cell = (v) => `"${String(v).replaceAll('"', '""')}"`;
-  const rows = [['copy_id', 'date', 'recipient', 'source_file', 'output_file']];
-  for (const r of ledger) rows.push([r.copyId, r.date, r.recipient, r.file, r.output]);
+  const rows = [['copy_id', 'date', 'recipient', 'source_file', 'output_file', 'password']];
+  for (const r of ledger) rows.push([r.copyId, r.date, r.recipient, r.file, r.output, r.password ?? '']);
   download(rows.map((r) => r.map(cell).join(',')).join('\r\n'), 'protected_copies.csv', 'text/csv');
 });
 
@@ -153,6 +169,7 @@ function addResult(name, url, result) {
     el('span', 'result-name', name),
     el('span', 'result-meta', `${result.pages} page${result.pages === 1 ? '' : 's'}, copy ${result.copyId}`),
   );
+  if (result.password) text.append(el('span', 'result-password', `Password: ${result.password}`));
   if (!result.check.textOk) {
     text.append(el('span', 'result-warn', 'Could not confirm the result. Look it over before sending.'));
   } else if (result.check.markOk === false) {
@@ -179,6 +196,11 @@ async function handle(files) {
     say('The notice in Settings needs {copy_id} in it.', 'error');
     return;
   }
+  if (usePassword.checked && password.value.trim().length < 4) {
+    say('Choose a password of at least 4 characters, or click New password.', 'error');
+    password.focus();
+    return;
+  }
 
   // Read the form once, so edits made while files are processing cannot
   // change what gets written or logged for this batch.
@@ -189,6 +211,7 @@ async function handle(files) {
     dpi: Number(dpi.value),
     watermark: watermark.checked,
     lock: lock.checked,
+    password: usePassword.checked ? password.value.trim() : '',
   };
 
   busy = true;
@@ -220,7 +243,7 @@ async function handle(files) {
       });
       const outName = file.name.replace(/\.pdf$/i, '') + '.protected.pdf';
       const url = download(result.bytes, outName, 'application/pdf', { keep: true });
-      addResult(outName, url, result);
+      addResult(outName, url, { ...result, password: job.password });
       stamp(result, job.recipient);
       if (!result.check.textOk) unconfirmed++;
       ledger.push({
@@ -229,11 +252,12 @@ async function handle(files) {
         recipient: job.recipient || 'Not recorded',
         file: file.name,
         output: outName,
+        ...(job.password ? { password: job.password } : {}),
       });
       store.set('ledger', ledger);
       renderLedger();
       made++;
-      sentFiles.push(file.name);
+      sentFiles.push(outName);
     } catch (err) {
       failed.push(`${file.name}: ${err.message}`);
     }
@@ -256,7 +280,9 @@ fileInput.addEventListener('change', () => handle(fileInput.files));
 
 // ---- cover note and protective order clause -------------------------------
 function showNote(job, files) {
-  $('noteText').textContent = coverNote({ recipient: job.recipient, files });
+  $('noteText').textContent = coverNote({ recipient: job.recipient, files, password: job.password });
+  $('passwordNote').hidden = !job.password;
+  if (job.password) $('passwordText').textContent = passwordMessage({ files, password: job.password });
   $('clauseText').textContent = PROTECTIVE_ORDER_CLAUSE;
   $('note').hidden = false;
 }
@@ -276,6 +302,7 @@ function copyButton(button, source) {
 }
 copyButton($('copyNote'), 'noteText');
 copyButton($('copyClause'), 'clauseText');
+copyButton($('copyPassword'), 'passwordText');
 
 // ---- tracing ----------------------------------------------------------------
 const traceDrop = $('traceDrop');
@@ -288,7 +315,8 @@ async function trace(file) {
   traceStatus.className = 'status';
   traceStatus.textContent = `Looking for a copy ID in ${file.name}...`;
   try {
-    const found = await traceFile(file);
+    const known = [...new Set(ledger.map((r) => r.password).filter(Boolean))];
+    const found = await traceFile(file, known);
     if (!found.id) {
       traceStatus.className = 'status error';
       traceStatus.textContent =
