@@ -29,6 +29,25 @@ Each claim below is marked by how it was checked:
    - a protective-order clause restricting AI use, which courts are now granting
 5. **There is a way to keep the technical benefit of the invisible text layer without hiding anything** (section 2). Print the notice visibly as part of the page image, and lay the matching invisible text exactly over it. That is how every OCR'd scan is built, and it still makes several pipelines skip OCR.
 
+## Status
+
+Tier 1 was implemented after this report:
+
+- visible notice with a matching invisible text layer
+- new wording
+- neutral metadata
+- lock off by default
+- cover note and protective-order clause in the app
+- full notice on the first and last pages
+
+Item 4, the filing copy, was handled without a new output. With the lock off, the protected copy is no longer encrypted, so e-filing accepts it, and the sender's original is the searchable or editable copy. That kept the app to one download per file.
+
+Measured after the change **[tested]**:
+
+- pymupdf4llm's OCR check returns `needs_ocr: False` for the new file.
+- It returned `True` for the old file, whose visible footer was real text on top of a picture.
+- So the disclosed design is also stricter against that pipeline.
+
 ## 1. What a recipient's AI actually receives
 
 | Tool | What the model gets from our current file | Source |

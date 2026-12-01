@@ -5,18 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" href="data:," />
-    <title>agentpoison: protect a PDF before you send it</title>
+    <title>Protect a PDF before you send it</title>
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <main>
       <header>
-        <p class="eyebrow">agentpoison</p>
         <h1>Protect a PDF before you send it</h1>
         <p class="lede">
-          Drop in a PDF and get back a copy that people can read and print as usual, but that
-          gives AI chat tools much less to work with. Your files stay on this computer.
-          Nothing is uploaded.
+          Get back a copy that reads and prints normally, carries a notice against AI use, and can
+          be traced to its recipient. Nothing leaves this computer.
         </p>
       </header>
 
@@ -27,38 +25,45 @@
             <input id="firm" type="text" autocomplete="organization" placeholder="Law Office of Jane Doe" />
           </label>
           <label>
-            Who is this copy for? <span class="optional">optional</span>
+            Sending to <span class="optional">optional</span>
             <input id="recipient" type="text" autocomplete="off" placeholder="Smith &amp; Jones LLP" />
           </label>
         </div>
 
         <label id="drop" class="drop" for="file">
-          <strong>Drop PDF files anywhere on this page</strong>
-          <span>or click here to choose them</span>
+          <strong>Drop PDFs here</strong>
+          <span>or click to choose</span>
           <input id="file" type="file" accept="application/pdf,.pdf" multiple />
         </label>
-        <p class="hint">
-          Have a Word file? In Word, choose File, then Save As, then PDF, and bring that PDF here.
-        </p>
 
         <div id="progress" class="progress" hidden><div id="bar"></div></div>
         <p id="status" class="status" role="status" aria-live="polite"></p>
         <ul id="results" class="results"></ul>
 
+        <div id="note" class="note" hidden>
+          <div class="notehead">
+            <strong>Cover note to send with it</strong>
+            <button type="button" id="copyNote" class="secondary">Copy</button>
+          </div>
+          <p id="noteText"></p>
+          <details>
+            <summary>Protective order clause</summary>
+            <p id="clauseText"></p>
+            <button type="button" id="copyClause" class="secondary">Copy clause</button>
+          </details>
+        </div>
+
         <details>
           <summary>Options</summary>
           <label class="check">
             <input id="watermark" type="checkbox" checked />
-            <span>
-              Hide the copy ID inside every page
-              <span class="hint">An invisible mark that lets a screenshot be traced, even a partial one.</span>
-            </span>
+            <span>Hide the copy ID inside every page</span>
           </label>
           <label class="check">
-            <input id="lock" type="checkbox" checked />
+            <input id="lock" type="checkbox" />
             <span>
-              Lock the file against copying and editing
-              <span class="hint">It still opens without a password and prints normally.</span>
+              Lock against copying and editing
+              <span class="hint">Off by default: it stops few tools, and court e-filing rejects locked PDFs.</span>
             </span>
           </label>
           <label>
@@ -71,94 +76,50 @@
           </label>
           <label>
             Notice wording
-            <textarea id="notice" rows="4"></textarea>
+            <textarea id="notice" rows="5"></textarea>
             <span class="hint">
-              Keep <code>{firm}</code> and <code>{copy_id}</code> where you want your name and the
-              copy ID to appear. <button type="button" id="resetNotice" class="link">Restore the default wording</button>
+              <code>{firm}</code>, <code>{recipient}</code> and <code>{copy_id}</code> are filled in for you.
+              <button type="button" id="resetNotice" class="link">Restore default</button>
             </span>
           </label>
         </details>
       </section>
 
-      <section class="card" aria-labelledby="ledgerTitle">
-        <h2 id="ledgerTitle">Copies you have made</h2>
-        <p class="hint">
-          Every protected copy carries its own ID. If a copy turns up somewhere it should not be,
-          look up the ID here to see who it was sent to. This list is kept only in this browser
-          on this computer.
-        </p>
+      <section class="card" aria-labelledby="copiesTitle">
+        <h2 id="copiesTitle">Your copies</h2>
+        <label id="traceDrop" class="drop small" for="traceFile">
+          <strong>Found a copy somewhere? Drop the PDF or a screenshot here</strong>
+          <span>to see who it was sent to</span>
+          <input id="traceFile" type="file" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" />
+        </label>
+        <p id="traceStatus" class="status" role="status" aria-live="polite"></p>
         <div class="tablewrap">
           <table id="ledger">
             <thead>
-              <tr><th>Copy ID</th><th>Date</th><th>Recipient</th><th>File</th></tr>
+              <tr><th>Copy ID</th><th>Date</th><th>Sent to</th><th>File</th></tr>
             </thead>
             <tbody></tbody>
           </table>
         </div>
-        <p id="ledgerEmpty" class="hint">No copies yet.</p>
+        <p id="ledgerEmpty" class="hint">None yet. This list is kept only in this browser.</p>
         <div class="row">
-          <button type="button" id="exportLedger" class="secondary">Save list as a spreadsheet</button>
+          <button type="button" id="exportLedger" class="secondary">Save as spreadsheet</button>
           <button type="button" id="clearLedger" class="link">Clear list</button>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="traceTitle">
-        <h2 id="traceTitle">Trace a copy</h2>
-        <p class="hint">
-          Found one of your documents where it should not be? Drop the PDF or a screenshot into
-          this box to read its hidden copy ID. A screenshot of part of a page works, as long as
-          it shows a few inches of it.
-        </p>
-        <label id="traceDrop" class="drop small" for="traceFile">
-          <strong>Drop a PDF or a screenshot here</strong>
-          <span>or click to choose one</span>
-          <input id="traceFile" type="file" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" />
-        </label>
-        <p id="traceStatus" class="status" role="status" aria-live="polite"></p>
-      </section>
-
-      <section class="card plain" aria-labelledby="limitsTitle">
-        <h2 id="limitsTitle">What this does and does not do</h2>
+      <details class="about">
+        <summary>What this does and does not do</summary>
         <ul class="limits">
-          <li>
-            <strong>It removes the text layer.</strong> Copy and paste, search, and any tool that
-            reads a PDF's text get only the notice. Each copy is checked for this before it is
-            handed to you.
-          </li>
-          <li>
-            <strong>The notice is hidden, not gone.</strong> It sits at the start and end of every
-            page's text. It does not show on screen or paper,
-            but anyone who selects all the text on a page and pastes it somewhere will see it.
-            Expect the other side to find it, and be ready to explain it.
-          </li>
-          <li>
-            <strong>It hides a copy ID inside every page.</strong> The mark cannot be seen, and it
-            survives screenshots, resizing, and cropping down to a few inches of the page. Heavy
-            JPEG compression of a small or scanned page can erase it, a photo taken at an angle
-            cannot be read, and someone who knows how it works can remove it.
-          </li>
-          <li>
-            <strong>It does not stop an AI that looks at the page as a picture.</strong> Claude
-            does this, and so does anyone who takes a screenshot. Those tools receive the hidden
-            notice, but they can still read the page.
-          </li>
-          <li>
-            <strong>Search and screen readers stop working</strong> on the protected copy. Keep
-            your original for your own records.
-          </li>
-          <li>
-            <strong>The page is shrunk about two percent</strong> to make room for a small grey
-            line at the bottom, so nothing in your document is covered by it.
-          </li>
+          <li>Text-reading AI tools get only the notice. Copy, paste and search stop working, so keep your original.</li>
+          <li>AI that looks at the page as a picture (ChatGPT, Claude, Gemini) can still read it. It sees the notice too, and may mention it to its user.</li>
+          <li>The notice is printed on every page. Nothing in the file is hidden from people.</li>
+          <li>The hidden copy ID survives screenshots and crops of a few inches. Heavy compression, photos at an angle, and someone who knows the method can defeat it.</li>
+          <li>Don't use this on documents you produce in discovery: they must stay searchable.</li>
         </ul>
-      </section>
+      </details>
 
-      <footer>
-        <p>
-          Runs entirely in your browser. The page is set to refuse connections to any other
-          server. Source: <span class="mono">github.com/z-brenner/agentpoison</span>
-        </p>
-      </footer>
+      <footer>Runs entirely in your browser and refuses connections to other servers.</footer>
     </main>
     <script type="module" src="./src/main.js"></script>
   </body>

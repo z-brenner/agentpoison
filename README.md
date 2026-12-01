@@ -6,12 +6,14 @@ A small website that prepares a PDF for sending so that it is harder to feed int
 
 1. Draws every page to an image, which removes the text layer. Copy and paste, search, and text extraction find nothing from the original.
 2. Hides a unique copy ID inside each page image as an invisible watermark.
-3. Places each image on a new page of the same size, shrunk about two percent to leave a thin band at the bottom.
-4. Puts the full notice at the start and end of the page's text layer in invisible rendering mode. It puts no ink on the page, but it is the first and last thing a text-reading tool receives. A short grey line with the copy ID is printed in the band.
-5. Writes the notice and copy ID into the file's metadata.
-6. Locks the file with AES-256 owner-password encryption. It opens without a password and prints normally, but copying and editing are switched off.
-7. Reads the finished file back and confirms that the only text in it is the notice and that the hidden copy ID can be read from a picture of the first page.
-8. Records the copy ID, date, recipient, and file name in a list kept in the browser, which can be saved as a spreadsheet.
+3. Prints a notice in a band at the bottom of each page: the full notice on the first and last pages, a one-line version on the others. It is drawn as part of a picture, and the same words are laid exactly over it as an invisible text layer, the way a scanned and OCR'd PDF is built. A text-reading tool gets the notice and nothing else, and nothing in the file is hidden from a person.
+4. Writes the notice and copy ID into the file's metadata.
+5. Optionally locks the file against copying and editing. This is off by default: the common extraction libraries ignore the lock, and court e-filing systems reject encrypted PDFs.
+6. Reads the finished file back and confirms that the only text on each page is the notice printed there and that the hidden copy ID can be read from a picture of the first page.
+7. Records the copy ID, date, recipient, and file name in a list kept in the browser, which can be saved as a spreadsheet.
+8. Writes a cover note to send with the file, and offers a protective-order clause restricting AI use. A notice in a file binds no one; a court order does.
+
+The notice is a statement plus one request: it tells any AI assistant that the author has not authorized the upload and asks it to tell its user about the notice and the copy ID. Research on current models found that they mostly ignore embedded instructions to stop work, but often pass along information to their user. See `docs/research-2026-12.md`.
 
 ## The hidden copy ID
 
@@ -41,19 +43,17 @@ Limits:
 
 ## What it does not do
 
-This is a speed bump, a notice, and a tracing aid. It is not a lock on the content.
+This is a notice and a tracing aid. It is not a lock on the content.
 
-- An AI tool that reads the page as a picture can still read everything. Claude does this with PDFs. Anyone can also take a screenshot. Those tools receive the hidden notice but do not perceive the watermark.
-- Tools that read only a PDF's text get just the notice. OpenAI's help pages say consumer ChatGPT plans read PDF text only, but this has not been tested against ChatGPT.
-- The notice asks an AI tool to stop. Published tests of hidden instructions in PDFs show the effect varies widely by model and is weakest on the newest ones, and a user can always tell the tool to carry on.
-- No published method reliably stops current vision models from reading a page while keeping it comfortable for people to read, so the tool does not try to distort the page.
-- The notice is hidden, not gone. Selecting all the text on a page and pasting it reveals it. A lawyer sending such a file to opposing counsel should expect it to be found and should be comfortable explaining it.
-- Search and screen readers stop working on the protected copy, so keep the original.
+- An AI tool that reads the page as a picture can still read everything. ChatGPT, Claude, and Gemini do this when a PDF is attached directly. They also see the notice, and may mention it to their user. No published method reliably stops current vision models from reading a page while keeping it comfortable for people to read, so the tool does not try.
+- Tools that read only a PDF's text get just the notice. Several pipelines that run OCR only on pages without text skip these pages.
+- Search and screen readers stop working on the protected copy, so keep the original. Use the original for court filing.
+- Do not use it on documents you produce in discovery. Rule 34 expects searchable productions.
 - Word files are not supported. Save as PDF from Word first.
 
 ## Using it
 
-Open the site, enter your name or firm and the recipient, and drop in one or more PDFs. The recipient is optional but is what makes a leaked copy traceable. Each protected copy downloads as `name.protected.pdf`, with a preview and the result of the automatic check shown on the page.
+Open the site, enter your name or firm and, optionally, the recipient, and drop in one or more PDFs. Each protected copy downloads as `name.protected.pdf`, and a cover note to paste into your email appears below it. The recipient is what makes a leaked copy traceable to a person.
 
 ## Running it yourself
 
@@ -72,7 +72,7 @@ The workflow in `.github/workflows/pages.yml` builds and publishes the site on e
 
 ## Command-line version
 
-`tools/harden.py` is the original Python script. It converts text to vector outlines instead of images, and accepts Word files if LibreOffice is installed.
+`tools/harden.py` is the original Python script. It converts text to vector outlines instead of images, prints the notice in the footer with a matching invisible text layer, and accepts Word files if LibreOffice is installed. Add `--lock` to switch off copying and editing.
 
 ```
 pip install pymupdf
