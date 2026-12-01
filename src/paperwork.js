@@ -9,8 +9,8 @@ export function coverNote({ recipient, files }) {
   const what = files.length ? list(files) : 'the enclosed documents';
   const to = recipient ? ` to ${recipient}` : '';
   return (
-    `Enclosed ${files.length > 1 ? 'are' : 'is'} ${what}. Each copy sent${to} carries a ` +
-    'printed notice and an embedded copy identifier so that unauthorized redistribution can be ' +
+    `Enclosed ${files.length > 1 ? 'are' : 'is'} ${what}. Each copy sent${to} carries an ` +
+    'embedded notice and copy identifier so that unauthorized redistribution can be ' +
     'traced. An editable copy is available on request. We do not consent to these materials being uploaded ' +
     'to any publicly available or consumer generative AI service that retains, trains on, or ' +
     'discloses inputs. We propose adding an AI-use provision to the stipulated protective order ' +

@@ -4,95 +4,123 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
     <title>Protect a PDF before you send it</title>
-    <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
-    <main>
-      <header>
-        <h1>Protect a PDF before you send it</h1>
-        <p class="lede">
-          Get back a copy that reads and prints normally, carries a notice against AI use, and can
-          be traced to its recipient. Nothing leaves this computer.
-        </p>
-      </header>
+    <main class="shell">
+      <section class="desk" aria-label="Protect a PDF">
+        <div class="intro">
+          <img class="logo" src="./logo.svg" alt="" width="44" height="44" />
+          <h1>Protect a PDF before it leaves your desk.</h1>
+          <p class="lede">
+            Your copy looks and prints the same. Inside, it tells AI tools you haven't authorized
+            them, and carries an ID that traces it back to whoever you sent it to.
+          </p>
 
-      <section class="card" aria-label="Protect a PDF">
-        <div class="fields">
-          <label>
-            Your name or firm
-            <input id="firm" type="text" autocomplete="organization" placeholder="Law Office of Jane Doe" />
-          </label>
-          <label>
-            Sending to <span class="optional">optional</span>
-            <input id="recipient" type="text" autocomplete="off" placeholder="Smith &amp; Jones LLP" />
-          </label>
-        </div>
-
-        <label id="drop" class="drop" for="file">
-          <strong>Drop PDFs here</strong>
-          <span>or click to choose</span>
-          <input id="file" type="file" accept="application/pdf,.pdf" multiple />
-        </label>
-
-        <div id="progress" class="progress" hidden><div id="bar"></div></div>
-        <p id="status" class="status" role="status" aria-live="polite"></p>
-        <ul id="results" class="results"></ul>
-
-        <div id="note" class="note" hidden>
-          <div class="notehead">
-            <strong>Cover note to send with it</strong>
-            <button type="button" id="copyNote" class="secondary">Copy</button>
+          <div class="fields">
+            <label class="field">
+              <span>Your name or firm</span>
+              <input id="firm" type="text" autocomplete="organization" placeholder="Law Office of Jane Doe" />
+            </label>
+            <label class="field">
+              <span>Sending to <em>optional</em></span>
+              <input id="recipient" type="text" autocomplete="off" placeholder="Smith &amp; Jones LLP" />
+            </label>
           </div>
-          <p id="noteText"></p>
-          <details>
-            <summary>Protective order clause</summary>
-            <p id="clauseText"></p>
-            <button type="button" id="copyClause" class="secondary">Copy clause</button>
+
+          <ul id="results" class="results" aria-live="polite"></ul>
+
+          <div id="note" class="note" hidden>
+            <div class="note-head">
+              <h2>Send this note with it</h2>
+              <button type="button" id="copyNote" class="button quiet">Copy note</button>
+            </div>
+            <p id="noteText"></p>
+            <details class="clause">
+              <summary>Protective order clause for AI use</summary>
+              <p id="clauseText"></p>
+              <button type="button" id="copyClause" class="button quiet">Copy clause</button>
+            </details>
+          </div>
+
+          <details class="settings">
+            <summary>Settings</summary>
+            <div class="settings-body">
+              <label class="toggle">
+                <input id="watermark" type="checkbox" checked />
+                <span>Hide the copy ID inside every page</span>
+              </label>
+              <label class="toggle">
+                <input id="lock" type="checkbox" />
+                <span>Lock against copying and editing <small>Court e-filing rejects locked PDFs.</small></span>
+              </label>
+              <label class="field">
+                <span>Sharpness</span>
+                <select id="dpi">
+                  <option value="150">Standard, smaller file</option>
+                  <option value="200" selected>Sharp</option>
+                  <option value="300">Very sharp, larger file</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Notice for AI tools</span>
+                <textarea id="notice" rows="6"></textarea>
+              </label>
+              <p class="fineprint">
+                <code>{firm}</code>, <code>{recipient}</code> and <code>{copy_id}</code> are filled in for you.
+                <button type="button" id="resetNotice" class="textbutton">Restore the default</button>
+              </p>
+            </div>
           </details>
         </div>
 
-        <details>
-          <summary>Options</summary>
-          <label class="check">
-            <input id="watermark" type="checkbox" checked />
-            <span>Hide the copy ID inside every page</span>
-          </label>
-          <label class="check">
-            <input id="lock" type="checkbox" />
-            <span>
-              Lock against copying and editing
-              <span class="hint">Off by default: it stops few tools, and court e-filing rejects locked PDFs.</span>
+        <div class="sheet-wrap">
+          <label id="drop" class="sheet" for="file" data-state="empty">
+            <input id="file" type="file" accept="application/pdf,.pdf" multiple />
+
+            <span class="sheet-empty">
+              <svg class="sheet-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M14 6h14l10 10v26H14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M28 6v10h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M26 36V22m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <strong>Drop a PDF here</strong>
+              <span>or click to choose one. Several at once is fine.</span>
+            </span>
+
+            <span class="sheet-working" aria-hidden="true">
+              <span class="scan" id="scan"></span>
+              <strong id="workingName"></strong>
+              <span id="workingPage"></span>
+            </span>
+
+            <span class="sheet-done">
+              <img id="preview" alt="" />
+              <span class="stamp" id="stamp">
+                <span class="stamp-title">Protected</span>
+                <span class="stamp-id" id="stampId"></span>
+                <span class="stamp-to" id="stampTo"></span>
+              </span>
             </span>
           </label>
-          <label>
-            Sharpness
-            <select id="dpi">
-              <option value="150">Standard (smaller file)</option>
-              <option value="200" selected>Sharp (recommended)</option>
-              <option value="300">Very sharp (larger file)</option>
-            </select>
-          </label>
-          <label>
-            Notice wording
-            <textarea id="notice" rows="5"></textarea>
-            <span class="hint">
-              <code>{firm}</code>, <code>{recipient}</code> and <code>{copy_id}</code> are filled in for you.
-              <button type="button" id="resetNotice" class="link">Restore default</button>
-            </span>
-          </label>
-        </details>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
       </section>
 
-      <section class="card" aria-labelledby="copiesTitle">
-        <h2 id="copiesTitle">Your copies</h2>
-        <label id="traceDrop" class="drop small" for="traceFile">
-          <strong>Found a copy somewhere? Drop the PDF or a screenshot here</strong>
-          <span>to see who it was sent to</span>
+      <section class="register" aria-labelledby="registerTitle">
+        <div class="register-head">
+          <h2 id="registerTitle">Your copies</h2>
+          <p>Kept only in this browser.</p>
+        </div>
+
+        <label id="traceDrop" class="trace" for="traceFile">
           <input id="traceFile" type="file" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" />
+          <strong>Found one of your copies somewhere?</strong>
+          <span>Drop the PDF or a screenshot here to see who it went to.</span>
         </label>
         <p id="traceStatus" class="status" role="status" aria-live="polite"></p>
+
         <div class="tablewrap">
           <table id="ledger">
             <thead>
@@ -101,25 +129,26 @@
             <tbody></tbody>
           </table>
         </div>
-        <p id="ledgerEmpty" class="hint">None yet. This list is kept only in this browser.</p>
-        <div class="row">
-          <button type="button" id="exportLedger" class="secondary">Save as spreadsheet</button>
-          <button type="button" id="clearLedger" class="link">Clear list</button>
+        <p id="ledgerEmpty" class="empty">Copies you protect will be listed here, so you can look one up later.</p>
+        <div class="register-actions">
+          <button type="button" id="exportLedger" class="button quiet">Save as spreadsheet</button>
+          <button type="button" id="clearLedger" class="textbutton">Clear list</button>
         </div>
       </section>
 
-      <details class="about">
-        <summary>What this does and does not do</summary>
-        <ul class="limits">
-          <li>Text-reading AI tools get only the notice. Copy, paste and search stop working, so keep your original.</li>
-          <li>AI that looks at the page as a picture (ChatGPT, Claude, Gemini) can still read it. It sees the notice too, and may mention it to its user.</li>
-          <li>The notice is printed on every page. Nothing in the file is hidden from people.</li>
-          <li>The hidden copy ID survives screenshots and crops of a few inches. Heavy compression, photos at an angle, and someone who knows the method can defeat it.</li>
-          <li>Don't use this on documents you produce in discovery: they must stay searchable.</li>
-        </ul>
-      </details>
-
-      <footer>Runs entirely in your browser and refuses connections to other servers.</footer>
+      <footer class="foot">
+        <details>
+          <summary>What this does, and what it can't do</summary>
+          <ul>
+            <li>Each page becomes a picture, so copying, search and text extraction find nothing. Keep your original.</li>
+            <li>The notice sits in the file as invisible text. Tools that read a PDF's text get only the notice.</li>
+            <li>AI that looks at the page as a picture can still read it. ChatGPT, Claude and Gemini also receive the notice when the PDF itself is uploaded, but not from a screenshot.</li>
+            <li>The copy ID survives screenshots and crops of a few inches. Heavy compression or a photo at an angle can defeat it.</li>
+            <li>Don't use this on documents you produce in discovery. They need to stay searchable.</li>
+          </ul>
+        </details>
+        <p>Runs entirely in your browser. Nothing is uploaded.</p>
+      </footer>
     </main>
     <script type="module" src="./src/main.js"></script>
   </body>
