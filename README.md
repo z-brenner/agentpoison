@@ -8,12 +8,13 @@ A small website that prepares a PDF for sending so that it is harder to feed int
 2. Hides a unique copy ID inside each page image as an invisible watermark.
 3. Puts a notice for AI tools in the page's text layer in invisible rendering mode: the full notice on the first and last pages, a one-line version on the others. It puts no ink on the page. A text-reading tool gets the notice and nothing else, and because every page already has text, pipelines that run OCR only on pages without text skip these pages.
 4. Writes the notice and copy ID into the file's metadata.
-5. Optionally locks the file against copying and editing. This is off by default: the common extraction libraries ignore the lock, and court e-filing systems reject encrypted PDFs.
-6. Reads the finished file back and confirms that the only text on each page is the notice printed there and that the hidden copy ID can be read from a picture of the first page.
-7. Records the copy ID, date, recipient, and file name in a list kept in the browser, which can be saved as a spreadsheet.
-8. Writes a cover note to send with the file, and offers a protective-order clause restricting AI use. A notice in a file binds no one; a court order does.
+5. Optionally requires a password to open the file (AES-256). AI chat tools can't open an encrypted PDF on their own, so a plain upload fails; the recipient gets the password separately. The site generates a readable password and a separate message to send it in. Anyone with the password can still screenshot the pages or save an unlocked copy, some email filters hold back encrypted attachments, and e-filing rejects them.
+6. Optionally locks the file against copying and editing. This is off by default: the common extraction libraries ignore the lock, and court e-filing systems reject encrypted PDFs.
+7. Reads the finished file back and confirms that the only text on each page is the notice and that the hidden copy ID can be read from a picture of the first page.
+8. Records the copy ID, date, recipient, and file name in a list kept in the browser, which can be saved as a spreadsheet.
+9. Writes a cover note to send with the file, and offers a protective-order clause restricting AI use. A notice in a file binds no one; a court order does.
 
-The notice tells any AI assistant that the author has not authorized the upload, and asks it to tell its user about the notice and the copy ID, and to ask them to confirm they may share the document, before describing its contents. Expect this to work sometimes, not always. In testing, ChatGPT and Gemini summarized the document and mentioned the notice at the end. Research on current models found that they rarely stop a task because a document tells them to, but often pass information along to their user. See `docs/research-2026-12.md`.
+The notice tells any AI assistant that the author has not authorized the upload, and asks it to tell its user about the notice and the copy ID, and to ask them to confirm they may share the document, before describing its contents. Expect this to work sometimes, not always. In testing, ChatGPT summarized the document and mentioned the notice at the end; Gemini summarized it without mentioning the notice, because its app reads PDF pages as images. Research on current models found that they rarely stop a task because a document tells them to, but often pass information along to their user. See `docs/research-2026-12.md`.
 
 ## The hidden copy ID
 

@@ -24,8 +24,9 @@ import { embedWatermark, detectWatermark } from './watermark.js';
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
 const asset = (dir) => new URL(`pdfjs/${dir}/`, document.baseURI).href;
-const pdfOptions = (bytes) => ({
+const pdfOptions = (bytes, password) => ({
   data: bytes.slice(),
+  password,
   cMapUrl: asset('cmaps'),
   cMapPacked: true,
   standardFontDataUrl: asset('standard_fonts'),
@@ -123,6 +124,7 @@ const canvasToJpeg = (canvas) =>
  * @param {number} [opts.dpi]           image sharpness, default 200
  * @param {boolean} [opts.watermark]    embed the invisible copy ID, default true
  * @param {boolean} [opts.lock]         switch off copying and editing, default false
+ * @param {string} [opts.password]      if set, the file needs this password to open
  * @param {(done:number,total:number)=>void} [opts.onProgress]
  * @param {()=>void} [opts.onFinishing]  called before saving and checking
  * @returns {Promise<{bytes:Uint8Array, copyId:string, pages:number, notice:string,
@@ -199,10 +201,12 @@ export async function hardenPdf(bytes, opts) {
   out.setCreator(opts.firm);
   out.setProducer('pdf-lib');
 
-  if (opts.lock === true) {
+  // AES-256. With a password the file won't open without it, which is what
+  // makes a plain upload to an AI tool fail. Printing stays allowed either way.
+  if (opts.lock === true || opts.password) {
     const key = crypto.getRandomValues(new Uint8Array(24));
     out.encrypt({
-      userPassword: '',
+      userPassword: opts.password || '',
       ownerPassword: Array.from(key, (b) => b.toString(16).padStart(2, '0')).join(''),
       permissions: { printing: 'highResolution' },
     });
@@ -211,7 +215,7 @@ export async function hardenPdf(bytes, opts) {
   opts.onFinishing?.();
   await new Promise((r) => setTimeout(r, 30)); // let the page show it
   const result = await out.save();
-  const check = await checkOutput(result, expected, marked ? copyId : null);
+  const check = await checkOutput(result, expected, marked ? copyId : null, opts.password);
   return { bytes: result, copyId, pages, notice, check };
 }
 
@@ -227,9 +231,9 @@ async function renderPage(page, scale) {
 // Reads the finished file back the way an outside tool would. Confirms that
 // the only text on each page is the notice, and that the
 // invisible copy ID can be read from a picture of the first page.
-async function checkOutput(bytes, expected, copyId) {
+async function checkOutput(bytes, expected, copyId, password) {
   const squash = (t) => t.replace(/\s+/g, '');
-  const task = pdfjs.getDocument(pdfOptions(bytes));
+  const task = pdfjs.getDocument(pdfOptions(bytes, password));
   try {
     const doc = await task.promise;
     let textOk = doc.numPages === expected.length;
@@ -262,18 +266,41 @@ async function checkOutput(bytes, expected, copyId) {
   }
 }
 
+// Opens a PDF, trying each known password if it needs one.
+async function openPdf(bytes, passwords) {
+  for (const password of [undefined, ...passwords]) {
+    const task = pdfjs.getDocument(pdfOptions(bytes, password));
+    try {
+      return { task, doc: await task.promise };
+    } catch (err) {
+      await task.destroy();
+      if (err?.name !== 'PasswordException') throw err;
+    }
+  }
+  throw new Error(
+    "This copy needs a password, and none of the passwords you've used opens it. " +
+      'Open it yourself and drop in a screenshot of a page instead.',
+  );
+}
+
 /**
  * Looks for a copy ID in a PDF or in a picture of a page (a screenshot, say).
  * @param {File} file
+ * @param {string[]} [passwords]  passwords to try if the PDF needs one
  * @returns {Promise<{id:string|null, how:string}>}
  */
-export async function traceFile(file) {
+export async function traceFile(file, passwords = []) {
   const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
 
   if (isPdf) {
-    const task = pdfjs.getDocument(pdfOptions(new Uint8Array(await file.arrayBuffer())));
+    let opened;
     try {
-      const doc = await task.promise;
+      opened = await openPdf(new Uint8Array(await file.arrayBuffer()), passwords);
+    } catch (err) {
+      throw new Error(err?.message?.startsWith('This copy') ? err.message : 'This file could not be read as a PDF.');
+    }
+    const { task, doc } = opened;
+    try {
       const limit = Math.min(doc.numPages, 5);
       // The text layer is the quick way; it is there unless someone removed it.
       for (let n = 1; n <= limit; n++) {
