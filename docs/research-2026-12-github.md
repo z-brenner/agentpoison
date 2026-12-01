@@ -76,3 +76,18 @@ No open-source project stops ChatGPT, Gemini, Claude or Copilot from reading the
 - Canarytokens: https://github.com/thinkst/canarytokens
 - hidden-text-detector: https://github.com/wppoland/hidden-text-detector
 - Gemini document processing: https://aistudio.google.com/docs/document-processing
+
+## Addendum: corrections from reading the papers (December 2026)
+
+A later pass read several of these papers in full or in large part. It confirmed the overall finding and corrected three earlier summaries.
+
+- **WASP (arXiv 2610.15728) is a visible watermark, not an invisible change.**
+  - It is a repeated "confidential" mark at 30% opacity, covering about 8% of the page.
+  - Its cross-family results (about 11–12%) are barely above a plain watermark (5–9%).
+  - Capping the input at 1280 px cut its success on the model it was built for from 97% to 17%.
+  - No closed model was tested, and no code was released.
+- **ImageProtector (arXiv 2604.09024) does not transfer, even between open models.** A perturbation built on one model produced refusals in the others 0–3% of the time.
+- **Gemini's web chat ignoring hidden text is a length rule** (arXiv 2606.15020, "Split-View PDFs"). It surfaced 0 of 25 hidden-text tricks at 1, 40 and 80 pages, and 21 of 25 at 120 pages. Long documents are read through their text layer, so Gemini would see our notice on them.
+- **No paper read evaluates an invisible perturbation on document pages against any closed model.**
+
+Further research into adversarial image changes was stopped by the AI safety filters on this research tooling and was not pursued.
