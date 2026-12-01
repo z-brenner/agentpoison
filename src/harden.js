@@ -136,7 +136,7 @@ export async function hardenPdf(bytes, opts) {
     canvas.width = Math.ceil(viewport.width);
     canvas.height = Math.ceil(viewport.height);
     await page.render({ canvas, viewport, intent: 'print' }).promise;
-    if (marked) embedWatermark(canvas, copyId);
+    if (marked) embedWatermark(canvas, copyId, dpi / 72);
     const image = await out.embedPng(await canvasToPng(canvas));
     canvas.width = canvas.height = 0; // release the memory straight away
     page.cleanup();
@@ -148,13 +148,22 @@ export async function hardenPdf(bytes, opts) {
     // Full notice first, so it leads the text a tool extracts. Rendering
     // mode "invisible" means it is in the file but puts no ink on the page.
     outPage.pushOperators(setTextRenderingMode(TextRenderingMode.Invisible));
-    wrap(notice, font, 4, base.width - margin * 2).forEach((text, i) => {
+    const noticeLines = wrap(notice, font, 4, base.width - margin * 2);
+    noticeLines.forEach((text, i) => {
       outPage.drawText(text, { x: margin, y: base.height - 40 - i * 5, size: 4, font });
     });
     outPage.pushOperators(setTextRenderingMode(TextRenderingMode.Fill));
 
     outPage.drawImage(image, { x: (base.width - w) / 2, y: BAND, width: w, height: base.height * scale });
     outPage.drawText(footer, { x: margin, y: 6, size: 5.5, font, color: rgb(0.6, 0.6, 0.6) });
+
+    // The notice again, so it is also the last thing a text-reading tool
+    // receives from the page.
+    outPage.pushOperators(setTextRenderingMode(TextRenderingMode.Invisible));
+    noticeLines.forEach((text, i) => {
+      outPage.drawText(text, { x: margin, y: 60 - i * 5, size: 4, font });
+    });
+    outPage.pushOperators(setTextRenderingMode(TextRenderingMode.Fill));
 
     opts.onProgress?.(n, src.numPages);
   }
@@ -179,7 +188,7 @@ export async function hardenPdf(bytes, opts) {
   }
 
   const result = await out.save();
-  const check = await checkOutput(result, `${notice} ${footer}`, pages, marked ? copyId : null);
+  const check = await checkOutput(result, `${notice} ${footer} ${notice}`, pages, marked ? copyId : null);
   return { bytes: result, copyId, pages, notice, check };
 }
 

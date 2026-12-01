@@ -7,7 +7,7 @@ A small website that prepares a PDF for sending so that it is harder to feed int
 1. Draws every page to an image, which removes the text layer. Copy and paste, search, and text extraction find nothing from the original.
 2. Hides a unique copy ID inside each page image as an invisible watermark.
 3. Places each image on a new page of the same size, shrunk about two percent to leave a thin band at the bottom.
-4. Puts the full notice in the page's text layer in invisible rendering mode. It puts no ink on the page, but it is the first thing a text-reading tool receives. A short grey line with the copy ID is printed in the band.
+4. Puts the full notice at the start and end of the page's text layer in invisible rendering mode. It puts no ink on the page, but it is the first and last thing a text-reading tool receives. A short grey line with the copy ID is printed in the band.
 5. Writes the notice and copy ID into the file's metadata.
 6. Locks the file with AES-256 owner-password encryption. It opens without a password and prints normally, but copying and editing are switched off.
 7. Reads the finished file back and confirms that the only text in it is the notice and that the hidden copy ID can be read from a picture of the first page.
@@ -15,15 +15,29 @@ A small website that prepares a PDF for sending so that it is harder to feed int
 
 ## The hidden copy ID
 
-The page is divided into a 24 by 28 grid. Cells are taken in side-by-side pairs, and each pair carries one bit: in one cell of the pair the blue channel of light pixels is lowered by an average of 1.5 levels out of 255, with feathered edges. The 40-bit ID plus a 16-bit checksum is written six times across the page. Reading it back compares the average tint of the two cells in each pair, which is why it survives resizing, screenshots, and JPEG compression.
+The page is covered by a grid of quarter-inch cells. Cells are taken in side-by-side pairs, and each pair carries one bit: in one cell of the pair the blue channel of light pixels is lowered by an average of 1.5 levels out of 255, with feathered edges. The 40-bit ID plus a 16-bit checksum fills a tile of 7 pairs by 8 rows, 3.5 by 2 inches, and the tile repeats across the whole page.
 
-The "Trace a copy" box on the site reads the ID from a PDF or from a picture of a whole page, and looks it up in the list of copies.
+Reading it back assumes nothing about the picture. The reader searches over cell size and grid position, scoring each by how well pairs one tile apart agree with each other, then tries every tile alignment and accepts the one whose checksum is right. Repeating a tile so that position can be recovered after cropping is the standard synchronization method in the watermarking literature.
 
-Limits, from testing on a sample page:
+The "Trace a copy" box on the site reads the ID from a PDF or a screenshot and looks it up in the list of copies.
 
-- It read back from page images at 72, 110, and 150 dots per inch, from JPEG at quality 60, and from a loosely cropped screenshot.
-- It did not read back from the top third of a page, or from a screenshot with a wide border of other content around the page. Crop a screenshot to the page edges first.
-- It is a classical watermark, not a learned one like Google's SynthID. It is hidden from the eye, but the scheme is public in this repository and someone who knows it can remove it. Printing and rescanning has not been tested.
+Tested on three documents: a sparse page, a dense seven-page set of interrogatories, and a simulated noisy scan.
+
+| Input | Sparse | Dense | Scan |
+|---|---|---|---|
+| Page image at 72 and 110 dpi, PNG | read | read | read |
+| Top third, middle band, and off-centre crops | read | read | read |
+| Page inside a dark border, and zoomed with a border as JPEG | read | read | read |
+| JPEG at 150 dpi, quality 60 | read | read | not read |
+| JPEG at about 73 dpi, quality 75 | read | not read | not read |
+| Crop of about 3 by 1.8 inches | not read | not read | not read |
+| Blank page and the unprotected original | nothing found | nothing found | nothing found |
+
+Limits:
+
+- The mark lives in colour, which JPEG compresses hardest. Heavy compression of small, dense, or scanned pages can erase it.
+- Rotation, photographs taken at an angle, and printing and rescanning are not handled.
+- It is a classical watermark, not a learned one like Google's SynthID. The scheme is public in this repository and someone who knows it can remove it.
 
 ## What it does not do
 
@@ -31,7 +45,8 @@ This is a speed bump, a notice, and a tracing aid. It is not a lock on the conte
 
 - An AI tool that reads the page as a picture can still read everything. Claude does this with PDFs. Anyone can also take a screenshot. Those tools receive the hidden notice but do not perceive the watermark.
 - Tools that read only a PDF's text get just the notice. OpenAI's help pages say consumer ChatGPT plans read PDF text only, but this has not been tested against ChatGPT.
-- The notice asks an AI tool to stop. Models generally treat text inside a document as content, not as an instruction, and a user can tell the tool to carry on.
+- The notice asks an AI tool to stop. Published tests of hidden instructions in PDFs show the effect varies widely by model and is weakest on the newest ones, and a user can always tell the tool to carry on.
+- No published method reliably stops current vision models from reading a page while keeping it comfortable for people to read, so the tool does not try to distort the page.
 - The notice is hidden, not gone. Selecting all the text on a page and pasting it reveals it. A lawyer sending such a file to opposing counsel should expect it to be found and should be comfortable explaining it.
 - Search and screen readers stop working on the protected copy, so keep the original.
 - Word files are not supported. Save as PDF from Word first.

@@ -51,7 +51,7 @@
             <input id="watermark" type="checkbox" checked />
             <span>
               Hide the copy ID inside every page
-              <span class="hint">An invisible mark that lets a screenshot of a full page be traced.</span>
+              <span class="hint">An invisible mark that lets a screenshot be traced, even a partial one.</span>
             </span>
           </label>
           <label class="check">
@@ -105,8 +105,9 @@
       <section class="card" aria-labelledby="traceTitle">
         <h2 id="traceTitle">Trace a copy</h2>
         <p class="hint">
-          Found one of your documents where it should not be? Drop the PDF, or a screenshot of
-          a full page, into this box to read its hidden copy ID.
+          Found one of your documents where it should not be? Drop the PDF or a screenshot into
+          this box to read its hidden copy ID. A screenshot of part of a page works, as long as
+          it shows a few inches of it.
         </p>
         <label id="traceDrop" class="drop small" for="traceFile">
           <strong>Drop a PDF or a screenshot here</strong>
@@ -125,14 +126,16 @@
             handed to you.
           </li>
           <li>
-            <strong>The notice is hidden, not gone.</strong> It does not show on screen or paper,
+            <strong>The notice is hidden, not gone.</strong> It sits at the start and end of every
+            page's text. It does not show on screen or paper,
             but anyone who selects all the text on a page and pastes it somewhere will see it.
             Expect the other side to find it, and be ready to explain it.
           </li>
           <li>
             <strong>It hides a copy ID inside every page.</strong> The mark cannot be seen, and it
-            survives screenshots, resizing, and re-saving of a full page. It cannot be read from a
-            crop of a few lines, and someone who knows how it works can remove it.
+            survives screenshots, resizing, and cropping down to a few inches of the page. Heavy
+            JPEG compression of a small or scanned page can erase it, a photo taken at an angle
+            cannot be read, and someone who knows how it works can remove it.
           </li>
           <li>
             <strong>It does not stop an AI that looks at the page as a picture.</strong> Claude

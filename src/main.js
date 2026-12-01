@@ -291,7 +291,7 @@ async function trace(file) {
     if (!found.id) {
       traceStatus.className = 'status error';
       traceStatus.textContent =
-        'No copy ID found. This needs the PDF itself or a picture of a whole page. A crop of part of a page cannot be read.';
+        'No copy ID found. A screenshot needs to show at least a few inches of the page, upright and not heavily compressed.';
     } else {
       const row = ledger.find((r) => r.copyId === found.id);
       traceStatus.className = 'status ok';
