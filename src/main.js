@@ -1,4 +1,5 @@
 import { hardenPdf, traceFile, DEFAULT_NOTICE } from './harden.js';
+import { coverNote, PROTECTIVE_ORDER_CLAUSE } from './paperwork.js';
 
 const $ = (id) => document.getElementById(id);
 const firm = $('firm');
@@ -34,18 +35,18 @@ const store = {
 };
 
 firm.value = store.get('firm', '');
-notice.value = store.get('notice', DEFAULT_NOTICE);
+notice.value = store.get('noticeText', DEFAULT_NOTICE);
 watermark.checked = store.get('watermark', true);
-lock.checked = store.get('lock', true);
+lock.checked = store.get('lockFile', false);
 dpi.value = store.get('dpi', '200');
 firm.addEventListener('change', () => store.set('firm', firm.value.trim()));
-notice.addEventListener('change', () => store.set('notice', notice.value));
+notice.addEventListener('change', () => store.set('noticeText', notice.value));
 watermark.addEventListener('change', () => store.set('watermark', watermark.checked));
-lock.addEventListener('change', () => store.set('lock', lock.checked));
+lock.addEventListener('change', () => store.set('lockFile', lock.checked));
 dpi.addEventListener('change', () => store.set('dpi', dpi.value));
 $('resetNotice').addEventListener('click', () => {
   notice.value = DEFAULT_NOTICE;
-  store.set('notice', DEFAULT_NOTICE);
+  store.set('noticeText', DEFAULT_NOTICE);
 });
 
 // ---- ledger -----------------------------------------------------------------
@@ -92,7 +93,7 @@ $('exportLedger').addEventListener('click', () => {
   const cell = (v) => `"${String(v).replaceAll('"', '""')}"`;
   const rows = [['copy_id', 'date', 'recipient', 'source_file', 'output_file']];
   for (const r of ledger) rows.push([r.copyId, r.date, r.recipient, r.file, r.output]);
-  download(rows.map((r) => r.map(cell).join(',')).join('\r\n'), 'agentpoison_ledger.csv', 'text/csv');
+  download(rows.map((r) => r.map(cell).join(',')).join('\r\n'), 'protected_copies.csv', 'text/csv');
 });
 
 let clearArmed = false;
@@ -153,26 +154,13 @@ function addResult(name, url, result) {
     'detail',
     `${result.pages} page${result.pages === 1 ? '' : 's'}, ${mb} MB, copy ID ${result.copyId}`,
   );
-  const verdict = result.check.textOk
-    ? el('span', 'verdict ok', 'Checked: the only text left in this file is the notice.')
-    : el('span', 'verdict warn', 'Could not confirm the result. Open the file and look it over before sending.');
-  body.append(a, detail, verdict);
-  if (result.check.markOk === true) {
-    body.append(el('span', 'verdict ok', 'Checked: the hidden copy ID reads back from the page.'));
+  body.append(a, detail);
+  if (!result.check.textOk) {
+    body.append(el('span', 'verdict warn', 'Could not confirm the result. Look the file over before sending.'));
   } else if (result.check.markOk === false) {
-    body.append(
-      el(
-        'span',
-        'verdict warn',
-        'The hidden copy ID could not be read back. This happens on dark or very busy pages. The copy ID is still in the footer and the file details.',
-      ),
-    );
-  }
-
-  if (result.check.text) {
-    const more = el('details', 'seen');
-    more.append(el('summary', '', 'What a text-reading AI tool gets from this file'), el('p', '', result.check.text));
-    body.append(more);
+    body.append(el('span', 'verdict warn', 'The hidden copy ID did not read back (dark or busy page). The printed notice still carries it.'));
+  } else {
+    body.append(el('span', 'verdict ok', 'Checked and ready to send.'));
   }
 
   li.append(body);
@@ -198,7 +186,7 @@ async function handle(files) {
   // change what gets printed or logged for this batch.
   const job = {
     firm: firm.value.trim(),
-    recipient: recipient.value.trim() || 'Not recorded',
+    recipient: recipient.value.trim(),
     noticeTemplate: notice.value,
     dpi: Number(dpi.value),
     watermark: watermark.checked,
@@ -208,6 +196,7 @@ async function handle(files) {
   busy = true;
   drop.classList.add('busy');
   const failed = [];
+  const sentFiles = [];
   let made = 0;
   let unconfirmed = 0;
 
@@ -227,6 +216,7 @@ async function handle(files) {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const result = await hardenPdf(bytes, {
         firm: job.firm,
+        recipient: job.recipient,
         noticeTemplate: job.noticeTemplate,
         title: file.name.replace(/\.pdf$/i, ''),
         dpi: job.dpi,
@@ -244,13 +234,14 @@ async function handle(files) {
       ledger.push({
         copyId: result.copyId,
         date: new Date().toLocaleDateString('en-CA'),
-        recipient: job.recipient,
+        recipient: job.recipient || 'Not recorded',
         file: file.name,
         output: outName,
       });
       store.set('ledger', ledger);
       renderLedger();
       made++;
+      sentFiles.push(file.name);
     } catch (err) {
       failed.push(`${file.name}: ${err.message}`);
     }
@@ -260,6 +251,7 @@ async function handle(files) {
   drop.classList.remove('busy');
   setProgress(null);
   fileInput.value = '';
+  if (made) showNote(job, sentFiles);
   if (failed.length) {
     say(failed.join(' '), 'error');
   } else if (unconfirmed) {
@@ -267,14 +259,37 @@ async function handle(files) {
   } else {
     say(
       made === 1
-        ? 'Done. The protected copy is in your downloads folder.'
-        : `Done. ${made} protected copies are in your downloads folder.`,
+        ? 'Done. The protected copy is in your downloads.'
+        : `Done. ${made} protected copies are in your downloads.`,
       'ok',
     );
   }
 }
 
 fileInput.addEventListener('change', () => handle(fileInput.files));
+
+// ---- cover note and protective order clause -------------------------------
+function showNote(job, files) {
+  $('noteText').textContent = coverNote({ recipient: job.recipient, files });
+  $('clauseText').textContent = PROTECTIVE_ORDER_CLAUSE;
+  $('note').hidden = false;
+}
+
+function copyButton(button, source) {
+  button.addEventListener('click', async () => {
+    const label = button.textContent;
+    try {
+      await navigator.clipboard.writeText($(source).textContent);
+      button.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren($(source));
+      button.textContent = 'Press Ctrl+C';
+    }
+    setTimeout(() => (button.textContent = label), 2000);
+  });
+}
+copyButton($('copyNote'), 'noteText');
+copyButton($('copyClause'), 'clauseText');
 
 // ---- tracing ----------------------------------------------------------------
 const traceDrop = $('traceDrop');
