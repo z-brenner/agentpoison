@@ -101,6 +101,8 @@ code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 
   transition: background 0.15s, border-color 0.15s;
 }
 .drop strong { font-size: 1.1rem; }
+.drop.small { padding: 22px 20px; margin-top: 12px; }
+.drop.small strong { font-size: 1rem; }
 .drop span { color: var(--muted); }
 .drop.over { background: #eaf2fa; border-color: var(--accent); }
 .drop.busy { opacity: 0.55; pointer-events: none; }
@@ -113,14 +115,30 @@ code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 
 .results { list-style: none; margin: 10px 0 0; padding: 0; }
 .results li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  align-items: baseline;
-  padding: 10px 0;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 0;
   border-top: 1px solid var(--line);
 }
+.thumb { width: 92px; flex: none; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.resultbody { display: grid; gap: 4px; min-width: 0; }
 .results a { color: var(--accent); font-weight: 600; word-break: break-all; }
-.results span { color: var(--muted); font-size: 0.88rem; }
+.detail { color: var(--muted); font-size: 0.88rem; }
+.verdict { font-size: 0.9rem; font-weight: 600; }
+.verdict.ok { color: var(--ok); }
+.verdict.warn { color: var(--error); }
+.seen { margin-top: 4px; }
+.seen summary { font-size: 0.85rem; }
+.seen p { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+.progress { height: 8px; margin-top: 16px; background: #e4e7ec; border-radius: 4px; overflow: hidden; }
+.progress div { height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+
+.optional { font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+.check input { margin-top: 5px; width: 17px; height: 17px; flex: none; }
+.check .hint { margin-top: 2px; }
+.fields { margin-bottom: 18px; }
 
 .tablewrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 12px; }
