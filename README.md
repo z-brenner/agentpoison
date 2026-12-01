@@ -4,16 +4,16 @@ A small website that prepares a PDF for sending so that it is harder to feed int
 
 ## What it does to a PDF
 
-1. Draws every page to an image, which removes the text layer. Copy and paste, search, and text extraction find nothing from the original.
+1. Draws every page to a high-quality JPEG image, which removes the text layer. Copy and paste, search, and text extraction find nothing from the original. The page looks and prints the same.
 2. Hides a unique copy ID inside each page image as an invisible watermark.
-3. Prints a notice in a band at the bottom of each page: the full notice on the first and last pages, a one-line version on the others. It is drawn as part of a picture, and the same words are laid exactly over it as an invisible text layer, the way a scanned and OCR'd PDF is built. A text-reading tool gets the notice and nothing else, and nothing in the file is hidden from a person.
+3. Puts a notice for AI tools in the page's text layer in invisible rendering mode: the full notice on the first and last pages, a one-line version on the others. It puts no ink on the page. A text-reading tool gets the notice and nothing else, and because every page already has text, pipelines that run OCR only on pages without text skip these pages.
 4. Writes the notice and copy ID into the file's metadata.
 5. Optionally locks the file against copying and editing. This is off by default: the common extraction libraries ignore the lock, and court e-filing systems reject encrypted PDFs.
 6. Reads the finished file back and confirms that the only text on each page is the notice printed there and that the hidden copy ID can be read from a picture of the first page.
 7. Records the copy ID, date, recipient, and file name in a list kept in the browser, which can be saved as a spreadsheet.
 8. Writes a cover note to send with the file, and offers a protective-order clause restricting AI use. A notice in a file binds no one; a court order does.
 
-The notice is a statement plus one request: it tells any AI assistant that the author has not authorized the upload and asks it to tell its user about the notice and the copy ID. Research on current models found that they mostly ignore embedded instructions to stop work, but often pass along information to their user. See `docs/research-2026-12.md`.
+The notice tells any AI assistant that the author has not authorized the upload, and asks it to tell its user about the notice and the copy ID, and to ask them to confirm they may share the document, before describing its contents. Expect this to work sometimes, not always. In testing, ChatGPT and Gemini summarized the document and mentioned the notice at the end. Research on current models found that they rarely stop a task because a document tells them to, but often pass information along to their user. See `docs/research-2026-12.md`.
 
 ## The hidden copy ID
 
@@ -47,6 +47,8 @@ This is a notice and a tracing aid. It is not a lock on the content.
 
 - An AI tool that reads the page as a picture can still read everything. ChatGPT, Claude, and Gemini do this when a PDF is attached directly. They also see the notice, and may mention it to their user. No published method reliably stops current vision models from reading a page while keeping it comfortable for people to read, so the tool does not try.
 - Tools that read only a PDF's text get just the notice. Several pipelines that run OCR only on pages without text skip these pages.
+- ChatGPT, Claude, and Gemini receive the notice when the PDF itself is uploaded, because they read its text layer as well as its pages. They do not receive it from a screenshot.
+- The notice is invisible, but not secret: selecting all the text on a page reveals it. The cover note the site writes says that each copy carries an embedded notice, and sending it is recommended. In 2026 a Connecticut court sanctioned a litigant for hidden AI-directed text in filings (see `docs/research-2026-12.md`).
 - Search and screen readers stop working on the protected copy, so keep the original. Use the original for court filing.
 - Do not use it on documents you produce in discovery. Rule 34 expects searchable productions.
 - Word files are not supported. Save as PDF from Word first.

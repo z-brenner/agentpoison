@@ -1,3 +1,6 @@
+import '@fontsource/libre-caslon-display/400.css';
+import '@fontsource-variable/schibsted-grotesk/index.css';
+import './style.css';
 import { hardenPdf, traceFile, DEFAULT_NOTICE } from './harden.js';
 import { coverNote, PROTECTIVE_ORDER_CLAUSE } from './paperwork.js';
 
@@ -8,12 +11,10 @@ const dpi = $('dpi');
 const notice = $('notice');
 const watermark = $('watermark');
 const lock = $('lock');
-const drop = $('drop');
+const sheet = $('drop');
 const fileInput = $('file');
 const status = $('status');
 const results = $('results');
-const progress = $('progress');
-const bar = $('bar');
 
 // ---- small saved settings (this browser only) ------------------------------
 const store = {
@@ -35,50 +36,51 @@ const store = {
 };
 
 firm.value = store.get('firm', '');
-notice.value = store.get('noticeText', DEFAULT_NOTICE);
+notice.value = store.get('noticeWording', DEFAULT_NOTICE);
 watermark.checked = store.get('watermark', true);
 lock.checked = store.get('lockFile', false);
 dpi.value = store.get('dpi', '200');
 firm.addEventListener('change', () => store.set('firm', firm.value.trim()));
-notice.addEventListener('change', () => store.set('noticeText', notice.value));
+notice.addEventListener('change', () => store.set('noticeWording', notice.value));
 watermark.addEventListener('change', () => store.set('watermark', watermark.checked));
 lock.addEventListener('change', () => store.set('lockFile', lock.checked));
 dpi.addEventListener('change', () => store.set('dpi', dpi.value));
 $('resetNotice').addEventListener('click', () => {
   notice.value = DEFAULT_NOTICE;
-  store.set('noticeText', DEFAULT_NOTICE);
+  store.set('noticeWording', DEFAULT_NOTICE);
 });
 
-// ---- ledger -----------------------------------------------------------------
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// ---- the list of copies -------------------------------------------------------
 let ledger = store.get('ledger', []);
 
-function renderLedger() {
+function renderLedger(highlight) {
   const body = document.querySelector('#ledger tbody');
   body.replaceChildren(
     ...ledger
       .slice()
       .reverse()
       .map((row) => {
-        const tr = document.createElement('tr');
-        for (const value of [row.copyId, row.date, row.recipient, row.file]) {
-          const td = document.createElement('td');
-          td.textContent = value;
-          tr.append(td);
-        }
-        tr.firstChild.className = 'mono';
+        const tr = el('tr', row.copyId === highlight ? 'hit' : '');
+        for (const value of [row.copyId, row.date, row.recipient, row.file]) tr.append(el('td', '', value));
         return tr;
       }),
   );
   const empty = ledger.length === 0;
   $('ledgerEmpty').hidden = !empty;
-  $('ledger').hidden = empty;
-  $('exportLedger').disabled = empty;
+  document.querySelector('.tablewrap').hidden = empty;
+  $('exportLedger').hidden = empty;
   $('clearLedger').hidden = empty;
 }
 
-// keep: leave the link working for as long as the page is open. Used for the
-// protected PDFs, whose links stay on screen. The browser frees them when the
-// page closes.
+// keep: leave the link working while the page is open, for the protected PDFs
+// whose links stay on screen. The browser frees them when the page closes.
 function download(bytes, name, type, { keep = false } = {}) {
   const url = URL.createObjectURL(new Blob([bytes], { type }));
   const a = document.createElement('a');
@@ -100,7 +102,7 @@ let clearArmed = false;
 $('clearLedger').addEventListener('click', (e) => {
   if (!clearArmed) {
     clearArmed = true;
-    e.target.textContent = 'Click again to clear the whole list';
+    e.target.textContent = 'Click again to clear every entry';
     setTimeout(() => {
       clearArmed = false;
       e.target.textContent = 'Clear list';
@@ -114,7 +116,7 @@ $('clearLedger').addEventListener('click', (e) => {
   renderLedger();
 });
 
-// ---- processing -------------------------------------------------------------
+// ---- protecting files -----------------------------------------------------------
 let busy = false;
 
 function say(text, kind = '') {
@@ -122,48 +124,44 @@ function say(text, kind = '') {
   status.className = `status ${kind}`;
 }
 
-function setProgress(fraction) {
-  progress.hidden = fraction === null;
-  if (fraction !== null) bar.style.width = `${Math.round(fraction * 100)}%`;
+function setSheet(state) {
+  sheet.dataset.state = state;
+  sheet.classList.remove('stamped');
 }
 
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
+function working(name, fraction, detail) {
+  setSheet('working');
+  $('workingName').textContent = name;
+  $('workingPage').textContent = detail;
+  $('scan').style.height = `${Math.round(fraction * 100)}%`;
+}
+
+function stamp(result, to) {
+  $('preview').src = result.check.preview;
+  $('preview').alt = `First page of the protected copy, copy ID ${result.copyId}`;
+  $('stampId').textContent = `Copy ${result.copyId}`;
+  $('stampTo').textContent = to ? `for ${to}` : '';
+  setSheet('done');
+  void sheet.offsetWidth; // restart the stamp animation for each new file
+  sheet.classList.add('stamped');
 }
 
 function addResult(name, url, result) {
   const li = el('li');
-
-  if (result.check.preview) {
-    const img = el('img', 'thumb');
-    img.src = result.check.preview;
-    img.alt = `First page of ${name}`;
-    li.append(img);
+  const text = el('div');
+  text.append(
+    el('span', 'result-name', name),
+    el('span', 'result-meta', `${result.pages} page${result.pages === 1 ? '' : 's'}, copy ${result.copyId}`),
+  );
+  if (!result.check.textOk) {
+    text.append(el('span', 'result-warn', 'Could not confirm the result. Look it over before sending.'));
+  } else if (result.check.markOk === false) {
+    text.append(el('span', 'result-warn', 'The hidden copy ID did not read back. Dark or busy pages can cause this.'));
   }
-
-  const body = el('div', 'resultbody');
-  const a = el('a', '', name);
+  const a = el('a', 'button quiet', 'Download');
   a.href = url;
   a.download = name;
-  const mb = (result.bytes.length / 1048576).toFixed(1);
-  const detail = el(
-    'span',
-    'detail',
-    `${result.pages} page${result.pages === 1 ? '' : 's'}, ${mb} MB, copy ID ${result.copyId}`,
-  );
-  body.append(a, detail);
-  if (!result.check.textOk) {
-    body.append(el('span', 'verdict warn', 'Could not confirm the result. Look the file over before sending.'));
-  } else if (result.check.markOk === false) {
-    body.append(el('span', 'verdict warn', 'The hidden copy ID did not read back (dark or busy page). The printed notice still carries it.'));
-  } else {
-    body.append(el('span', 'verdict ok', 'Checked and ready to send.'));
-  }
-
-  li.append(body);
+  li.append(text, a);
   results.prepend(li);
 }
 
@@ -173,17 +171,17 @@ async function handle(files) {
   if (list.length === 0) return;
 
   if (!firm.value.trim()) {
-    say('Enter your name or firm first, then drop the file again.', 'error');
+    say('Add your name or firm first. It goes in the notice.', 'error');
     firm.focus();
     return;
   }
   if (!notice.value.includes('{copy_id}')) {
-    say('The notice wording needs {copy_id} in it. Open "Options" to fix it.', 'error');
+    say('The notice in Settings needs {copy_id} in it.', 'error');
     return;
   }
 
   // Read the form once, so edits made while files are processing cannot
-  // change what gets printed or logged for this batch.
+  // change what gets written or logged for this batch.
   const job = {
     firm: firm.value.trim(),
     recipient: recipient.value.trim(),
@@ -194,7 +192,7 @@ async function handle(files) {
   };
 
   busy = true;
-  drop.classList.add('busy');
+  say('');
   const failed = [];
   const sentFiles = [];
   let made = 0;
@@ -205,31 +203,25 @@ async function handle(files) {
     if (!isPdf) {
       failed.push(
         /\.(docx?|rtf|odt)$/i.test(file.name)
-          ? `${file.name}: save it as a PDF from Word first.`
-          : `${file.name}: only PDF files are supported.`,
+          ? `${file.name} is a Word file. Save it as a PDF first.`
+          : `${file.name} isn't a PDF.`,
       );
       continue;
     }
     try {
-      say(`Working on ${file.name}...`);
-      setProgress(index / list.length);
+      const batch = list.length > 1 ? ` (file ${index + 1} of ${list.length})` : '';
+      working(file.name, 0, `Reading${batch}`);
       const bytes = new Uint8Array(await file.arrayBuffer());
       const result = await hardenPdf(bytes, {
-        firm: job.firm,
-        recipient: job.recipient,
-        noticeTemplate: job.noticeTemplate,
+        ...job,
         title: file.name.replace(/\.pdf$/i, ''),
-        dpi: job.dpi,
-        watermark: job.watermark,
-        lock: job.lock,
-        onProgress: (done, total) => {
-          say(`Working on ${file.name}: page ${done} of ${total}`);
-          setProgress((index + done / total) / list.length);
-        },
+        onProgress: (done, total) => working(file.name, done / total, `Page ${done} of ${total}${batch}`),
+        onFinishing: () => working(file.name, 1, `Saving and checking${batch}`),
       });
       const outName = file.name.replace(/\.pdf$/i, '') + '.protected.pdf';
       const url = download(result.bytes, outName, 'application/pdf', { keep: true });
       addResult(outName, url, result);
+      stamp(result, job.recipient);
       if (!result.check.textOk) unconfirmed++;
       ledger.push({
         copyId: result.copyId,
@@ -248,21 +240,15 @@ async function handle(files) {
   }
 
   busy = false;
-  drop.classList.remove('busy');
-  setProgress(null);
   fileInput.value = '';
+  if (!made) setSheet('empty');
   if (made) showNote(job, sentFiles);
   if (failed.length) {
     say(failed.join(' '), 'error');
   } else if (unconfirmed) {
-    say('Done, but a copy could not be confirmed. Open it and look it over before sending.', 'error');
+    say('Saved, but one copy could not be confirmed. Look it over before sending.', 'error');
   } else {
-    say(
-      made === 1
-        ? 'Done. The protected copy is in your downloads.'
-        : `Done. ${made} protected copies are in your downloads.`,
-      'ok',
-    );
+    say(made === 1 ? 'Saved to your downloads.' : `${made} copies saved to your downloads.`, 'ok');
   }
 }
 
@@ -276,14 +262,14 @@ function showNote(job, files) {
 }
 
 function copyButton(button, source) {
+  const label = button.textContent;
   button.addEventListener('click', async () => {
-    const label = button.textContent;
     try {
       await navigator.clipboard.writeText($(source).textContent);
       button.textContent = 'Copied';
     } catch {
       getSelection().selectAllChildren($(source));
-      button.textContent = 'Press Ctrl+C';
+      button.textContent = 'Selected. Press Ctrl+C';
     }
     setTimeout(() => (button.textContent = label), 2000);
   });
@@ -300,19 +286,20 @@ async function trace(file) {
   if (!file || busy) return;
   busy = true;
   traceStatus.className = 'status';
-  traceStatus.textContent = `Reading ${file.name}...`;
+  traceStatus.textContent = `Looking for a copy ID in ${file.name}...`;
   try {
     const found = await traceFile(file);
     if (!found.id) {
       traceStatus.className = 'status error';
       traceStatus.textContent =
-        'No copy ID found. A screenshot needs to show at least a few inches of the page, upright and not heavily compressed.';
+        'No copy ID found. Try a sharper picture showing a few inches of the page, held straight.';
     } else {
       const row = ledger.find((r) => r.copyId === found.id);
       traceStatus.className = 'status ok';
       traceStatus.textContent = row
-        ? `Copy ID ${found.id}. Made on ${row.date} from ${row.file} for: ${row.recipient}.`
-        : `Copy ID ${found.id}. It is not in the list on this computer, so it was made in another browser or the list was cleared.`;
+        ? `Copy ${found.id}: sent to ${row.recipient} on ${row.date} (${row.file}).`
+        : `Copy ${found.id}. It isn't in this browser's list, so it was made on another computer or the list was cleared.`;
+      renderLedger(row ? found.id : undefined);
     }
   } catch (err) {
     traceStatus.className = 'status error';
@@ -327,6 +314,10 @@ traceInput.addEventListener('change', () => trace(traceInput.files[0]));
 // read for its copy ID; a drop anywhere else is protected.
 let dragDepth = 0;
 const overTrace = (e) => e.target instanceof Element && e.target.closest('#traceDrop');
+const clearDrag = () => {
+  sheet.classList.remove('over');
+  traceDrop.classList.remove('over');
+};
 window.addEventListener('dragenter', (e) => {
   e.preventDefault();
   dragDepth++;
@@ -334,20 +325,16 @@ window.addEventListener('dragenter', (e) => {
 window.addEventListener('dragover', (e) => {
   e.preventDefault();
   traceDrop.classList.toggle('over', Boolean(overTrace(e)));
-  drop.classList.toggle('over', !overTrace(e));
+  sheet.classList.toggle('over', !overTrace(e));
 });
 window.addEventListener('dragleave', () => {
   dragDepth = Math.max(0, dragDepth - 1);
-  if (dragDepth === 0) {
-    drop.classList.remove('over');
-    traceDrop.classList.remove('over');
-  }
+  if (dragDepth === 0) clearDrag();
 });
 window.addEventListener('drop', (e) => {
   e.preventDefault();
   dragDepth = 0;
-  drop.classList.remove('over');
-  traceDrop.classList.remove('over');
+  clearDrag();
   const files = e.dataTransfer?.files;
   if (!files?.length) return;
   if (overTrace(e)) trace(files[0]);
