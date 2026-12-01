@@ -193,17 +193,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 
 /* ---- results and the cover note ------------------------------------------- */
 
-.password { max-width: 560px; margin-top: 22px; }
-.password-row { display: flex; gap: 10px; margin-top: 12px; padding-left: 30px; }
-.password-row input {
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--stamp);
-}
-.password-note { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
-.password-note .fineprint { margin: 8px 0 0; }
-.result-password { display: block; font-size: 0.88rem; color: var(--stamp); font-weight: 600; }
-
 .results { list-style: none; margin: 32px 0 0; padding: 0; max-width: 560px; }
 .results:empty { display: none; }
 .results li {
@@ -251,21 +240,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
   text-underline-offset: 3px;
   cursor: pointer;
 }
-
-.note {
-  max-width: 560px;
-  margin-top: 28px;
-  padding: 22px 24px;
-  background: var(--sheet);
-  border-left: 3px solid var(--green);
-  border-radius: 0 6px 6px 0;
-}
-.note-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.note-head h2 { font-size: 1.35rem; }
-.note p { margin: 12px 0 0; font-size: 0.93rem; line-height: 1.6; white-space: pre-line; }
-.clause { margin-top: 16px; }
-.clause p { color: var(--ink-soft); }
-.clause .button { margin-top: 12px; }
 
 summary { cursor: pointer; font-weight: 600; color: var(--green); width: fit-content; }
 summary::marker { color: var(--ink-soft); }
@@ -336,8 +310,7 @@ tr.hit td { background: rgba(91, 63, 143, 0.08); }
   .sheet-wrap { position: static; order: 2; }
   .intro { display: contents; }
   .intro > .logo, .intro > h1, .intro > .lede, .intro > .fields { order: 1; }
-  .intro > .password { order: 1; }
-  .intro > .results, .intro > .note, .intro > .settings { order: 3; }
+  .intro > .results, .intro > .settings { order: 3; }
   .sheet { aspect-ratio: auto; min-height: 300px; }
   .sheet[data-state='done'] { aspect-ratio: 8.5 / 11; }
   .lede { margin-bottom: 24px; }
@@ -345,8 +318,6 @@ tr.hit td { background: rgba(91, 63, 143, 0.08); }
 }
 @media (max-width: 520px) {
   .fields { grid-template-columns: 1fr; }
-  .note-head { flex-direction: column; align-items: flex-start; }
-  .password-row { flex-direction: column; padding-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

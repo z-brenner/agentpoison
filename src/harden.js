@@ -124,7 +124,6 @@ const canvasToJpeg = (canvas) =>
  * @param {number} [opts.dpi]           image sharpness, default 200
  * @param {boolean} [opts.watermark]    embed the invisible copy ID, default true
  * @param {boolean} [opts.lock]         switch off copying and editing, default false
- * @param {string} [opts.password]      if set, the file needs this password to open
  * @param {(done:number,total:number)=>void} [opts.onProgress]
  * @param {()=>void} [opts.onFinishing]  called before saving and checking
  * @returns {Promise<{bytes:Uint8Array, copyId:string, pages:number, notice:string,
@@ -201,12 +200,12 @@ export async function hardenPdf(bytes, opts) {
   out.setCreator(opts.firm);
   out.setProducer('pdf-lib');
 
-  // AES-256. With a password the file won't open without it, which is what
-  // makes a plain upload to an AI tool fail. Printing stays allowed either way.
-  if (opts.lock === true || opts.password) {
+  // AES-256 with an empty open password: it opens like any PDF, but copying
+  // and editing are switched off. Printing stays allowed.
+  if (opts.lock === true) {
     const key = crypto.getRandomValues(new Uint8Array(24));
     out.encrypt({
-      userPassword: opts.password || '',
+      userPassword: '',
       ownerPassword: Array.from(key, (b) => b.toString(16).padStart(2, '0')).join(''),
       permissions: { printing: 'highResolution' },
     });
@@ -215,7 +214,7 @@ export async function hardenPdf(bytes, opts) {
   opts.onFinishing?.();
   await new Promise((r) => setTimeout(r, 30)); // let the page show it
   const result = await out.save();
-  const check = await checkOutput(result, expected, marked ? copyId : null, opts.password);
+  const check = await checkOutput(result, expected, marked ? copyId : null);
   return { bytes: result, copyId, pages, notice, check };
 }
 
@@ -231,9 +230,9 @@ async function renderPage(page, scale) {
 // Reads the finished file back the way an outside tool would. Confirms that
 // the only text on each page is the notice, and that the
 // invisible copy ID can be read from a picture of the first page.
-async function checkOutput(bytes, expected, copyId, password) {
+async function checkOutput(bytes, expected, copyId) {
   const squash = (t) => t.replace(/\s+/g, '');
-  const task = pdfjs.getDocument(pdfOptions(bytes, password));
+  const task = pdfjs.getDocument(pdfOptions(bytes));
   try {
     const doc = await task.promise;
     let textOk = doc.numPages === expected.length;
