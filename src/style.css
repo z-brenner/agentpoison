@@ -101,6 +101,8 @@ code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 
   transition: background 0.15s, border-color 0.15s;
 }
 .drop strong { font-size: 1.1rem; }
+.drop.small { padding: 22px 20px; margin-top: 12px; }
+.drop.small strong { font-size: 1rem; }
 .drop span { color: var(--muted); }
 .drop.over { background: #eaf2fa; border-color: var(--accent); }
 .drop.busy { opacity: 0.55; pointer-events: none; }

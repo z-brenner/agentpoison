@@ -1,4 +1,4 @@
-import { hardenPdf, DEFAULT_NOTICE } from './harden.js';
+import { hardenPdf, traceFile, DEFAULT_NOTICE } from './harden.js';
 
 const $ = (id) => document.getElementById(id);
 const firm = $('firm');
@@ -7,7 +7,6 @@ const dpi = $('dpi');
 const notice = $('notice');
 const watermark = $('watermark');
 const lock = $('lock');
-const style = $('style');
 const drop = $('drop');
 const fileInput = $('file');
 const status = $('status');
@@ -39,8 +38,6 @@ notice.value = store.get('notice', DEFAULT_NOTICE);
 watermark.checked = store.get('watermark', true);
 lock.checked = store.get('lock', true);
 dpi.value = store.get('dpi', '200');
-style.value = store.get('style', 'discreet');
-style.addEventListener('change', () => store.set('style', style.value));
 firm.addEventListener('change', () => store.set('firm', firm.value.trim()));
 notice.addEventListener('change', () => store.set('notice', notice.value));
 watermark.addEventListener('change', () => store.set('watermark', watermark.checked));
@@ -156,10 +153,21 @@ function addResult(name, url, result) {
     'detail',
     `${result.pages} page${result.pages === 1 ? '' : 's'}, ${mb} MB, copy ID ${result.copyId}`,
   );
-  const verdict = result.check.ok
+  const verdict = result.check.textOk
     ? el('span', 'verdict ok', 'Checked: the only text left in this file is the notice.')
     : el('span', 'verdict warn', 'Could not confirm the result. Open the file and look it over before sending.');
   body.append(a, detail, verdict);
+  if (result.check.markOk === true) {
+    body.append(el('span', 'verdict ok', 'Checked: the hidden copy ID reads back from the page.'));
+  } else if (result.check.markOk === false) {
+    body.append(
+      el(
+        'span',
+        'verdict warn',
+        'The hidden copy ID could not be read back. This happens on dark or very busy pages. The copy ID is still in the footer and the file details.',
+      ),
+    );
+  }
 
   if (result.check.text) {
     const more = el('details', 'seen');
@@ -195,7 +203,6 @@ async function handle(files) {
     dpi: Number(dpi.value),
     watermark: watermark.checked,
     lock: lock.checked,
-    style: style.value,
   };
 
   busy = true;
@@ -225,7 +232,6 @@ async function handle(files) {
         dpi: job.dpi,
         watermark: job.watermark,
         lock: job.lock,
-        style: job.style,
         onProgress: (done, total) => {
           say(`Working on ${file.name}: page ${done} of ${total}`);
           setProgress((index + done / total) / list.length);
@@ -234,7 +240,7 @@ async function handle(files) {
       const outName = file.name.replace(/\.pdf$/i, '') + '.protected.pdf';
       const url = download(result.bytes, outName, 'application/pdf', { keep: true });
       addResult(outName, url, result);
-      if (!result.check.ok) unconfirmed++;
+      if (!result.check.textOk) unconfirmed++;
       ledger.push({
         copyId: result.copyId,
         date: new Date().toLocaleDateString('en-CA'),
@@ -270,23 +276,67 @@ async function handle(files) {
 
 fileInput.addEventListener('change', () => handle(fileInput.files));
 
-// Files can be dropped anywhere on the page, not only on the box.
+// ---- tracing ----------------------------------------------------------------
+const traceDrop = $('traceDrop');
+const traceInput = $('traceFile');
+const traceStatus = $('traceStatus');
+
+async function trace(file) {
+  if (!file || busy) return;
+  busy = true;
+  traceStatus.className = 'status';
+  traceStatus.textContent = `Reading ${file.name}...`;
+  try {
+    const found = await traceFile(file);
+    if (!found.id) {
+      traceStatus.className = 'status error';
+      traceStatus.textContent =
+        'No copy ID found. This needs the PDF itself or a picture of a whole page. A crop of part of a page cannot be read.';
+    } else {
+      const row = ledger.find((r) => r.copyId === found.id);
+      traceStatus.className = 'status ok';
+      traceStatus.textContent = row
+        ? `Copy ID ${found.id}. Made on ${row.date} from ${row.file} for: ${row.recipient}.`
+        : `Copy ID ${found.id}. It is not in the list on this computer, so it was made in another browser or the list was cleared.`;
+    }
+  } catch (err) {
+    traceStatus.className = 'status error';
+    traceStatus.textContent = err.message;
+  }
+  busy = false;
+  traceInput.value = '';
+}
+traceInput.addEventListener('change', () => trace(traceInput.files[0]));
+
+// Files can be dropped anywhere on the page. A drop on the tracing box is
+// read for its copy ID; a drop anywhere else is protected.
 let dragDepth = 0;
+const overTrace = (e) => e.target instanceof Element && e.target.closest('#traceDrop');
 window.addEventListener('dragenter', (e) => {
   e.preventDefault();
   dragDepth++;
-  drop.classList.add('over');
 });
-window.addEventListener('dragover', (e) => e.preventDefault());
+window.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  traceDrop.classList.toggle('over', Boolean(overTrace(e)));
+  drop.classList.toggle('over', !overTrace(e));
+});
 window.addEventListener('dragleave', () => {
   dragDepth = Math.max(0, dragDepth - 1);
-  if (dragDepth === 0) drop.classList.remove('over');
+  if (dragDepth === 0) {
+    drop.classList.remove('over');
+    traceDrop.classList.remove('over');
+  }
 });
 window.addEventListener('drop', (e) => {
   e.preventDefault();
   dragDepth = 0;
   drop.classList.remove('over');
-  if (e.dataTransfer?.files?.length) handle(e.dataTransfer.files);
+  traceDrop.classList.remove('over');
+  const files = e.dataTransfer?.files;
+  if (!files?.length) return;
+  if (overTrace(e)) trace(files[0]);
+  else handle(files);
 });
 
 renderLedger();

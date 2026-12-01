@@ -47,18 +47,11 @@
 
         <details>
           <summary>Options</summary>
-          <label>
-            How the notice appears
-            <select id="style">
-              <option value="discreet" selected>Discreet: hidden in the file, with a small grey line in the footer</option>
-              <option value="visible">Visible: printed in full in the footer</option>
-            </select>
-          </label>
           <label class="check">
             <input id="watermark" type="checkbox" checked />
             <span>
-              Print the copy ID faintly across every page
-              <span class="hint">It shows up in any screenshot and cannot be cropped off.</span>
+              Hide the copy ID inside every page
+              <span class="hint">An invisible mark that lets a screenshot of a full page be traced.</span>
             </span>
           </label>
           <label class="check">
@@ -109,6 +102,20 @@
         </div>
       </section>
 
+      <section class="card" aria-labelledby="traceTitle">
+        <h2 id="traceTitle">Trace a copy</h2>
+        <p class="hint">
+          Found one of your documents where it should not be? Drop the PDF, or a screenshot of
+          a full page, into this box to read its hidden copy ID.
+        </p>
+        <label id="traceDrop" class="drop small" for="traceFile">
+          <strong>Drop a PDF or a screenshot here</strong>
+          <span>or click to choose one</span>
+          <input id="traceFile" type="file" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" />
+        </label>
+        <p id="traceStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+
       <section class="card plain" aria-labelledby="limitsTitle">
         <h2 id="limitsTitle">What this does and does not do</h2>
         <ul class="limits">
@@ -118,26 +125,27 @@
             handed to you.
           </li>
           <li>
-            <strong>In the discreet style, the full notice is hidden, not gone.</strong> It does
-            not show on screen or paper, but anyone who selects all the text on a page and pastes
-            it somewhere will see it. Expect the other side to find it, and be ready to explain it.
+            <strong>The notice is hidden, not gone.</strong> It does not show on screen or paper,
+            but anyone who selects all the text on a page and pastes it somewhere will see it.
+            Expect the other side to find it, and be ready to explain it.
           </li>
           <li>
-            <strong>It marks every page with a copy ID</strong> that travels with screenshots, so
-            a leaked page can be traced to the person it was sent to.
+            <strong>It hides a copy ID inside every page.</strong> The mark cannot be seen, and it
+            survives screenshots, resizing, and re-saving of a full page. It cannot be read from a
+            crop of a few lines, and someone who knows how it works can remove it.
           </li>
           <li>
             <strong>It does not stop an AI that looks at the page as a picture.</strong> Claude
-            does this, and so does anyone who takes a screenshot. Those tools will see the notice
-            and the watermark, but they can still read the page.
+            does this, and so does anyone who takes a screenshot. Those tools receive the hidden
+            notice, but they can still read the page.
           </li>
           <li>
             <strong>Search and screen readers stop working</strong> on the protected copy. Keep
             your original for your own records.
           </li>
           <li>
-            <strong>The page is shrunk slightly</strong>, between two and five percent, to make
-            room for the footer, so nothing in your document is covered by it.
+            <strong>The page is shrunk about two percent</strong> to make room for a small grey
+            line at the bottom, so nothing in your document is covered by it.
           </li>
         </ul>
       </section>
