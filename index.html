@@ -14,8 +14,9 @@
           <img class="logo" src="./logo.svg" alt="" width="44" height="44" />
           <h1>Protect a PDF before it leaves your desk.</h1>
           <p class="lede">
-            Your copy looks and prints the same. Inside, it tells AI tools you haven't authorized
-            them, and carries an ID that traces it back to whoever you sent it to.
+            Your copy looks and prints the same. It tells AI tools you haven't authorized them,
+            carries an ID that traces it back to its recipient, and, if you choose, opens only for
+            the people you encrypt it to.
           </p>
 
           <div class="fields">
@@ -29,26 +30,89 @@
             </label>
           </div>
 
+          <fieldset class="modes">
+            <legend>Protection</legend>
+            <label class="mode">
+              <input type="radio" name="mode" value="standard" checked />
+              <span class="mode-body">
+                <span class="mode-name">Standard</span>
+                <span class="mode-what">AI notice, hidden copy ID and rights metadata. Nothing for the recipient to do.</span>
+                <span class="chips"><span class="chip ok">Opens in any PDF reader</span><span class="chip">Deterrence, not access control</span></span>
+              </span>
+            </label>
+            <label class="mode">
+              <input type="radio" name="mode" value="verified" />
+              <span class="mode-body">
+                <span class="mode-name">Compatibility Verified</span>
+                <span class="mode-what">The same copy, checked page by page against the original, with a report you can keep.</span>
+                <span class="chips"><span class="chip ok">Opens in any PDF reader</span><span class="chip">Deterrence, with a report</span></span>
+              </span>
+            </label>
+            <label class="mode">
+              <input type="radio" name="mode" value="cryptographic" />
+              <span class="mode-body">
+                <span class="mode-name">Cryptographic</span>
+                <span class="mode-what">Encrypted to your recipients' certificates. Only they can open it.</span>
+                <span class="chips"><span class="chip warn">Opens in Adobe Acrobat or Reader</span><span class="chip">Others see a cover page</span></span>
+              </span>
+            </label>
+          </fieldset>
+
+          <section id="cryptoPanel" class="panel" hidden aria-labelledby="certTitle">
+            <h3 id="certTitle">Recipient certificates</h3>
+            <p class="panel-note">
+              Use the certificate your recipient already has for secure e-mail (S/MIME) or for Adobe.
+              Ask them for a <code>.cer</code> file, or save a signed e-mail from them as <code>.eml</code>.
+              Only public certificates are accepted; never send or import a private key.
+            </p>
+            <label id="certDrop" class="trace" for="certFile">
+              <input id="certFile" type="file" accept=".cer,.crt,.pem,.der,.p7b,.p7c,.p7s,.eml,application/pkix-cert,application/x-x509-ca-cert,message/rfc822" multiple />
+              <strong>Add a certificate</strong>
+              <span>.cer, .crt, .pem, .p7b, .p7s, or a signed e-mail (.eml)</span>
+            </label>
+            <p id="certStatus" class="status" role="status" aria-live="polite"></p>
+            <ul id="certList" class="certs"></ul>
+            <div class="perm-row">
+              <label class="toggle"><input id="allowPrint" type="checkbox" checked /><span>Allow printing</span></label>
+              <label class="toggle"><input id="allowCopy" type="checkbox" /><span>Allow copying text</span></label>
+            </div>
+            <p class="panel-note">
+              Before relying on a certificate, read its fingerprint to its owner by phone or another
+              channel you trust. Recipients can still print, screenshot or retype what they can read.
+            </p>
+          </section>
+
           <ul id="results" class="results" aria-live="polite"></ul>
 
           <details class="settings">
-            <summary>Settings</summary>
+            <summary>Advanced settings</summary>
             <div class="settings-body">
-              <label class="toggle">
-                <input id="watermark" type="checkbox" checked />
-                <span>Hide the copy ID inside every page</span>
-              </label>
-              <label class="toggle">
-                <input id="lock" type="checkbox" />
-                <span>Lock against copying and editing <small>Court e-filing rejects locked PDFs.</small></span>
-              </label>
-              <label class="field">
-                <span>Sharpness</span>
+              <div class="field" role="radiogroup" aria-labelledby="pagesLabel">
+                <span id="pagesLabel">Pages</span>
+                <label class="toggle">
+                  <input type="radio" name="pages" value="original" checked />
+                  <span>Keep text and structure <small>Searchable, selectable and readable by screen readers. Recommended.</small></span>
+                </label>
+                <label class="toggle">
+                  <input type="radio" name="pages" value="image" />
+                  <span>Flatten to pictures <small>Text extraction then finds only the notice, but OCR and AI that reads images can still read the pages. Not accessible; not for court filings.</small></span>
+                </label>
+              </div>
+              <label class="field" id="dpiField">
+                <span>Sharpness of flattened pages</span>
                 <select id="dpi">
                   <option value="150">Standard, smaller file</option>
                   <option value="200" selected>Sharp</option>
                   <option value="300">Very sharp, larger file</option>
                 </select>
+              </label>
+              <label class="toggle">
+                <input id="watermark" type="checkbox" checked />
+                <span>Hide the copy ID inside every page</span>
+              </label>
+              <label class="toggle" id="lockField">
+                <input id="lock" type="checkbox" />
+                <span>Ask readers not to allow copying and editing <small>No password is needed to open it. Many programs ignore this, and court e-filing rejects it.</small></span>
               </label>
               <label class="field">
                 <span>Notice for AI tools</span>
@@ -85,7 +149,7 @@
             <span class="sheet-done">
               <img id="preview" alt="" />
               <span class="stamp" id="stamp">
-                <span class="stamp-title">Protected</span>
+                <span class="stamp-title" id="stampTitle">Protected</span>
                 <span class="stamp-id" id="stampId"></span>
                 <span class="stamp-to" id="stampTo"></span>
               </span>
@@ -95,30 +159,46 @@
         </div>
       </section>
 
+      <dialog id="signedDialog" class="dialog" aria-labelledby="signedTitle">
+        <form method="dialog">
+          <h3 id="signedTitle">This PDF is digitally signed</h3>
+          <p id="signedText"></p>
+          <p>
+            The protected copy is a changed document, so its signature will not validate on the copy.
+            In Cryptographic mode the signed original is also enclosed, unchanged, inside the encrypted file.
+          </p>
+          <div class="dialog-actions">
+            <button value="cancel" class="button quiet">Don't protect it</button>
+            <button value="continue" class="button">Protect it anyway</button>
+          </div>
+        </form>
+      </dialog>
+
       <section class="register" aria-labelledby="registerTitle">
         <div class="register-head">
           <h2 id="registerTitle">Your copies</h2>
-          <p>Kept only in this browser.</p>
+          <p>Kept only in this browser. <span id="chainStatus"></span></p>
         </div>
 
         <label id="traceDrop" class="trace" for="traceFile">
           <input id="traceFile" type="file" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" />
           <strong>Found one of your copies somewhere?</strong>
-          <span>Drop the PDF or a screenshot here to see who it went to.</span>
+          <span>Drop the PDF or a screenshot here to see which copy it is.</span>
         </label>
         <p id="traceStatus" class="status" role="status" aria-live="polite"></p>
 
         <div class="tablewrap">
           <table id="ledger">
             <thead>
-              <tr><th>Copy ID</th><th>Date</th><th>Sent to</th><th>File</th></tr>
+              <tr><th>Copy ID</th><th>Date</th><th>Protection</th><th>Sent to</th><th>File</th></tr>
             </thead>
             <tbody></tbody>
           </table>
         </div>
         <p id="ledgerEmpty" class="empty">Copies you protect will be listed here, so you can look one up later.</p>
         <div class="register-actions">
-          <button type="button" id="exportLedger" class="button quiet">Save as spreadsheet</button>
+          <button type="button" id="exportCsv" class="button quiet">Save as spreadsheet</button>
+          <button type="button" id="exportJson" class="button quiet">Save full record (JSON)</button>
           <button type="button" id="clearLedger" class="textbutton">Clear list</button>
         </div>
       </section>
@@ -127,14 +207,15 @@
         <details>
           <summary>What this does, and what it can't do</summary>
           <ul>
-            <li>Each page becomes a picture, so copying, search and text extraction find nothing. Keep your original.</li>
-            <li>The notice sits in the file as invisible text. Tools that read a PDF's text get only the notice.</li>
-            <li>AI that looks at the page as a picture can still read it. ChatGPT, Claude and Gemini also receive the notice when the PDF itself is uploaded, but not from a screenshot.</li>
-            <li>The copy ID survives screenshots and crops of a few inches. Heavy compression or a photo at an angle can defeat it.</li>
-            <li>Don't use this on documents you produce in discovery. They need to stay searchable.</li>
+            <li><b>Standard and Compatibility Verified</b> are deterrence and provenance, not access control. Anyone who can open the file can read it, screenshot it, or upload it.</li>
+            <li>The notice sits in the file as invisible text and in its metadata. AI tools that read it may tell their user; many will ignore it.</li>
+            <li>The copy ID is hidden in the page colours. It survives screenshots, moderate JPEG compression and grayscale, and can be read from a crop of a few inches. Heavy compression, photos at an angle, or someone who knows the scheme can remove it.</li>
+            <li>A copy ID match shows which copy a file or picture came from. It does not show that anyone uploaded it to an AI service, and nothing here reports back to you.</li>
+            <li><b>Cryptographic</b> copies open only for holders of the matching private keys, in Adobe Acrobat or Reader. Browsers, Preview and most phone apps show a cover page. Once open, the content can still be reproduced.</li>
+            <li>Never file an encrypted or flattened copy with a court. For discovery productions, agree on the form of production first.</li>
           </ul>
         </details>
-        <p>Runs entirely in your browser. Nothing is uploaded.</p>
+        <p>Runs entirely in your browser. Nothing is uploaded, and the page makes no outside connections.</p>
       </footer>
     </main>
     <script type="module" src="./src/main.js"></script>

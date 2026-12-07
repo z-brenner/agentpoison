@@ -28,6 +28,7 @@ import {
   rgb,
 } from '@cantoo/pdf-lib';
 import { printable, wrap, breakable } from './text.js';
+import { setMetadata } from './xmp.js';
 
 const pdfDate = (d) => {
   const p = (n) => String(n).padStart(2, '0');
@@ -136,14 +137,13 @@ export async function buildWrapper(o) {
   );
   catalog.set(PDFName.of('PageMode'), PDFName.of('UseAttachments'));
 
-  doc.setTitle(`Encrypted: ${o.title}`, { showInWindowTitleBar: true });
-  doc.setAuthor(o.firm);
-  doc.setSubject(`Certificate-encrypted document, copy ${o.copyId}`);
-  doc.setKeywords(['encrypted-payload', `copy-id-${o.copyId}`]);
-  doc.setCreator(o.firm);
-  doc.setProducer('AgentPoison');
-  doc.setCreationDate(now);
-  doc.setModificationDate(now);
+  setMetadata(doc, {
+    title: `Encrypted: ${o.title}`,
+    author: o.firm,
+    rights: o.notice || `Certificate-encrypted document, copy ${o.copyId}. Not for text and data mining.`,
+    keywords: `encrypted-payload copy-id-${o.copyId}`,
+    date: now,
+  });
   doc.setLanguage('en');
 
   return doc.save({ useObjectStreams: false });

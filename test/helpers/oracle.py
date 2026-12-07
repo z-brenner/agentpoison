@@ -1,7 +1,7 @@
 """Independent decryption oracle for tests: pyHanko (PDF) and the cryptography
 package. Reads a PDF encrypted with the public-key handler and the recipient's
 private key, prints JSON with page count and extracted text."""
-import json, sys
+import hashlib, json, sys
 from pyhanko.pdf_utils.reader import PdfFileReader
 from pyhanko.pdf_utils.crypt import SimpleEnvelopeKeyDecrypter
 
@@ -26,13 +26,14 @@ def main():
         for i in range(out['pages']):
             pass
         names = r.root.get('/Names')
+        names = names.get_object() if names is not None else None
         out['embedded'] = []
         if names is not None and '/EmbeddedFiles' in names:
-            arr = names['/EmbeddedFiles']['/Names']
+            arr = names['/EmbeddedFiles'].get_object()['/Names']
             for j in range(0, len(arr), 2):
                 fs = arr[j+1].get_object()
                 data = fs['/EF']['/F'].get_object().data
-                out['embedded'].append({'name': str(arr[j]), 'size': len(data), 'head': data[:8].decode('latin1')})
+                out['embedded'].append({'name': str(arr[j]), 'size': len(data), 'head': data[:8].decode('latin1'), 'sha256': hashlib.sha256(data).hexdigest()})
         # write a decrypted copy for downstream tools (pdftotext etc.)
         if len(sys.argv) > 4:
             from pyhanko.pdf_utils.writer import copy_into_new_writer
