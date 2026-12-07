@@ -163,3 +163,34 @@ test('embedding changes only light pixels and by at most a few levels', () => {
   }
   assert.ok(changed > 0);
 });
+
+test('candidate choice: registered IDs win, and two different IDs read equally well give no answer', async () => {
+  const { _internal } = await import('../src/watermark-core.js');
+  const { pick } = _internal;
+  const c = (id, method, distance, snr, rotation = 0) => ({ id, method, distance, snr, rotation, feature: 'chroma' });
+  // A blind read of an ID nobody issued must not beat a register match, even
+  // when the blind read is exact. (The benchmark caught exactly this case: a
+  // structured misreading of a page turned half a turn passed the CRC.)
+  const known = new Set(['CAFEBABE00']);
+  assert.equal(pick([c('1234567890', 'blind', 0, 21), c('CAFEBABE00', 'ledger', 1, 18, 180)], 56, 1, known).id, 'CAFEBABE00');
+  // Without a register, two exact reads of different IDs are ambiguous.
+  assert.equal(pick([c('1234567890', 'blind', 0, 21), c('CAFEBABE00', 'blind', 0, 18, 180)], 112, 0, null), null);
+  // A blind read is still reported when no registered ID was read.
+  assert.equal(pick([c('1234567890', 'blind', 0, 21)], 56, 1, known).id, '1234567890');
+  // Weak readings are ignored.
+  assert.equal(pick([c('1234567890', 'blind', 0, MIN_SNR / 2)], 56, 0, null), null);
+});
+
+test('a page turned a quarter turn whose upright read has a chance CRC match gives no wrong ID', () => {
+  // Found by a stress run: read upright, this page gives a weak (SNR 1.6)
+  // exact match on 0E452A6ABD, a 2^-16 chance event among ~1200 trials, and
+  // the detector used to stop there.
+  const img = shrinkRGBA(page(150, 7), 1000);
+  embedRGBA(img, '9142E4AF78', 1000 / 792);
+  for (const q of [1, 3]) {
+    const got = detectRGBA(rotate90RGBA(img, q));
+    assert.ok(!got || got.id === '9142E4AF78', `quarter turns ${q}: read ${got?.id}`);
+    const reg = detectRGBA(rotate90RGBA(img, q), { knownIds: ['9142E4AF78'] });
+    assert.equal(reg?.id, '9142E4AF78');
+  }
+});

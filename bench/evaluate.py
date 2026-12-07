@@ -350,6 +350,7 @@ def evaluate(fixture, decoys):
             res["truth"] = "pdftotext-of-original"
         res["truthWords"] = sum(truth.values())
         truth_sh = shingles(truth_text)
+        ocr_sh = shingles(base_ocr.get("text", ""))
 
         def summarize(ex, ocr, copy_id=None):
             s = {}
@@ -364,7 +365,10 @@ def evaluate(fixture, decoys):
                 else:
                     s[name] = {"ok": False, "error": r["error"], "ms": r["ms"]}
             if ocr is not None:
-                s["ocr-page1"] = ({"ok": True, "recovery": recovery(page1_truth or truth, words(ocr["text"]))}
+                # Phrases are compared with OCR of the original's page 1, so OCR's
+                # own misreadings do not count against the copy.
+                s["ocr-page1"] = ({"ok": True, "recovery": recovery(page1_truth or truth, words(ocr["text"])),
+                                   "phrases": phrase_recovery(ocr_sh, ocr["text"])}
                                   if ocr["ok"] else {"ok": False, "error": ocr["error"]})
                 if ocr["ok"] and copy_id:
                     s["ocr-page1"]["copyId"] = copy_id in ocr["text"].replace(" ", "")

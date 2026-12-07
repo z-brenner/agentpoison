@@ -46,6 +46,19 @@ for e in EX:
     row.append(rng([v.get("recovery") for v in rv if v and v["ok"]]) if e != "ocr-page1" else "n/a")
     print("| " + " | ".join(row) + " |")
 
+print("\n### Phrase recovery by extractor (share of the original's 6-word phrases found; min–max)\n")
+print("Word recovery counts words wherever they appear, so the protection notice and a cover page score a few percent "
+      "even when none of the document's text is present. Phrase recovery does not.\n")
+print("| Extractor | " + " | ".join(LABEL[c] for c in CFG) + " |")
+print("|---|" + "---|" * len(CFG))
+for e in EX:
+    row = [e]
+    sel = [r for r in res if e == "ocr-page1" or not r["fixture"].startswith("scanned")]
+    for c in CFG:
+        vals = [r["configs"][c]["extract"][e] for r in sel if "extract" in r["configs"].get(c, {})]
+        row.append(rng([v.get("phrases") for v in vals if v["ok"]]))
+    print("| " + " | ".join(row) + " |")
+
 print("\n### Notice and copy ID in the extracted text (fixtures where present / total)\n")
 print("| Extractor | " + " | ".join(LABEL[c] for c in CFG) + " |")
 print("|---|" + "---|" * len(CFG))
@@ -108,3 +121,37 @@ for cfg in CFG:
     ms = [a["ms"] for a in app["runs"] if a["config"] == cfg]
     print(f"| {LABEL[cfg]} | {st.median(ms) / 1000:.1f} s | {max(ms) / 1000:.1f} s |")
 print(f"\nRequests to anything other than the local test server during all {len(app['runs'])} runs: {len(app['outsideRequests'])}.")
+
+wm = json.loads((R / "watermark.json").read_text())
+print(f"\n### Watermark robustness: page 1 of {len(wm['pages'])} fixtures at {wm['dpi']} dpi, "
+      f"correct reads / wrong IDs (register of {wm['ledger_size']} IDs)\n")
+keys = list(wm["robustness"])
+print("| Condition | " + " | ".join(k.replace("|", ", ") for k in keys) + " |")
+print("|---|" + "---|" * len(keys))
+wrong_total = 0
+for attack in wm["attacks"]:
+    row = [attack]
+    for k in keys:
+        cells = wm["robustness"][k].get(attack, {})
+        ok = sum(1 for v in cells.values() if v["outcome"] == "read")
+        bad = sum(1 for v in cells.values() if v["outcome"] == "WRONG")
+        wrong_total += bad
+        row.append(f"{ok}/{len(cells)}" + (f", **{bad} wrong**" if bad else ""))
+    print("| " + " | ".join(row) + " |")
+print(f"\nWrong IDs in all {sum(len(c) for k in keys for c in wm['robustness'][k].values())} marked reads: {wrong_total}.")
+fp = wm["false_positives"]
+print(f"\nUnmarked input: {fp['trials']} reads, {fp['blind_false']} blind and {fp['ledger_false']} register false matches. "
+      f"Grid SNR on unmarked input: median {fp['unmarked_max_snr']['median']}, max {fp['unmarked_max_snr']['max']}. "
+      f"SNR of correct reads: min {fp['marked_read_snr']['min']}, median {fp['marked_read_snr']['median']}.")
+print("\n| Mark | Pixels changed | Mean ΔE00 | 99th pct ΔE00 | Max ΔE00 |")
+print("|---|---|---|---|---|")
+by = {}
+for k, v in wm["visibility_ciede2000"].items():
+    by.setdefault(k.split("|")[1], []).append(v)
+for m, vs in by.items():
+    print(f"| {m} | {rng([v['changed_fraction'] for v in vs])} | {min(v['mean'] for v in vs)}–{max(v['mean'] for v in vs)} | "
+          f"{min(v['p99'] for v in vs)}–{max(v['p99'] for v in vs)} | {max(v['max'] for v in vs)} |")
+print(f"\nKnown-grid reads of whole documents: " + "; ".join(
+    f"{f}: {'correct' if v['got'] == v['expected'] else 'WRONG' if v['got'] else 'not read'} (SNR {v['snr']:.0f})"
+    for f, v in wm["known_grid"].items()))
+print(f"\nBlind detection time per page: median {wm['detect_ms']['median']} ms, 90th percentile {wm['detect_ms']['p90']} ms, max {wm['detect_ms']['max']} ms.")

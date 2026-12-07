@@ -444,6 +444,8 @@ export const LEDGER_RADIUS = 3;
 // false readings is the CRC-16 (blind) or the ledger distance (assisted),
 // whose bounds are computed below and reported with every reading.
 export const MIN_SNR = 1.6;
+// A reading at least this strong ends the orientation search early.
+const STRONG_SNR = 4;
 
 function binom(n, k) {
   let r = 1;
@@ -567,10 +569,15 @@ function searchGrids(pairDiff, W, H, delta) {
   });
 }
 
-function pick(found, trials, idCount) {
+function pick(found, trials, idCount, known) {
   // Prefer an exact blind read; then the closest ledger match. Ties on
-  // different IDs are ambiguous and give no answer.
-  const ok = found.filter((f) => f.snr >= MIN_SNR);
+  // different IDs are ambiguous and give no answer. With a register, readings
+  // of registered IDs win over a blind read of an ID nobody issued.
+  let ok = found.filter((f) => f.snr >= MIN_SNR);
+  if (known) {
+    const registered = ok.filter((f) => known.has(f.id));
+    if (registered.length) ok = registered;
+  }
   if (!ok.length) return null;
   ok.sort((a, b) => a.distance - b.distance || b.snr - a.snr);
   const best = ok[0];
@@ -589,7 +596,7 @@ function pick(found, trials, idCount) {
  * @param {{width,height,data}} input  RGBA
  * @param {object} [opts]
  * @param {string[]} [opts.knownIds]   issued copy IDs, enabling ledger-assisted matching
- * @param {boolean} [opts.rotations]   also try 90/180/270 degrees and deskewing (default true)
+ * @param {boolean} [opts.rotations]   also try 90/270 degrees and deskewing (default true; 180 is always read, as a check)
  * @param {number} [opts.maxSide]      working resolution (default 1200)
  * @param {boolean} [opts.diagnostics] on no reading, return {id:null, maxSnr, trials} instead of null
  * @returns {null | {id, method:'blind'|'ledger', distance, snr, feature, rotation, trials, falseMatchBound}}
@@ -600,40 +607,60 @@ export function detectRGBA(input, opts = {}) {
     ? opts.knownIds.filter((k) => /^[0-9A-F]{10}$/i.test(k)).map((k) => [k.toUpperCase(), idToBits(k.toUpperCase())])
     : null;
   const idCount = knownBits?.length ?? 0;
+  const known = knownBits ? new Set(knownBits.map(([k]) => k)) : null;
   let trials = 0;
   let maxSnr = 0; // largest signal-to-noise seen on any grid, for calibration
 
-  const attempt = (pic, rotation) => {
-    const found = [];
+  const gather = (pic, rotation, feature, found) => {
+    const delta = FEATURES[feature].delta;
+    const ints = integrals(pic, feature);
+    const pairDiff = makePairDiff(ints);
+    for (const grid of searchGrids(pairDiff, pic.width, pic.height, delta)) {
+      trials += BITS;
+      const { snr, out } = readings(collect(pairDiff, pic.width, pic.height, grid, delta), knownBits, delta);
+      if (snr > maxSnr) maxSnr = snr;
+      for (const r of out) found.push({ ...r, feature, rotation, cell: grid.cell });
+    }
+    return found;
+  };
+
+  // A blind reading is a 56-bit word that passes a 16-bit CRC, so each grid
+  // and alignment tried passes by chance with probability 2^-16, and a page
+  // read at the wrong orientation is structured enough to do so more often.
+  // The benchmark found both: an exact misreading of a page turned half a
+  // turn, and a weak chance match on a page turned a quarter turn, each
+  // returned before the right orientation had been tried. So a search only
+  // stops early on a strong reading of a registered (or, without a register,
+  // any) ID; otherwise every orientation is read and pick() gives no answer
+  // if two different IDs are read equally well.
+  const views = new Map();
+  const view = (pic, q) => {
+    const key = `${pic === img ? 'img' : 'skew'}${q}`;
+    if (!views.has(key)) views.set(key, q ? rotate90RGBA(pic, q) : pic);
+    return views.get(key);
+  };
+  const strong = (g) => g && g.snr >= STRONG_SNR && (!known || known.has(g.id));
+  const search = (pic, base, quarterTurns) => {
     for (const feature of ['chroma', 'luma']) {
-      const delta = FEATURES[feature].delta;
-      const ints = integrals(pic, feature);
-      const pairDiff = makePairDiff(ints);
-      for (const grid of searchGrids(pairDiff, pic.width, pic.height, delta)) {
-        trials += BITS;
-        const { snr, out } = readings(collect(pairDiff, pic.width, pic.height, grid, delta), knownBits, delta);
-        if (snr > maxSnr) maxSnr = snr;
-        for (const r of out) found.push({ ...r, feature, rotation, cell: grid.cell });
+      const found = [];
+      let got = null;
+      for (const pair of quarterTurns) {
+        for (const q of pair) gather(view(pic, q), (base + q * 90) % 360, feature, found);
+        got = pick(found, trials, idCount, known);
+        if (strong(got)) return got;
       }
-      const got = pick(found, trials, idCount);
       if (got) return got;
     }
     return null;
   };
 
   const finish = (got) => (got ? { ...got, maxSnr } : opts.diagnostics ? { id: null, maxSnr, trials } : null);
-  let got = attempt(img, 0);
+  const turns = opts.rotations === false ? [[0, 2]] : [[0, 2], [1, 3]];
+  let got = search(img, 0, turns);
   if (got || opts.rotations === false) return finish(got);
-  for (const q of [2, 1, 3]) {
-    got = attempt(rotate90RGBA(img, q), q * 90);
-    if (got) return finish(got);
-  }
   const skew = estimateSkew(img);
-  if (Math.abs(skew) >= 0.2) {
-    got = attempt(rotateRGBA(img, skew), skew);
-    if (got) return finish(got);
-  }
-  return finish(null);
+  if (Math.abs(skew) >= 0.2) got = search(rotateRGBA(img, skew), skew, [[0, 2]]);
+  return finish(got);
 }
 
 /**
@@ -659,8 +686,12 @@ export function detectKnownGrid(pages, pxPerPt, opts = {}) {
       readings(acc, knownBits, delta).out.map((r) => ({ ...r, feature, rotation: 0, cell })),
       BITS,
       knownBits?.length ?? 0,
+      knownBits ? new Set(knownBits.map(([k]) => k)) : null,
     );
     if (got) return got;
   }
   return null;
 }
+
+/** For tests only. */
+export const _internal = { pick };
