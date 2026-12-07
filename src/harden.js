@@ -247,7 +247,7 @@ async function checkOutput(bytes, expected, copyId) {
       if (n === 1) {
         text = pageText;
         const canvas = await renderPage(page, 1.25);
-        if (copyId) markOk = detectWatermark(canvas) === copyId;
+        if (copyId) markOk = detectWatermark(canvas, { rotations: false })?.id === copyId;
         const small = document.createElement('canvas');
         small.width = Math.round(canvas.width * 0.9);
         small.height = Math.round(canvas.height * 0.9);
@@ -309,7 +309,7 @@ export async function traceFile(file, passwords = []) {
       }
       for (let n = 1; n <= limit; n++) {
         const canvas = await renderPage(await doc.getPage(n), 1.5);
-        const id = detectWatermark(canvas);
+        const id = detectWatermark(canvas)?.id ?? null;
         canvas.width = canvas.height = 0;
         if (id) return { id, how: 'watermark' };
       }
@@ -332,7 +332,7 @@ export async function traceFile(file, passwords = []) {
   canvas.height = bitmap.height;
   canvas.getContext('2d').drawImage(bitmap, 0, 0);
   bitmap.close?.();
-  const id = detectWatermark(canvas);
+  const id = detectWatermark(canvas)?.id ?? null;
   canvas.width = canvas.height = 0;
   return { id, how: id ? 'watermark' : '' };
 }
