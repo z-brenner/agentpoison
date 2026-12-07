@@ -117,7 +117,7 @@ The results go to `bench/results/watermark.json`.
 ## How to read the numbers
 
 - **Recovery is exposure, not protection.** Standard and Verified copies keep the text on purpose, so near-100% recovery is the intended result. Only the encrypted document's figures speak to confidentiality.
-- **"Read" for the copy ID means the correct ID, not just any ID.** A wrong ID would be reported as such. None occurred.
+- **"Read" for the copy ID means the correct ID, not just any ID.** A wrong ID is reported as such. Earlier runs found some; they and the fixes are described in `docs/benchmark-results.md`.
 - **A blind false-match bound is computed for every reading:** the number of trials divided by 2^16. A register-assisted bound is the number of trials × the number of IDs in the register × V(56,3) / 2^56, where V(56,3) = 29,317 is the number of 56-bit words within Hamming distance 3. Observing 0 false positives in n trials gives a 95% upper bound of about 3/n on the per-trial rate (the rule of three). It does not prove the rate is zero.
 - **PSNR above about 40 dB** is generally invisible on text pages. The flattened copies' 21–28 dB comes mostly from re-rasterising text: anti-aliasing and JPEG ringing at glyph edges. It is visible as softness at high zoom, not at reading size. The app's own appearance check flags it.
 - **Timing** is from one machine (a 4-core cloud container) and is indicative only.

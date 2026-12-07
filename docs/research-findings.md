@@ -104,7 +104,7 @@ Verdict: implemented and verified as delivered text; **experimental** as a behav
 
 ### Flattening to images
 
-1. **Effect on AI**: text extraction recovers only the notice. OCR and vision models read the pages almost perfectly (measured: Tesseract recovers about 98–99% of page-1 words). It is friction against text-only pipelines, not protection.
+1. **Effect on AI**: text extraction recovers only the notice. OCR reads them as well as it reads the original. Tesseract, with the English model, recovered 98–100% of page-1 words from the flattened copies of the English fixtures, the same as from the originals. On the multilingual fixture it recovered about 51% of both, because it has no model for the other scripts. Assume vision models read flattened pages as well as OCR does. It is friction against text-only pipelines, not protection.
 2. **Readers**: opens everywhere. Pages look the same at normal zoom and are soft at high zoom. Files are larger.
 3. **Recipient steps**: none.
 4. **Legitimate use**: destroys search, selection, screen-reader access, links and forms. Fails 2d Cir. L.R. 25.1(e), FRCP 34 production expectations and WCAG.

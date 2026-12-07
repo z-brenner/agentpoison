@@ -35,7 +35,7 @@ Chrome, Edge and Firefox were not run as complete products. Their PDF engines (P
 | PDF/A claim | Not carried: TDMRep metadata is not PDF/A-valid | Not carried | Not carried (PDF/A forbids encryption) |
 | PDF/UA | Tags kept; the overlay is an `/Artifact` | Lost | Kept |
 | Printing | Normal | Normal | Normal, unless the sender turned printing off (advisory) |
-| File size | About +10–60%, mostly the embedded notice font and metadata on small files | Several times larger (JPEG pages) | Wrapper plus encrypted copy |
+| File size | A fixed 25–35 KB per document on the fixtures (+62 KB on the dense exhibit): one page of copy-ID cells per page size, plus the notice and metadata. That is 1.25–1.77× on these 35–250 KB files, and little on large ones | 4–46× on text documents (JPEG pages); 1.2× on a scan | 1.06–2.74× the original on the fixtures (the encrypted copy plus the cover document) |
 
 ## Signed PDFs
 

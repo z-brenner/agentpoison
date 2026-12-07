@@ -68,6 +68,17 @@ A failed check blocks the download. A "review" result allows it, with the warnin
 
 "Both" modules are pure JavaScript over `Uint8Array` and Web Crypto. They are tested directly in Node (`npm test`) against independent tools: OpenSSL, pyHanko, qpdf, Poppler and PDFium.
 
+## Reading a copy ID
+
+The ID is 40 bits plus a 16-bit CRC, written as a repeating grid of faint cells (`src/watermark-core.js`). A reading is accepted by these rules, each of which came from a failure the benchmark found (`docs/benchmark-results.md`):
+
+- **Register first.** When the register of issued IDs is available, a reading of an issued ID (at most 3 bits wrong) wins over a blind reading of an ID nobody issued. Its false-match bound is the number of trials × IDs × 29,317 / 2^56.
+- **Blind readings need more signal.** A blind reading rests on the CRC alone, so each grid and alignment tried passes by chance with probability 2^-16. Its bound is the number of trials / 2^16, and a full search tries a few thousand. Blind readings of unregistered IDs need signal-to-noise 2.5; register matches need 1.6.
+- **Orientation is checked, not assumed.** The page turned half a turn is always read too. The search stops early only on a strong reading (signal-to-noise 4) of a registered ID, or of any ID without a register; otherwise every orientation is read.
+- **Ambiguity gives no answer.** If two different IDs read equally well, nothing is returned.
+
+The app shows a blind reading of an ID that is not in this browser's register as a possible copy, with its false-match bound. A match is evidence of which issued copy a picture came from. It is not proof of an upload.
+
 ## Dependencies shipped to the browser
 
 | Package | Version | Licence | Use |

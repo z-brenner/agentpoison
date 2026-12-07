@@ -45,7 +45,8 @@ The AgentPoison Bench (`bench/`) drives the built app over twelve synthetic lega
 
 - Standard and Verified copies keep the text: every extractor recovers what it recovered from the original. Seven of the eight extractors also return the notice and copy ID. pymupdf4llm, a converter built to feed PDFs to language models, drops invisible text, so the notice doesn't reach pipelines that use it.
 - The Cryptographic mode's encrypted document was refused by all eight engines, decrypted by pyHanko with the recipient's key, and carried a byte-identical signed original whose signature still validates. The wrapper exposes only its cover page.
-- The copy ID was read from every output in every mode, from the PDF and from page 1 alone, and never from an unmarked original.
+- The copy ID was read from every output in every mode, from the PDF and from page 1 alone, and never from an unmarked original. Under heavy JPEG compression, small crops and greyscale it often isn't read. The bench also caught the detector returning a wrong ID in rare cases (a turned page, a destroyed mark); that was fixed and is described in the results.
+- Keep-text copies differ from the original only by the faint copy-ID tint: 46–47 dB PSNR in PDFium on every page.
 - No request left the machine in 48 runs.
 
 Things that were **not tested**: Acrobat, Preview, Edge, Chrome, Firefox and phones as products, physical printing, screen readers, and any commercial AI service. These are listed in the results as manual checks.
