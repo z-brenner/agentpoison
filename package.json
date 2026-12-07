@@ -9,7 +9,8 @@
     "assets": "node scripts/copy-assets.mjs",
     "dev": "npm run assets && vite",
     "build": "npm run assets && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
