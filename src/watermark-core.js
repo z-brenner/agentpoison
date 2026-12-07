@@ -446,6 +446,13 @@ export const LEDGER_RADIUS = 3;
 export const MIN_SNR = 1.6;
 // A reading at least this strong ends the orientation search early.
 const STRONG_SNR = 4;
+// A blind reading of an ID that is not in the register rests on the CRC alone,
+// and a full search tries a few thousand grids and alignments, so chance
+// matches occur; the benchmark saw them at signal-to-noise 1.6-1.9 on pages
+// whose mark had been destroyed. Such readings need at least this much signal.
+// (About 5% of correct blind reads in the benchmark were weaker; with a
+// register they are still matched.)
+export const BLIND_MIN_SNR = 2.5;
 
 function binom(n, k) {
   let r = 1;
@@ -573,7 +580,7 @@ function pick(found, trials, idCount, known) {
   // Prefer an exact blind read; then the closest ledger match. Ties on
   // different IDs are ambiguous and give no answer. With a register, readings
   // of registered IDs win over a blind read of an ID nobody issued.
-  let ok = found.filter((f) => f.snr >= MIN_SNR);
+  let ok = found.filter((f) => f.snr >= (f.method === 'blind' && !known?.has(f.id) ? BLIND_MIN_SNR : MIN_SNR));
   if (known) {
     const registered = ok.filter((f) => known.has(f.id));
     if (registered.length) ok = registered;

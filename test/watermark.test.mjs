@@ -177,8 +177,12 @@ test('candidate choice: registered IDs win, and two different IDs read equally w
   assert.equal(pick([c('1234567890', 'blind', 0, 21), c('CAFEBABE00', 'blind', 0, 18, 180)], 112, 0, null), null);
   // A blind read is still reported when no registered ID was read.
   assert.equal(pick([c('1234567890', 'blind', 0, 21)], 56, 1, known).id, '1234567890');
-  // Weak readings are ignored.
+  // Weak readings are ignored, and a blind reading of an unregistered ID needs
+  // more signal than a register match.
   assert.equal(pick([c('1234567890', 'blind', 0, MIN_SNR / 2)], 56, 0, null), null);
+  assert.equal(pick([c('1234567890', 'blind', 0, 1.83)], 4000, 0, null), null);
+  assert.equal(pick([c('1234567890', 'blind', 0, 1.83)], 4000, 1, known), null);
+  assert.equal(pick([c('CAFEBABE00', 'ledger', 2, 1.83)], 4000, 1, known).id, 'CAFEBABE00');
 });
 
 test('a page turned a quarter turn whose upright read has a chance CRC match gives no wrong ID', () => {
