@@ -5,7 +5,7 @@
 import { PDFDocument, AFRelationship, PDFName, PDFDict, PDFStream, PDFArray, PDFRef } from '@cantoo/pdf-lib';
 import { addOverlay } from './pdf/overlay.js';
 import { setMetadata } from './pdf/xmp.js';
-import { inspectPdf, scanOutput, latin1 } from './pdf/inspect.js';
+import { inspectPdf, scanOutput, latin1, SAFE_URI, uriOf } from './pdf/inspect.js';
 import { encryptPdfForRecipients } from './pdf/pubsec.js';
 import { buildWrapper } from './pdf/wrapper.js';
 import { parse, readOid, toHex } from './crypto/der.js';
@@ -98,11 +98,11 @@ export function preflight(facts, o) {
   return notes;
 }
 
-const ACTIVE_ACTIONS = new Set(['JavaScript', 'Launch', 'SubmitForm', 'ImportData', 'GoToR', 'GoToE', 'URI', 'Rendition', 'Movie', 'Sound', 'RichMediaExecute', 'Hide', 'SetOCGState', 'GoTo3DView']);
+const ACTIVE_ACTIONS = new Set(['JavaScript', 'Launch', 'SubmitForm', 'ImportData', 'GoToR', 'GoToE', 'Rendition', 'Movie', 'Sound', 'RichMediaExecute', 'Hide', 'SetOCGState', 'GoTo3DView']);
 const MEDIA_ANNOTS = new Set(['FileAttachment', 'RichMedia', 'Movie', 'Sound', 'Screen', '3D']);
 
 /**
- * Removes scripts, actions, media and attachments by cutting every reference
+ * Removes scripts, actions other than web links, media and attachments by cutting every reference
  * to them, then drops whatever is no longer reachable from the trailer.
  */
 function stripActive(doc) {
@@ -111,6 +111,8 @@ function stripActive(doc) {
     const d = v instanceof PDFRef ? ctx.lookup(v) : v;
     if (!(d instanceof PDFDict)) return false;
     const s = d.lookup(PDFName.of('S'));
+    // web links (http, https, mailto) stay: they act only when clicked, and readers ask first
+    if (s === PDFName.of('URI')) return !SAFE_URI.test(uriOf(d) ?? '');
     return d.has(PDFName.of('JS')) || (s instanceof PDFName && ACTIVE_ACTIONS.has(s.decodeText()));
   };
   for (const k of ['OpenAction', 'AA', 'AF', 'Collection']) doc.catalog.delete(PDFName.of(k));

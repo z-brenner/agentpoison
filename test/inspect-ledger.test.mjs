@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PDFDocument, PDFName, PDFString } from '@cantoo/pdf-lib';
+import { PDFDocument, PDFName, PDFString, PDFHexString } from '@cantoo/pdf-lib';
 import { inspectPdf, scanOutput, _internal } from '../src/pdf/inspect.js';
 import { buildXmp, setMetadata } from '../src/pdf/xmp.js';
 import { appendRecord, verifyChain, migrateLegacy, toCsv, toJson, fromJson, findCopy, GENESIS } from '../src/ledger.js';
@@ -38,7 +38,7 @@ async function withExtras(extra) {
   return doc.save({ useObjectStreams: false });
 }
 
-test('inspect and scan: scripts, open actions, links and attachments are reported', async () => {
+test('inspect and scan: scripts, open actions, non-web links and attachments are reported', async () => {
   const js = await withExtras((doc) => {
     const action = doc.context.obj({ S: 'JavaScript', JS: PDFString.of('app.alert(1)') });
     doc.catalog.set(PDFName.of('OpenAction'), doc.context.register(action));
@@ -53,7 +53,14 @@ test('inspect and scan: scripts, open actions, links and attachments are reporte
     const a = doc.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [0, 0, 10, 10], A: { S: 'URI', URI: PDFString.of('https://example.com/') } });
     doc.getPage(0).node.set(PDFName.of('Annots'), doc.context.obj([doc.context.register(a)]));
   });
-  assert.equal((await scanOutput(uri)).ok, false);
+  // a web link is ordinary content: it does nothing until clicked
+  assert.equal((await scanOutput(uri)).ok, true);
+  assert.equal((await inspectPdf(uri)).links, 1);
+  const jsUri = await withExtras((doc) => {
+    const a = doc.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [0, 0, 10, 10], A: { S: 'URI', URI: PDFHexString.fromText('javascript:alert(1)') } });
+    doc.getPage(0).node.set(PDFName.of('Annots'), doc.context.obj([doc.context.register(a)]));
+  });
+  assert.equal((await scanOutput(jsUri)).ok, false);
 
   const att = await withExtras((doc) => doc.attach(new Uint8Array([1, 2, 3]), 'x.bin', { mimeType: 'application/octet-stream' }));
   const s = await scanOutput(att);

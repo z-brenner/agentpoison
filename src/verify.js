@@ -89,7 +89,7 @@ export async function verifyCopy(p) {
   // Structure and safety
   const scan = await scanOutput(p.output, { allowSourceOriginal: p.allowSourceOriginal });
   checks.push(
-    check('safety', 'active-content', 'No scripts, actions, links to outside resources or stray attachments', scan.ok ? 'pass' : 'fail', scan.ok ? 'Checked every object in the file.' : scan.problems.join('; ')),
+    check('safety', 'active-content', 'No scripts, automatic actions or stray attachments', scan.ok ? 'pass' : 'fail', scan.ok ? `Checked every object in the file.${outFacts.links ? ` ${outFacts.links} web link(s) kept; they open only when clicked.` : ''}` : scan.problems.join('; ')),
   );
   checks.push(
     check('structure', 'reparse', 'Reads back with a second PDF parser (pdf-lib)', outFacts.readable ? 'pass' : 'fail', outFacts.readable ? `PDF ${outFacts.version}, ${outFacts.pages} page(s).` : 'pdf-lib could not parse the output.'),

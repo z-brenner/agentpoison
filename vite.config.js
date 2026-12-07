@@ -2,6 +2,11 @@ import { defineConfig } from 'vite';
 
 // The policy below is added to the built page only. It tells the browser to
 // refuse any connection to another server, so a document cannot leave the machine.
+// 'wasm-unsafe-eval' lets pdf.js compile its bundled image decoders
+// (JPEG 2000, JBIG2, colour management); it does not allow JavaScript eval.
+// 'unsafe-inline' is for styles only. A <meta> policy cannot set
+// frame-ancestors; a host that can send headers should add
+// "frame-ancestors 'none'" and the same policy as a header.
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval'",
@@ -12,6 +17,7 @@ const CSP = [
   "connect-src 'self' blob: data:",
   "object-src 'none'",
   "form-action 'none'",
+  "base-uri 'none'",
 ].join('; ');
 
 export default defineConfig(({ command }) => ({

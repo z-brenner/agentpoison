@@ -84,3 +84,27 @@ test('the overlay is drawn after the page content and in multiply mode', async (
   const anyMultiply = gsDict.keys().some((k) => gsDict.lookup(k).get(PDFName.of('BM'))?.toString() === '/Multiply');
   assert.ok(anyMultiply);
 });
+
+const havePymupdf = (() => {
+  try {
+    execFileSync('python3', ['-c', 'import pymupdf'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+})();
+
+test('MuPDF does not read the copy-ID cells as highlighter marks over the text', { skip: !havePymupdf }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ap-hl-'));
+  const f = join(dir, 'out.pdf');
+  writeFileSync(f, await overlaid(fixture('interrogatories.pdf'), 'C0FFEE1234'));
+  const script =
+    'import sys, pymupdf\n' +
+    'n = 0\n' +
+    'for p in pymupdf.open(sys.argv[1]):\n' +
+    '    for b in p.get_text("rawdict", flags=pymupdf.TEXT_COLLECT_STYLES)["blocks"]:\n' +
+    '        for l in b.get("lines", []):\n' +
+    '            n += sum(1 for s in l["spans"] if s["char_flags"] & pymupdf.mupdf.FZ_STEXT_HIGHLIGHT)\n' +
+    'print(n)\n';
+  assert.equal(execFileSync('python3', ['-c', script, f]).toString().trim(), '0');
+});
