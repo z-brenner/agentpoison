@@ -1,15 +1,15 @@
 {
- "when": "2026-12-07T22:49:07.444Z",
+ "when": "2026-12-07T23:36:58.657Z",
  "chromium": "playwright bundled",
  "outsideRequests": [],
  "runs": [
   {
    "config": "standard-keep",
    "fixture": "accessible-pdfua.pdf",
-   "ms": 827,
+   "ms": 748,
    "output": "standard-keep/accessible-pdfua.pdf",
    "overall": "ready",
-   "copyId": "AA746373CD",
+   "copyId": "31ED9060FC",
    "checks": [
     {
      "id": "active-content",
@@ -59,17 +59,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "0.5 s in this browser."
+     "detail": "0.4 s in this browser."
     }
    ]
   },
   {
    "config": "standard-keep",
    "fixture": "contract.pdf",
-   "ms": 666,
+   "ms": 598,
    "output": "standard-keep/contract.pdf",
    "overall": "ready",
-   "copyId": "43AA8433BB",
+   "copyId": "C955F399F8",
    "checks": [
     {
      "id": "active-content",
@@ -126,10 +126,10 @@
   {
    "config": "standard-keep",
    "fixture": "dense-exhibit.pdf",
-   "ms": 1359,
+   "ms": 1202,
    "output": "standard-keep/dense-exhibit.pdf",
    "overall": "ready",
-   "copyId": "3C3B338114",
+   "copyId": "51C3164BF0",
    "checks": [
     {
      "id": "active-content",
@@ -179,17 +179,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "0.7 s in this browser."
+     "detail": "0.6 s in this browser."
     }
    ]
   },
   {
    "config": "standard-keep",
    "fixture": "digitally-signed.pdf",
-   "ms": 537,
+   "ms": 467,
    "output": "standard-keep/digitally-signed.pdf",
    "overall": "ready",
-   "copyId": "69BEB52EC0",
+   "copyId": "6473DDFA2A",
    "checks": [
     {
      "id": "active-content",
@@ -239,17 +239,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "0.3 s in this browser."
+     "detail": "0.2 s in this browser."
     }
    ]
   },
   {
    "config": "standard-keep",
    "fixture": "financial-tables.pdf",
-   "ms": 698,
+   "ms": 680,
    "output": "standard-keep/financial-tables.pdf",
    "overall": "ready",
-   "copyId": "3EE4A75564",
+   "copyId": "BF17E65B46",
    "checks": [
     {
      "id": "active-content",
@@ -306,10 +306,10 @@
   {
    "config": "standard-keep",
    "fixture": "interrogatories.pdf",
-   "ms": 807,
+   "ms": 679,
    "output": "standard-keep/interrogatories.pdf",
    "overall": "ready",
-   "copyId": "FFC34647EF",
+   "copyId": "6CD31FE6BD",
    "checks": [
     {
      "id": "active-content",
@@ -359,17 +359,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "0.5 s in this browser."
+     "detail": "0.4 s in this browser."
     }
    ]
   },
   {
    "config": "standard-keep",
    "fixture": "letter.pdf",
-   "ms": 545,
+   "ms": 499,
    "output": "standard-keep/letter.pdf",
    "overall": "ready",
-   "copyId": "0FC3E5E7CB",
+   "copyId": "8061874653",
    "checks": [
     {
      "id": "active-content",
@@ -426,10 +426,10 @@
   {
    "config": "standard-keep",
    "fixture": "multilingual.pdf",
-   "ms": 530,
+   "ms": 579,
    "output": "standard-keep/multilingual.pdf",
    "overall": "ready",
-   "copyId": "4CE8CAAE8A",
+   "copyId": "E55D9E0EC8",
    "checks": [
     {
      "id": "active-content",
@@ -479,17 +479,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "0.3 s in this browser."
+     "detail": "0.4 s in this browser."
     }
    ]
   },
   {
    "config": "standard-keep",
    "fixture": "requests-for-admission.pdf",
-   "ms": 625,
+   "ms": 545,
    "output": "standard-keep/requests-for-admission.pdf",
    "overall": "ready",
-   "copyId": "9864818E98",
+   "copyId": "7C17CD1FE8",
    "checks": [
     {
      "id": "active-content",
@@ -539,17 +539,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "0.4 s in this browser."
+     "detail": "0.3 s in this browser."
     }
    ]
   },
   {
    "config": "standard-keep",
    "fixture": "requests-for-production.pdf",
-   "ms": 627,
+   "ms": 486,
    "output": "standard-keep/requests-for-production.pdf",
    "overall": "ready",
-   "copyId": "A517E45250",
+   "copyId": "542CE6710D",
    "checks": [
     {
      "id": "active-content",
@@ -599,17 +599,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "0.4 s in this browser."
+     "detail": "0.3 s in this browser."
     }
    ]
   },
   {
    "config": "standard-keep",
    "fixture": "scanned.pdf",
-   "ms": 584,
+   "ms": 477,
    "output": "standard-keep/scanned.pdf",
    "overall": "ready",
-   "copyId": "4C43189A89",
+   "copyId": "F7FC0A6283",
    "checks": [
     {
      "id": "active-content",
@@ -666,10 +666,10 @@
   {
    "config": "standard-keep",
    "fixture": "signature-image.pdf",
-   "ms": 543,
+   "ms": 476,
    "output": "standard-keep/signature-image.pdf",
    "overall": "ready",
-   "copyId": "105CC82EA8",
+   "copyId": "93454A2088",
    "checks": [
     {
      "id": "active-content",
@@ -726,10 +726,10 @@
   {
    "config": "verified-keep",
    "fixture": "accessible-pdfua.pdf",
-   "ms": 2607,
+   "ms": 4042,
    "output": "verified-keep/accessible-pdfua.pdf",
    "overall": "ready",
-   "copyId": "BB387020FD",
+   "copyId": "FCFD84BAF7",
    "checks": [
     {
      "id": "active-content",
@@ -784,17 +784,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 12.7."
+     "detail": "Signal-to-noise 12.4."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 8.3."
+     "detail": "Signal-to-noise 5.3."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 7.0."
+     "detail": "Signal-to-noise 7.5."
     },
     {
      "id": "appearance",
@@ -804,17 +804,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.2 s in this browser."
+     "detail": "3.8 s in this browser."
     }
    ]
   },
   {
    "config": "verified-keep",
    "fixture": "contract.pdf",
-   "ms": 2884,
+   "ms": 3788,
    "output": "verified-keep/contract.pdf",
    "overall": "review",
-   "copyId": "DB338A3291",
+   "copyId": "8650BE4518",
    "checks": [
     {
      "id": "active-content",
@@ -869,12 +869,12 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 9.4."
+     "detail": "Signal-to-noise 10.7."
     },
     {
      "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 8.7."
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
     },
     {
      "id": "mark-gray",
@@ -889,17 +889,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.6 s in this browser."
+     "detail": "3.6 s in this browser."
     }
    ]
   },
   {
    "config": "verified-keep",
    "fixture": "dense-exhibit.pdf",
-   "ms": 3073,
+   "ms": 4191,
    "output": "verified-keep/dense-exhibit.pdf",
    "overall": "review",
-   "copyId": "1D3CF0F39A",
+   "copyId": "FD3E8934A2",
    "checks": [
     {
      "id": "active-content",
@@ -954,12 +954,12 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.9."
+     "detail": "Signal-to-noise 10.8."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 8.2."
+     "detail": "Signal-to-noise 6.5."
     },
     {
      "id": "mark-gray",
@@ -974,17 +974,697 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.4 s in this browser."
+     "detail": "3.6 s in this browser."
     }
    ]
   },
   {
    "config": "verified-keep",
    "fixture": "digitally-signed.pdf",
-   "ms": 2001,
+   "ms": 3446,
    "output": "verified-keep/digitally-signed.pdf",
    "overall": "ready",
-   "copyId": "E363A4870F",
+   "copyId": "9DD765C375",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.2."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 28.8."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 11.8."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.0."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.5."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.2 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "financial-tables.pdf",
+   "ms": 3324,
+   "output": "verified-keep/financial-tables.pdf",
+   "overall": "review",
+   "copyId": "FB91EB3DAB",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 58.4."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.1."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.6."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 6.5."
+    },
+    {
+     "id": "mark-gray",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.0 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "interrogatories.pdf",
+   "ms": 3833,
+   "output": "verified-keep/interrogatories.pdf",
+   "overall": "ready",
+   "copyId": "02EA21BFB9",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 13.2."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.9."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.1."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 3: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.6 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "letter.pdf",
+   "ms": 3739,
+   "output": "verified-keep/letter.pdf",
+   "overall": "ready",
+   "copyId": "C2F608AB04",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 58.9."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.3."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.0."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 3.8."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 4.8."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 46.9 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.5 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "multilingual.pdf",
+   "ms": 3402,
+   "output": "verified-keep/multilingual.pdf",
+   "overall": "ready",
+   "copyId": "2B0B39D7D4",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 12.3."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.8."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.8."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.2 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "requests-for-admission.pdf",
+   "ms": 3452,
+   "output": "verified-keep/requests-for-admission.pdf",
+   "overall": "ready",
+   "copyId": "71D3786D9B",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 12.5."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.1."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 5.6."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.1 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.2 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "requests-for-production.pdf",
+   "ms": 3574,
+   "output": "verified-keep/requests-for-production.pdf",
+   "overall": "ready",
+   "copyId": "B1DDDA5C15",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.2."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.8."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 5.9."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.1 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.3 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "scanned.pdf",
+   "ms": 3657,
+   "output": "verified-keep/scanned.pdf",
+   "overall": "ready",
+   "copyId": "AEC493D080",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.4, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The original was not tagged; nothing to keep."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 11.0."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.3."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.4."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 3: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.5 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "signature-image.pdf",
+   "ms": 3679,
+   "output": "verified-keep/signature-image.pdf",
+   "overall": "ready",
+   "copyId": "0E3E8E9884",
    "checks": [
     {
      "id": "active-content",
@@ -1044,354 +1724,14 @@
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 7.4."
+     "detail": "Signal-to-noise 8.0."
     },
     {
      "id": "mark-gray",
-     "status": "pass",
-     "detail": "Signal-to-noise 10.0."
-    },
-    {
-     "id": "appearance",
-     "status": "pass",
-     "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
-    },
-    {
-     "id": "time",
-     "status": "info",
-     "detail": "1.7 s in this browser."
-    }
-   ]
-  },
-  {
-   "config": "verified-keep",
-   "fixture": "financial-tables.pdf",
-   "ms": 2298,
-   "output": "verified-keep/financial-tables.pdf",
-   "overall": "review",
-   "copyId": "856DF40CAB",
-   "checks": [
-    {
-     "id": "active-content",
-     "status": "pass",
-     "detail": "Checked every object in the file."
-    },
-    {
-     "id": "reparse",
-     "status": "pass",
-     "detail": "PDF 1.7, 2 page(s)."
-    },
-    {
-     "id": "pdfjs-open",
-     "status": "pass",
-     "detail": "2 page(s)."
-    },
-    {
-     "id": "page-count",
-     "status": "pass",
-     "detail": "2 before, 2 after."
-    },
-    {
-     "id": "page-size",
-     "status": "pass",
-     "detail": "Page sizes and orientation match, so the copy prints at the same size."
-    },
-    {
-     "id": "notice-text",
-     "status": "pass",
-     "detail": "Text extraction returns the notice; it puts no ink on the page."
-    },
-    {
-     "id": "text-kept",
-     "status": "pass",
-     "detail": "100.0% of words found in the copy."
-    },
-    {
-     "id": "tags",
-     "status": "pass",
-     "detail": "The structure tree is kept; the added marks are artifacts."
-    },
-    {
-     "id": "mark-known",
-     "status": "pass",
-     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 58.5."
-    },
-    {
-     "id": "mark-blind",
-     "status": "pass",
-     "detail": "Signal-to-noise 26.8."
-    },
-    {
-     "id": "mark-jpeg",
-     "status": "pass",
-     "detail": "Signal-to-noise 10.1."
-    },
-    {
-     "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 6.9."
-    },
-    {
-     "id": "mark-gray",
-     "status": "warn",
-     "detail": "Not read from page 1 after this change."
-    },
-    {
-     "id": "appearance",
-     "status": "pass",
-     "detail": "Worst page 2: PSNR 47.0 dB, 0.00% of pixels visibly different."
-    },
-    {
-     "id": "time",
-     "status": "info",
-     "detail": "2.0 s in this browser."
-    }
-   ]
-  },
-  {
-   "config": "verified-keep",
-   "fixture": "interrogatories.pdf",
-   "ms": 2881,
-   "output": "verified-keep/interrogatories.pdf",
-   "overall": "ready",
-   "copyId": "BBDFEF60E4",
-   "checks": [
-    {
-     "id": "active-content",
-     "status": "pass",
-     "detail": "Checked every object in the file."
-    },
-    {
-     "id": "reparse",
-     "status": "pass",
-     "detail": "PDF 1.7, 3 page(s)."
-    },
-    {
-     "id": "pdfjs-open",
-     "status": "pass",
-     "detail": "3 page(s)."
-    },
-    {
-     "id": "page-count",
-     "status": "pass",
-     "detail": "3 before, 3 after."
-    },
-    {
-     "id": "page-size",
-     "status": "pass",
-     "detail": "Page sizes and orientation match, so the copy prints at the same size."
-    },
-    {
-     "id": "notice-text",
-     "status": "pass",
-     "detail": "Text extraction returns the notice; it puts no ink on the page."
-    },
-    {
-     "id": "text-kept",
-     "status": "pass",
-     "detail": "100.0% of words found in the copy."
-    },
-    {
-     "id": "tags",
-     "status": "pass",
-     "detail": "The structure tree is kept; the added marks are artifacts."
-    },
-    {
-     "id": "mark-known",
-     "status": "pass",
-     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
-    },
-    {
-     "id": "mark-blind",
-     "status": "pass",
-     "detail": "Signal-to-noise 29.5."
-    },
-    {
-     "id": "mark-jpeg",
-     "status": "pass",
-     "detail": "Signal-to-noise 10.3."
-    },
-    {
-     "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 5.8."
-    },
-    {
-     "id": "mark-gray",
-     "status": "pass",
-     "detail": "Signal-to-noise 7.7."
-    },
-    {
-     "id": "appearance",
-     "status": "pass",
-     "detail": "Worst page 3: PSNR 47.0 dB, 0.00% of pixels visibly different."
-    },
-    {
-     "id": "time",
-     "status": "info",
-     "detail": "2.6 s in this browser."
-    }
-   ]
-  },
-  {
-   "config": "verified-keep",
-   "fixture": "letter.pdf",
-   "ms": 2711,
-   "output": "verified-keep/letter.pdf",
-   "overall": "review",
-   "copyId": "2BDCB4FDE5",
-   "checks": [
-    {
-     "id": "active-content",
-     "status": "pass",
-     "detail": "Checked every object in the file."
-    },
-    {
-     "id": "reparse",
-     "status": "pass",
-     "detail": "PDF 1.7, 2 page(s)."
-    },
-    {
-     "id": "pdfjs-open",
-     "status": "pass",
-     "detail": "2 page(s)."
-    },
-    {
-     "id": "page-count",
-     "status": "pass",
-     "detail": "2 before, 2 after."
-    },
-    {
-     "id": "page-size",
-     "status": "pass",
-     "detail": "Page sizes and orientation match, so the copy prints at the same size."
-    },
-    {
-     "id": "notice-text",
-     "status": "pass",
-     "detail": "Text extraction returns the notice; it puts no ink on the page."
-    },
-    {
-     "id": "text-kept",
-     "status": "pass",
-     "detail": "100.0% of words found in the copy."
-    },
-    {
-     "id": "tags",
-     "status": "pass",
-     "detail": "The structure tree is kept; the added marks are artifacts."
-    },
-    {
-     "id": "mark-known",
-     "status": "pass",
-     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 58.9."
-    },
-    {
-     "id": "mark-blind",
-     "status": "pass",
-     "detail": "Signal-to-noise 29.3."
-    },
-    {
-     "id": "mark-jpeg",
-     "status": "pass",
-     "detail": "Signal-to-noise 12.2."
-    },
-    {
-     "id": "mark-screen",
-     "status": "warn",
-     "detail": "Not read from page 1 after this change."
-    },
-    {
-     "id": "mark-gray",
-     "status": "pass",
-     "detail": "Signal-to-noise 4.9."
-    },
-    {
-     "id": "appearance",
-     "status": "pass",
-     "detail": "Worst page 2: PSNR 46.9 dB, 0.00% of pixels visibly different."
-    },
-    {
-     "id": "time",
-     "status": "info",
-     "detail": "2.4 s in this browser."
-    }
-   ]
-  },
-  {
-   "config": "verified-keep",
-   "fixture": "multilingual.pdf",
-   "ms": 2314,
-   "output": "verified-keep/multilingual.pdf",
-   "overall": "ready",
-   "copyId": "4DA3DDF2F3",
-   "checks": [
-    {
-     "id": "active-content",
-     "status": "pass",
-     "detail": "Checked every object in the file."
-    },
-    {
-     "id": "reparse",
-     "status": "pass",
-     "detail": "PDF 1.7, 1 page(s)."
-    },
-    {
-     "id": "pdfjs-open",
-     "status": "pass",
-     "detail": "1 page(s)."
-    },
-    {
-     "id": "page-count",
-     "status": "pass",
-     "detail": "1 before, 1 after."
-    },
-    {
-     "id": "page-size",
-     "status": "pass",
-     "detail": "Page sizes and orientation match, so the copy prints at the same size."
-    },
-    {
-     "id": "notice-text",
-     "status": "pass",
-     "detail": "Text extraction returns the notice; it puts no ink on the page."
-    },
-    {
-     "id": "text-kept",
-     "status": "pass",
-     "detail": "100.0% of words found in the copy."
-    },
-    {
-     "id": "tags",
-     "status": "pass",
-     "detail": "The structure tree is kept; the added marks are artifacts."
-    },
-    {
-     "id": "mark-known",
-     "status": "pass",
-     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.5."
-    },
-    {
-     "id": "mark-blind",
-     "status": "pass",
-     "detail": "Signal-to-noise 29.5."
-    },
-    {
-     "id": "mark-jpeg",
-     "status": "pass",
-     "detail": "Signal-to-noise 11.2."
-    },
-    {
-     "id": "mark-screen",
      "status": "pass",
      "detail": "Signal-to-noise 8.8."
     },
     {
-     "id": "mark-gray",
-     "status": "pass",
-     "detail": "Signal-to-noise 9.2."
-    },
-    {
      "id": "appearance",
      "status": "pass",
      "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
@@ -1399,357 +1739,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.0 s in this browser."
-    }
-   ]
-  },
-  {
-   "config": "verified-keep",
-   "fixture": "requests-for-admission.pdf",
-   "ms": 2706,
-   "output": "verified-keep/requests-for-admission.pdf",
-   "overall": "ready",
-   "copyId": "A61B0953DA",
-   "checks": [
-    {
-     "id": "active-content",
-     "status": "pass",
-     "detail": "Checked every object in the file."
-    },
-    {
-     "id": "reparse",
-     "status": "pass",
-     "detail": "PDF 1.7, 2 page(s)."
-    },
-    {
-     "id": "pdfjs-open",
-     "status": "pass",
-     "detail": "2 page(s)."
-    },
-    {
-     "id": "page-count",
-     "status": "pass",
-     "detail": "2 before, 2 after."
-    },
-    {
-     "id": "page-size",
-     "status": "pass",
-     "detail": "Page sizes and orientation match, so the copy prints at the same size."
-    },
-    {
-     "id": "notice-text",
-     "status": "pass",
-     "detail": "Text extraction returns the notice; it puts no ink on the page."
-    },
-    {
-     "id": "text-kept",
-     "status": "pass",
-     "detail": "100.0% of words found in the copy."
-    },
-    {
-     "id": "tags",
-     "status": "pass",
-     "detail": "The structure tree is kept; the added marks are artifacts."
-    },
-    {
-     "id": "mark-known",
-     "status": "pass",
-     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
-    },
-    {
-     "id": "mark-blind",
-     "status": "pass",
-     "detail": "Signal-to-noise 29.5."
-    },
-    {
-     "id": "mark-jpeg",
-     "status": "pass",
-     "detail": "Signal-to-noise 11.8."
-    },
-    {
-     "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 4.5."
-    },
-    {
-     "id": "mark-gray",
-     "status": "pass",
-     "detail": "Signal-to-noise 5.8."
-    },
-    {
-     "id": "appearance",
-     "status": "pass",
-     "detail": "Worst page 2: PSNR 47.1 dB, 0.00% of pixels visibly different."
-    },
-    {
-     "id": "time",
-     "status": "info",
-     "detail": "2.4 s in this browser."
-    }
-   ]
-  },
-  {
-   "config": "verified-keep",
-   "fixture": "requests-for-production.pdf",
-   "ms": 2308,
-   "output": "verified-keep/requests-for-production.pdf",
-   "overall": "ready",
-   "copyId": "16BA63A731",
-   "checks": [
-    {
-     "id": "active-content",
-     "status": "pass",
-     "detail": "Checked every object in the file."
-    },
-    {
-     "id": "reparse",
-     "status": "pass",
-     "detail": "PDF 1.7, 2 page(s)."
-    },
-    {
-     "id": "pdfjs-open",
-     "status": "pass",
-     "detail": "2 page(s)."
-    },
-    {
-     "id": "page-count",
-     "status": "pass",
-     "detail": "2 before, 2 after."
-    },
-    {
-     "id": "page-size",
-     "status": "pass",
-     "detail": "Page sizes and orientation match, so the copy prints at the same size."
-    },
-    {
-     "id": "notice-text",
-     "status": "pass",
-     "detail": "Text extraction returns the notice; it puts no ink on the page."
-    },
-    {
-     "id": "text-kept",
-     "status": "pass",
-     "detail": "100.0% of words found in the copy."
-    },
-    {
-     "id": "tags",
-     "status": "pass",
-     "detail": "The structure tree is kept; the added marks are artifacts."
-    },
-    {
-     "id": "mark-known",
-     "status": "pass",
-     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
-    },
-    {
-     "id": "mark-blind",
-     "status": "pass",
-     "detail": "Signal-to-noise 29.5."
-    },
-    {
-     "id": "mark-jpeg",
-     "status": "pass",
-     "detail": "Signal-to-noise 12.7."
-    },
-    {
-     "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 9.8."
-    },
-    {
-     "id": "mark-gray",
-     "status": "pass",
-     "detail": "Signal-to-noise 6.0."
-    },
-    {
-     "id": "appearance",
-     "status": "pass",
-     "detail": "Worst page 2: PSNR 47.1 dB, 0.00% of pixels visibly different."
-    },
-    {
-     "id": "time",
-     "status": "info",
-     "detail": "2.0 s in this browser."
-    }
-   ]
-  },
-  {
-   "config": "verified-keep",
-   "fixture": "scanned.pdf",
-   "ms": 2496,
-   "output": "verified-keep/scanned.pdf",
-   "overall": "ready",
-   "copyId": "C054CB818F",
-   "checks": [
-    {
-     "id": "active-content",
-     "status": "pass",
-     "detail": "Checked every object in the file."
-    },
-    {
-     "id": "reparse",
-     "status": "pass",
-     "detail": "PDF 1.4, 3 page(s)."
-    },
-    {
-     "id": "pdfjs-open",
-     "status": "pass",
-     "detail": "3 page(s)."
-    },
-    {
-     "id": "page-count",
-     "status": "pass",
-     "detail": "3 before, 3 after."
-    },
-    {
-     "id": "page-size",
-     "status": "pass",
-     "detail": "Page sizes and orientation match, so the copy prints at the same size."
-    },
-    {
-     "id": "notice-text",
-     "status": "pass",
-     "detail": "Text extraction returns the notice; it puts no ink on the page."
-    },
-    {
-     "id": "text-kept",
-     "status": "pass",
-     "detail": "100.0% of words found in the copy."
-    },
-    {
-     "id": "tags",
-     "status": "pass",
-     "detail": "The original was not tagged; nothing to keep."
-    },
-    {
-     "id": "mark-known",
-     "status": "pass",
-     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
-    },
-    {
-     "id": "mark-blind",
-     "status": "pass",
-     "detail": "Signal-to-noise 29.5."
-    },
-    {
-     "id": "mark-jpeg",
-     "status": "pass",
-     "detail": "Signal-to-noise 10.8."
-    },
-    {
-     "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 9.7."
-    },
-    {
-     "id": "mark-gray",
-     "status": "pass",
-     "detail": "Signal-to-noise 8.5."
-    },
-    {
-     "id": "appearance",
-     "status": "pass",
-     "detail": "Worst page 3: PSNR 47.0 dB, 0.00% of pixels visibly different."
-    },
-    {
-     "id": "time",
-     "status": "info",
-     "detail": "2.2 s in this browser."
-    }
-   ]
-  },
-  {
-   "config": "verified-keep",
-   "fixture": "signature-image.pdf",
-   "ms": 2233,
-   "output": "verified-keep/signature-image.pdf",
-   "overall": "ready",
-   "copyId": "67C1236DD1",
-   "checks": [
-    {
-     "id": "active-content",
-     "status": "pass",
-     "detail": "Checked every object in the file."
-    },
-    {
-     "id": "reparse",
-     "status": "pass",
-     "detail": "PDF 1.7, 1 page(s)."
-    },
-    {
-     "id": "pdfjs-open",
-     "status": "pass",
-     "detail": "1 page(s)."
-    },
-    {
-     "id": "page-count",
-     "status": "pass",
-     "detail": "1 before, 1 after."
-    },
-    {
-     "id": "page-size",
-     "status": "pass",
-     "detail": "Page sizes and orientation match, so the copy prints at the same size."
-    },
-    {
-     "id": "notice-text",
-     "status": "pass",
-     "detail": "Text extraction returns the notice; it puts no ink on the page."
-    },
-    {
-     "id": "text-kept",
-     "status": "pass",
-     "detail": "100.0% of words found in the copy."
-    },
-    {
-     "id": "tags",
-     "status": "pass",
-     "detail": "The structure tree is kept; the added marks are artifacts."
-    },
-    {
-     "id": "mark-known",
-     "status": "pass",
-     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.2."
-    },
-    {
-     "id": "mark-blind",
-     "status": "pass",
-     "detail": "Signal-to-noise 28.9."
-    },
-    {
-     "id": "mark-jpeg",
-     "status": "pass",
-     "detail": "Signal-to-noise 11.6."
-    },
-    {
-     "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 7.1."
-    },
-    {
-     "id": "mark-gray",
-     "status": "pass",
-     "detail": "Signal-to-noise 8.3."
-    },
-    {
-     "id": "appearance",
-     "status": "pass",
-     "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
-    },
-    {
-     "id": "time",
-     "status": "info",
-     "detail": "2.0 s in this browser."
+     "detail": "3.5 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "accessible-pdfua.pdf",
-   "ms": 2653,
+   "ms": 4419,
    "output": "verified-flat/accessible-pdfua.pdf",
    "overall": "review",
-   "copyId": "D555E39F0F",
+   "copyId": "B39B3E99D3",
    "checks": [
     {
      "id": "active-content",
@@ -1794,27 +1794,27 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 53.2."
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 53.3."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 27.4."
+     "detail": "Signal-to-noise 26.5."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 9.1."
+     "detail": "Signal-to-noise 9.9."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 7.3."
+     "detail": "Signal-to-noise 5.3."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 6.2."
+     "detail": "Signal-to-noise 7.1."
     },
     {
      "id": "appearance",
@@ -1824,17 +1824,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.0 s in this browser."
+     "detail": "3.8 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "contract.pdf",
-   "ms": 3058,
+   "ms": 4278,
    "output": "verified-flat/contract.pdf",
    "overall": "review",
-   "copyId": "70A75156ED",
+   "copyId": "64E2CE39FA",
    "checks": [
     {
      "id": "active-content",
@@ -1879,12 +1879,12 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 70.2."
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 70.6."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 25.5."
+     "detail": "Signal-to-noise 26.2."
     },
     {
      "id": "mark-jpeg",
@@ -1909,17 +1909,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.3 s in this browser."
+     "detail": "3.5 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "dense-exhibit.pdf",
-   "ms": 2952,
+   "ms": 4148,
    "output": "verified-flat/dense-exhibit.pdf",
    "overall": "review",
-   "copyId": "89DEFF81A8",
+   "copyId": "D557A483A8",
    "checks": [
     {
      "id": "active-content",
@@ -1964,22 +1964,22 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 84.1."
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 84.2."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 26.7."
+     "detail": "Signal-to-noise 26.5."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 9.1."
+     "detail": "Signal-to-noise 10.1."
     },
     {
      "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 7.7."
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
     },
     {
      "id": "mark-gray",
@@ -1994,17 +1994,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.1 s in this browser."
+     "detail": "3.4 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "digitally-signed.pdf",
-   "ms": 2493,
+   "ms": 4032,
    "output": "verified-flat/digitally-signed.pdf",
    "overall": "review",
-   "copyId": "ACF8C9745C",
+   "copyId": "45A2350BFA",
    "checks": [
     {
      "id": "active-content",
@@ -2049,27 +2049,27 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 26.8."
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 26.9."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 26.8."
+     "detail": "Signal-to-noise 26.7."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.2."
+     "detail": "Signal-to-noise 11.0."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 7.8."
+     "detail": "Signal-to-noise 7.6."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 7.9."
+     "detail": "Signal-to-noise 9.1."
     },
     {
      "id": "appearance",
@@ -2079,17 +2079,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.1 s in this browser."
+     "detail": "3.6 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "financial-tables.pdf",
-   "ms": 2594,
+   "ms": 3955,
    "output": "verified-flat/financial-tables.pdf",
    "overall": "review",
-   "copyId": "90CE3E3F08",
+   "copyId": "81C14DBD1C",
    "checks": [
     {
      "id": "active-content",
@@ -2134,17 +2134,17 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 38.4."
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 38.0."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 22.0."
+     "detail": "Signal-to-noise 21.7."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 8.0."
+     "detail": "Signal-to-noise 8.9."
     },
     {
      "id": "mark-screen",
@@ -2159,22 +2159,22 @@
     {
      "id": "appearance",
      "status": "warn",
-     "detail": "Worst page 1: PSNR 23.3 dB, 4.11% of pixels visibly different."
+     "detail": "Worst page 1: PSNR 23.3 dB, 4.13% of pixels visibly different."
     },
     {
      "id": "time",
      "status": "info",
-     "detail": "2.0 s in this browser."
+     "detail": "3.3 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "interrogatories.pdf",
-   "ms": 2818,
+   "ms": 4180,
    "output": "verified-flat/interrogatories.pdf",
    "overall": "review",
-   "copyId": "5D57C2D4B8",
+   "copyId": "CAD40BCBC5",
    "checks": [
     {
      "id": "active-content",
@@ -2219,27 +2219,27 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 76.4."
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 75.2."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 26.5."
+     "detail": "Signal-to-noise 25.9."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 8.3."
+     "detail": "Signal-to-noise 8.8."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 9.0."
+     "detail": "Signal-to-noise 8.8."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 6.0."
+     "detail": "Signal-to-noise 6.1."
     },
     {
      "id": "appearance",
@@ -2249,17 +2249,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.1 s in this browser."
+     "detail": "3.4 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "letter.pdf",
-   "ms": 2699,
+   "ms": 3926,
    "output": "verified-flat/letter.pdf",
    "overall": "review",
-   "copyId": "69E497DCB4",
+   "copyId": "598DA85B0A",
    "checks": [
     {
      "id": "active-content",
@@ -2304,27 +2304,27 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 52.4."
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 52.5."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 25.8."
+     "detail": "Signal-to-noise 26.3."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 9.3."
+     "detail": "Signal-to-noise 8.6."
     },
     {
      "id": "mark-screen",
-     "status": "warn",
-     "detail": "Not read from page 1 after this change."
+     "status": "pass",
+     "detail": "Signal-to-noise 7.0."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 4.1."
+     "detail": "Signal-to-noise 4.5."
     },
     {
      "id": "appearance",
@@ -2334,17 +2334,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.2 s in this browser."
+     "detail": "3.4 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "multilingual.pdf",
-   "ms": 2435,
+   "ms": 3971,
    "output": "verified-flat/multilingual.pdf",
    "overall": "review",
-   "copyId": "33448C13F2",
+   "copyId": "95D80EF2F8",
    "checks": [
     {
      "id": "active-content",
@@ -2394,22 +2394,22 @@
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 26.8."
+     "detail": "Signal-to-noise 27.1."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.7."
+     "detail": "Signal-to-noise 10.1."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 5.9."
+     "detail": "Signal-to-noise 6.7."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 7.5."
+     "detail": "Signal-to-noise 7.0."
     },
     {
      "id": "appearance",
@@ -2419,17 +2419,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "1.9 s in this browser."
+     "detail": "3.5 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "requests-for-admission.pdf",
-   "ms": 2537,
+   "ms": 3796,
    "output": "verified-flat/requests-for-admission.pdf",
    "overall": "review",
-   "copyId": "CE6EC4D831",
+   "copyId": "BF82D08B07",
    "checks": [
     {
      "id": "active-content",
@@ -2479,22 +2479,22 @@
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 25.5."
+     "detail": "Signal-to-noise 25.2."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 8.8."
+     "detail": "Signal-to-noise 9.5."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 8.0."
+     "detail": "Signal-to-noise 7.1."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 5.3."
+     "detail": "Signal-to-noise 5.2."
     },
     {
      "id": "appearance",
@@ -2504,17 +2504,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "1.9 s in this browser."
+     "detail": "3.3 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "requests-for-production.pdf",
-   "ms": 2598,
+   "ms": 4022,
    "output": "verified-flat/requests-for-production.pdf",
    "overall": "review",
-   "copyId": "50D187F6EB",
+   "copyId": "3FFF329649",
    "checks": [
     {
      "id": "active-content",
@@ -2559,27 +2559,27 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 50.7."
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 50.4."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 25.1."
+     "detail": "Signal-to-noise 25.0."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 8.8."
+     "detail": "Signal-to-noise 9.0."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 7.9."
+     "detail": "Signal-to-noise 4.8."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 5.6."
+     "detail": "Signal-to-noise 5.7."
     },
     {
      "id": "appearance",
@@ -2589,17 +2589,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.0 s in this browser."
+     "detail": "3.5 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "scanned.pdf",
-   "ms": 2943,
+   "ms": 3873,
    "output": "verified-flat/scanned.pdf",
    "overall": "ready",
-   "copyId": "F4D73D7CEF",
+   "copyId": "D78B83FDA9",
    "checks": [
     {
      "id": "active-content",
@@ -2644,22 +2644,22 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 66.9."
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 68.2."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 25.4."
+     "detail": "Signal-to-noise 25.0."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 9.0."
+     "detail": "Signal-to-noise 8.4."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 3.7."
+     "detail": "Signal-to-noise 7.8."
     },
     {
      "id": "mark-gray",
@@ -2674,17 +2674,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.2 s in this browser."
+     "detail": "3.2 s in this browser."
     }
    ]
   },
   {
    "config": "verified-flat",
    "fixture": "signature-image.pdf",
-   "ms": 2439,
+   "ms": 3553,
    "output": "verified-flat/signature-image.pdf",
    "overall": "review",
-   "copyId": "3D49D22A9D",
+   "copyId": "290CBA703E",
    "checks": [
     {
      "id": "active-content",
@@ -2729,27 +2729,27 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 26.6."
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 27.0."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 26.5."
+     "detail": "Signal-to-noise 26.6."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.0."
+     "detail": "Signal-to-noise 9.7."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 8.1."
+     "detail": "Signal-to-noise 6.8."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 9.2."
+     "detail": "Signal-to-noise 8.1."
     },
     {
      "id": "appearance",
@@ -2759,17 +2759,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.0 s in this browser."
+     "detail": "3.1 s in this browser."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "accessible-pdfua.pdf",
-   "ms": 2688,
+   "ms": 4068,
    "output": "crypto-keep/accessible-pdfua.pdf",
    "overall": "ready",
-   "copyId": "EAD76F72FD",
+   "copyId": "1D2BC37DF5",
    "checks": [
     {
      "id": "active-content",
@@ -2824,17 +2824,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 11.2."
+     "detail": "Signal-to-noise 11.6."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 5.7."
+     "detail": "Signal-to-noise 5.2."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 7.2."
+     "detail": "Signal-to-noise 6.8."
     },
     {
      "id": "appearance",
@@ -2844,7 +2844,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.2 s in this browser."
+     "detail": "3.6 s in this browser."
     },
     {
      "id": "handler",
@@ -2874,17 +2874,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "90 KB."
+     "detail": "55 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "contract.pdf",
-   "ms": 2513,
+   "ms": 4190,
    "output": "crypto-keep/contract.pdf",
    "overall": "review",
-   "copyId": "19AB41EB16",
+   "copyId": "8831F93A90",
    "checks": [
     {
      "id": "active-content",
@@ -2939,12 +2939,12 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.5."
+     "detail": "Signal-to-noise 10.3."
     },
     {
      "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 7.5."
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
     },
     {
      "id": "mark-gray",
@@ -2959,7 +2959,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.1 s in this browser."
+     "detail": "3.8 s in this browser."
     },
     {
      "id": "handler",
@@ -2989,17 +2989,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "114 KB."
+     "detail": "60 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "dense-exhibit.pdf",
-   "ms": 3681,
+   "ms": 4647,
    "output": "crypto-keep/dense-exhibit.pdf",
    "overall": "review",
-   "copyId": "A70D399B1F",
+   "copyId": "CB1938A9FD",
    "checks": [
     {
      "id": "active-content",
@@ -3054,12 +3054,12 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 13.0."
+     "detail": "Signal-to-noise 11.6."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 4.0."
+     "detail": "Signal-to-noise 7.4."
     },
     {
      "id": "mark-gray",
@@ -3074,7 +3074,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.5 s in this browser."
+     "detail": "3.5 s in this browser."
     },
     {
      "id": "handler",
@@ -3104,17 +3104,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "406 KB."
+     "detail": "353 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "digitally-signed.pdf",
-   "ms": 2245,
+   "ms": 3667,
    "output": "crypto-keep/digitally-signed.pdf",
    "overall": "ready",
-   "copyId": "C5A225CF8B",
+   "copyId": "E2B29596B2",
    "checks": [
     {
      "id": "active-content",
@@ -3164,22 +3164,22 @@
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 28.9."
+     "detail": "Signal-to-noise 28.7."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 12.7."
+     "detail": "Signal-to-noise 10.3."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 7.7."
+     "detail": "Signal-to-noise 8.3."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 7.9."
+     "detail": "Signal-to-noise 9.5."
     },
     {
      "id": "appearance",
@@ -3189,7 +3189,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "1.9 s in this browser."
+     "detail": "3.2 s in this browser."
     },
     {
      "id": "handler",
@@ -3219,17 +3219,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "105 KB."
+     "detail": "88 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "financial-tables.pdf",
-   "ms": 2530,
+   "ms": 3729,
    "output": "crypto-keep/financial-tables.pdf",
    "overall": "review",
-   "copyId": "C54923213A",
+   "copyId": "D98EEBA0D5",
    "checks": [
     {
      "id": "active-content",
@@ -3279,17 +3279,17 @@
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 26.8."
+     "detail": "Signal-to-noise 27.6."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 9.2."
+     "detail": "Signal-to-noise 9.8."
     },
     {
      "id": "mark-screen",
-     "status": "warn",
-     "detail": "Not read from page 1 after this change."
+     "status": "pass",
+     "detail": "Signal-to-noise 7.2."
     },
     {
      "id": "mark-gray",
@@ -3304,7 +3304,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.0 s in this browser."
+     "detail": "3.2 s in this browser."
     },
     {
      "id": "handler",
@@ -3334,17 +3334,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "138 KB."
+     "detail": "103 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "interrogatories.pdf",
-   "ms": 3011,
+   "ms": 4186,
    "output": "crypto-keep/interrogatories.pdf",
    "overall": "ready",
-   "copyId": "F92AB3DA49",
+   "copyId": "1D1136386A",
    "checks": [
     {
      "id": "active-content",
@@ -3399,17 +3399,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.9."
+     "detail": "Signal-to-noise 11.0."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 5.5."
+     "detail": "Signal-to-noise 5.1."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 7.1."
+     "detail": "Signal-to-noise 7.3."
     },
     {
      "id": "appearance",
@@ -3419,7 +3419,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.5 s in this browser."
+     "detail": "3.8 s in this browser."
     },
     {
      "id": "handler",
@@ -3449,17 +3449,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "121 KB."
+     "detail": "67 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "letter.pdf",
-   "ms": 2533,
+   "ms": 3655,
    "output": "crypto-keep/letter.pdf",
    "overall": "ready",
-   "copyId": "8E4104F16B",
+   "copyId": "35B03840CC",
    "checks": [
     {
      "id": "active-content",
@@ -3514,17 +3514,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.4."
+     "detail": "Signal-to-noise 10.1."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 6.9."
+     "detail": "Signal-to-noise 7.9."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 5.0."
+     "detail": "Signal-to-noise 4.6."
     },
     {
      "id": "appearance",
@@ -3534,7 +3534,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.1 s in this browser."
+     "detail": "3.3 s in this browser."
     },
     {
      "id": "handler",
@@ -3564,17 +3564,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "88 KB."
+     "detail": "52 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "multilingual.pdf",
-   "ms": 2450,
+   "ms": 3508,
    "output": "crypto-keep/multilingual.pdf",
    "overall": "ready",
-   "copyId": "BE0BAF0A41",
+   "copyId": "3725B44EB0",
    "checks": [
     {
      "id": "active-content",
@@ -3629,17 +3629,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 12.4."
+     "detail": "Signal-to-noise 13.0."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 9.6."
+     "detail": "Signal-to-noise 7.7."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 9.5."
+     "detail": "Signal-to-noise 9.6."
     },
     {
      "id": "appearance",
@@ -3649,7 +3649,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.0 s in this browser."
+     "detail": "3.2 s in this browser."
     },
     {
      "id": "handler",
@@ -3679,17 +3679,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "83 KB."
+     "detail": "66 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "requests-for-admission.pdf",
-   "ms": 2621,
+   "ms": 3873,
    "output": "crypto-keep/requests-for-admission.pdf",
    "overall": "ready",
-   "copyId": "2E01E65172",
+   "copyId": "1D9F3FDCB3",
    "checks": [
     {
      "id": "active-content",
@@ -3744,17 +3744,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.3."
+     "detail": "Signal-to-noise 13.0."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 4.3."
+     "detail": "Signal-to-noise 4.1."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 6.0."
+     "detail": "Signal-to-noise 5.6."
     },
     {
      "id": "appearance",
@@ -3764,7 +3764,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.2 s in this browser."
+     "detail": "3.5 s in this browser."
     },
     {
      "id": "handler",
@@ -3794,17 +3794,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "90 KB."
+     "detail": "55 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "requests-for-production.pdf",
-   "ms": 2525,
+   "ms": 3577,
    "output": "crypto-keep/requests-for-production.pdf",
    "overall": "ready",
-   "copyId": "C814A9ABE4",
+   "copyId": "FF549A9807",
    "checks": [
     {
      "id": "active-content",
@@ -3859,17 +3859,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.6."
+     "detail": "Signal-to-noise 12.0."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 4.8."
+     "detail": "Signal-to-noise 8.6."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 5.7."
+     "detail": "Signal-to-noise 6.4."
     },
     {
      "id": "appearance",
@@ -3879,7 +3879,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.1 s in this browser."
+     "detail": "3.2 s in this browser."
     },
     {
      "id": "handler",
@@ -3909,17 +3909,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "90 KB."
+     "detail": "55 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "scanned.pdf",
-   "ms": 2592,
+   "ms": 4010,
    "output": "crypto-keep/scanned.pdf",
    "overall": "ready",
-   "copyId": "639FC1F156",
+   "copyId": "ACEE409DE0",
    "checks": [
     {
      "id": "active-content",
@@ -3974,17 +3974,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 11.8."
+     "detail": "Signal-to-noise 12.0."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 7.3."
+     "detail": "Signal-to-noise 5.9."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 8.0."
+     "detail": "Signal-to-noise 9.2."
     },
     {
      "id": "appearance",
@@ -3994,7 +3994,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "2.1 s in this browser."
+     "detail": "3.6 s in this browser."
     },
     {
      "id": "handler",
@@ -4024,17 +4024,17 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "726 KB."
+     "detail": "672 KB."
     }
    ]
   },
   {
    "config": "crypto-keep",
    "fixture": "signature-image.pdf",
-   "ms": 2346,
+   "ms": 3894,
    "output": "crypto-keep/signature-image.pdf",
    "overall": "ready",
-   "copyId": "201D9B8256",
+   "copyId": "BD7F8E752E",
    "checks": [
     {
      "id": "active-content",
@@ -4089,17 +4089,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 11.0."
+     "detail": "Signal-to-noise 12.2."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 9.2."
+     "detail": "Signal-to-noise 9.5."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 10.5."
+     "detail": "Signal-to-noise 9.3."
     },
     {
      "id": "appearance",
@@ -4109,7 +4109,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "1.9 s in this browser."
+     "detail": "3.5 s in this browser."
     },
     {
      "id": "handler",
@@ -4139,7 +4139,7 @@
     {
      "id": "wrapper-payload",
      "status": "pass",
-     "detail": "65 KB."
+     "detail": "48 KB."
     }
    ]
   }
