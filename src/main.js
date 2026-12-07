@@ -521,7 +521,7 @@ async function trace(file) {
       traceStatus.textContent =
         (row
           ? `Copy ${found.id}: sent to ${row.recipient ?? 'an unrecorded recipient'} on ${new Date(row.time).toLocaleDateString('en-CA')} (${row.file}).`
-          : `Copy ${found.id}. It isn't in this browser's list, so it was made on another computer or the list was cleared.`) +
+          : `Possible copy ${found.id}. It isn't in this browser's list: it was made on another computer, the list was cleared, or this is a false reading${found.detail?.falseMatchBound ? ` (chance at most ${(found.detail.falseMatchBound * 100).toFixed(1)}%)` : ''}.`) +
         how +
         ' This shows which copy the file came from, not who shared it or where.';
       await renderLedger(row ? found.id : undefined);

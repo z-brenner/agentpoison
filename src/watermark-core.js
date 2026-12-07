@@ -398,7 +398,7 @@ function collect(pairDiff, W, H, { cell, ox, oy }, delta, acc) {
  * Turns accumulated evidence into candidate readings.
  * Signal-to-noise `snr`: mean over tile positions of |mean vote| divided by
  * its standard error, with the noise estimated from the spread of votes at
- * each position. Unmarked pictures give about 0.8.
+ * each position. On unmarked pictures it varies widely (see MIN_SNR).
  */
 function readings(acc, knownBits, delta) {
   const { soft, sq, cnt, posSum } = acc;
@@ -437,9 +437,12 @@ function readings(acc, knownBits, delta) {
 }
 
 export const LEDGER_RADIUS = 3;
-// Minimum signal-to-noise for an answer. Unmarked pages average about 0.8 and
-// the benchmark's largest unmarked value is reported in
-// docs/benchmark-results.md; marked pages that decode are typically above 3.
+// Minimum signal-to-noise for an answer. This screens out weak, noisy grids;
+// it is NOT what keeps unmarked pictures from producing a reading. Measured in
+// the benchmark, unmarked pages with tables and rules reach a grid SNR of 26
+// (median 2.5), while weakly marked crops read at 1.7-2.3. The guard against
+// false readings is the CRC-16 (blind) or the ledger distance (assisted),
+// whose bounds are computed below and reported with every reading.
 export const MIN_SNR = 1.6;
 
 function binom(n, k) {

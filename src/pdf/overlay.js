@@ -17,10 +17,12 @@ import { PDFName, PDFNumber, StandardFonts, PDFArray } from '@cantoo/pdf-lib';
 import { CELL_PT, TILE_PAIRS, TILE_ROWS, BIT_AT, idToBits } from '../watermark-core.js';
 import { printable, wrap } from './text.js';
 
-// Levels removed from white paper, per channel. 1, 1, 2 rounds cleanly in
-// 8-bit renderers (255 -> 254, 254, 253) and gives both a colour and a
-// brightness signal, like the image watermark's v2 tint.
-export const VECTOR_TINT = { r: 1, g: 1, b: 2 };
+// Levels removed from white paper, per channel. Whole levels round cleanly in
+// 8-bit renderers (255 -> 254, 254, 252) and give both a colour and a
+// brightness signal, like the image watermark's v2 tint. Blue 3 rather than 2
+// after the benchmark: the colour signal had been a third weaker than the
+// image watermark's, with visibility to spare (docs/benchmark-results.md).
+export const VECTOR_TINT = { r: 1, g: 1, b: 3 };
 const INSET = 0.08; // fraction of the cell left untinted on each side
 
 const n = (x) => (Math.round(x * 1000) / 1000).toString();
