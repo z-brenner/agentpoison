@@ -22,6 +22,7 @@ try {
   chromium = null;
 }
 const DIST = resolve(new URL('../../dist/', import.meta.url).pathname);
+const PDFJS = resolve(new URL('../../node_modules/pdfjs-dist/', import.meta.url).pathname);
 const FIX = resolve(new URL('../../bench/fixtures/pdf/', import.meta.url).pathname);
 const ready = chromium && existsSync(join(DIST, 'index.html'));
 
@@ -30,8 +31,12 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 function serve() {
   const server = createServer((req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    let file = resolve(join(DIST, path));
-    if (!file.startsWith(DIST)) return res.writeHead(403).end();
+    // /__test/ serves pdf.js itself on a page without the app's CSP, so a test
+    // can render with the same engine and browser the app uses.
+    const root = path.startsWith('/__test/pdfjs/') ? PDFJS : DIST;
+    if (path === '/__test/blank') return res.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><title>t</title>');
+    let file = resolve(join(root, path.replace(/^\/__test\/pdfjs\//, '/')));
+    if (!file.startsWith(root)) return res.writeHead(403).end();
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
     if (!existsSync(file)) return res.writeHead(404).end();
     res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
@@ -193,6 +198,75 @@ test('a signed PDF asks before protecting; tracing a screenshot finds the copy',
   assert.match(traced, new RegExp(`Copy ${id}`));
   assert.match(traced, /hidden pattern/);
   await page.context().close();
+});
+
+test('the copy-ID overlay is invisible when pdf.js draws it in this browser', { skip: !ready }, async (t) => {
+  const page = await newPage();
+  const { out } = await protectFile(page, 'interrogatories.pdf');
+  await page.context().close();
+  const probe = await browser.newPage();
+  await probe.goto(`${base}__test/blank`);
+  const b64 = (f) => readFileSync(f).toString('base64');
+  const r = await probe.evaluate(
+    async ({ a, b }) => {
+      // The browser's own canvas: near-white multiplied over black stays black.
+      const c = document.createElement('canvas');
+      c.width = c.height = 4;
+      const x = c.getContext('2d');
+      x.fillStyle = '#000';
+      x.fillRect(0, 0, 4, 4);
+      x.globalCompositeOperation = 'multiply';
+      x.fillStyle = 'rgb(250,250,245)';
+      x.fillRect(0, 0, 4, 4);
+      const canvasMultiply = Array.from(x.getImageData(1, 1, 1, 1).data.slice(0, 3));
+      const pdfjs = await import('/__test/pdfjs/build/pdf.min.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc = '/__test/pdfjs/build/pdf.worker.min.mjs';
+      const draw = async (data) => {
+        const doc = await pdfjs.getDocument({
+          data: Uint8Array.from(atob(data), (ch) => ch.charCodeAt(0)),
+          isEvalSupported: false,
+          standardFontDataUrl: '/__test/pdfjs/standard_fonts/',
+        }).promise;
+        const pg = await doc.getPage(1);
+        const vp = pg.getViewport({ scale: 1.5 });
+        const cv = document.createElement('canvas');
+        cv.width = Math.ceil(vp.width);
+        cv.height = Math.ceil(vp.height);
+        await pg.render({ canvas: cv, viewport: vp, intent: 'print' }).promise;
+        return cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+      };
+      const [pa, pb] = [await draw(a), await draw(b)];
+      let se = 0, n = 0, visible = 0, darkBefore = 0, lightAfter = 0;
+      for (let i = 0; i < pa.length; i += 4) {
+        let m = 0;
+        for (let k = 0; k < 3; k++) {
+          const d = pa[i + k] - pb[i + k];
+          se += d * d;
+          n++;
+          m = Math.max(m, Math.abs(d));
+        }
+        if (m > 24) visible++;
+        if (pa[i] < 100) {
+          darkBefore++;
+          if (pb[i] > 200) lightAfter++;
+        }
+      }
+      const mse = se / n;
+      return {
+        canvasMultiply,
+        psnr: mse ? 10 * Math.log10((255 * 255) / mse) : 99,
+        visible: visible / (pa.length / 4),
+        textCovered: darkBefore ? lightAfter / darkBefore : 0,
+      };
+    },
+    { a: b64(join(FIX, 'interrogatories.pdf')), b: b64(out) },
+  );
+  await probe.close();
+  const info = JSON.stringify(r);
+  t.diagnostic(info);
+  assert.deepEqual(r.canvasMultiply, [0, 0, 0], info);
+  assert.ok(r.psnr >= 40, info);
+  assert.ok(r.textCovered < 0.01, info);
 });
 
 test('no request left this machine and the page logged no errors', { skip: !ready }, () => {
