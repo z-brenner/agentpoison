@@ -232,7 +232,8 @@ test('the copy-ID overlay is invisible when pdf.js draws it in this browser', { 
         const cv = document.createElement('canvas');
         cv.width = Math.ceil(vp.width);
         cv.height = Math.ceil(vp.height);
-        await pg.render({ canvas: cv, viewport: vp, intent: 'print' }).promise;
+        // As src/pdfjs.js renderPage does.
+        await pg.render({ canvasContext: cv.getContext('2d', { alpha: true }), viewport: vp, intent: 'print' }).promise;
         shots.push(cv.toDataURL('image/png'));
         return cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
       };

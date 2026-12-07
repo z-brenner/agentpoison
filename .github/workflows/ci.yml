@@ -66,6 +66,8 @@ jobs:
           node -e "require('playwright')"
       - run: npm run build
       - run: npm run test:e2e
+        env:
+          FONTCONFIG_FILE: ${{ github.workspace }}/test/e2e/fonts-subpixel.conf
       - name: Keep renders from a failed overlay check
         if: failure()
         uses: actions/upload-artifact@v4

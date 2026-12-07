@@ -45,7 +45,13 @@ export async function renderPage(page, scale, intent = 'display') {
   const canvas = document.createElement('canvas');
   canvas.width = Math.ceil(viewport.width);
   canvas.height = Math.ceil(viewport.height);
-  await page.render({ canvas, viewport, intent }).promise;
+  // Our own non-opaque context, so text is always greyscale-antialiased. Given
+  // a bare canvas, pdf.js may draw text with the system's subpixel (LCD)
+  // antialiasing on one page and greyscale on another, which puts colour
+  // fringes into flattened copies and makes identical pages compare as
+  // different. (Found in CI; reproducible with fontconfig rgba=rgb.)
+  const canvasContext = canvas.getContext('2d', { alpha: true });
+  await page.render({ canvasContext, viewport, intent }).promise;
   return canvas;
 }
 
