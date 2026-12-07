@@ -88,13 +88,17 @@ function visualMatrix(box, rotation) {
   }
 }
 
-/** Content stream drawing one tile of cells, in visual space, cut corners. */
-function tileContent(copyId) {
-  const tw = TILE_PAIRS * 2 * CELL_PT;
-  const th = TILE_ROWS * CELL_PT;
+/**
+ * Content stream drawing every cell of a visW x visH page, in visual space,
+ * with cut corners, as ONE path. One path matters: PDFium composites a
+ * Multiply-blended object over a backdrop cut to that object's bounding box,
+ * and with many small objects the glyphs crossing their edges come out a
+ * fraction of a pixel off (measured: 37 dB against 47 dB for one path).
+ */
+function pageCells(copyId, visW, visH) {
   const c = (lv) => n(1 - lv / 255);
   const ops = [`${c(VECTOR_TINT.r)} ${c(VECTOR_TINT.g)} ${c(VECTOR_TINT.b)} rg`];
-  for (const [x, y, w, h] of tintedCells(copyId, tw, th)) {
+  for (const [x, y, w, h] of tintedCells(copyId, visW, visH)) {
     const k = Math.min(CHAMFER, w / 4, h / 4);
     ops.push(
       `${n(x + k)} ${n(y)} m ${n(x + w - k)} ${n(y)} l ${n(x + w)} ${n(y + k)} l ${n(x + w)} ${n(y + h - k)} l ` +
@@ -102,7 +106,7 @@ function tileContent(copyId) {
     );
   }
   ops.push('f');
-  return { tw, th, content: ops.join('\n') + '\n' };
+  return ops.join('\n') + '\n';
 }
 
 function pageBox(page) {
@@ -122,15 +126,18 @@ function pageBox(page) {
 export async function addOverlay(doc, { copyId, notice, shortNotice, mark = true }) {
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const gs = doc.context.register(doc.context.obj({ Type: 'ExtGState', BM: 'Multiply', ca: 1, CA: 1 }));
-  // One tile of the pattern, shared by every page and placed as often as the
-  // page needs. Same pixels as drawing every cell on every page, a fraction
-  // of the bytes.
-  const tile = tileContent(copyId);
-  const tileRef = mark
-    ? doc.context.register(
-        doc.context.flateStream(tile.content, { Type: 'XObject', Subtype: 'Form', BBox: [0, 0, tile.tw, tile.th] }),
-      )
-    : null;
+  // The cells of a page, as a form shared by every page of the same size, so
+  // a long document stores them once per page size.
+  const forms = new Map();
+  const cellsForm = (visW, visH) => {
+    const key = `${n(visW)}x${n(visH)}`;
+    if (!forms.has(key)) {
+      forms.set(key, doc.context.register(
+        doc.context.flateStream(pageCells(copyId, visW, visH), { Type: 'XObject', Subtype: 'Form', BBox: [0, 0, visW, visH] }),
+      ));
+    }
+    return forms.get(key);
+  };
   const pages = doc.getPages();
   const fullText = printable(notice, font);
   const shortText = printable(shortNotice, font);
@@ -150,15 +157,10 @@ export async function addOverlay(doc, { copyId, notice, shortNotice, mark = true
 
     const ops = ['Q', '/Artifact BMC', 'q'];
     if (mark) {
-      const tileName = page.node.newXObject('APtile', tileRef);
+      const formName = page.node.newXObject('APcells', cellsForm(visW, visH));
       // clip to the visible page, then work in visual space
       ops.push(`${n(box[0])} ${n(box[1])} ${n(userW)} ${n(userH)} re W n`, `/${gsName.decodeText()} gs`);
-      ops.push(`${visualMatrix(box, rotation).map(n).join(' ')} cm`);
-      for (let ty = 0; ty < visH; ty += tile.th) {
-        for (let tx = 0; tx < visW; tx += tile.tw) {
-          ops.push(`q 1 0 0 1 ${n(tx)} ${n(ty)} cm /${tileName.decodeText()} Do Q`);
-        }
-      }
+      ops.push(`${visualMatrix(box, rotation).map(n).join(' ')} cm`, `/${formName.decodeText()} Do`);
     }
     ops.push('Q', 'q');
     const lines = wrap(i === 0 || i === pages.length - 1 ? fullText : shortText, font, SIZE, Math.max(72, userW - 2 * MARGIN));

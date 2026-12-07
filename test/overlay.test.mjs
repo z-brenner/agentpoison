@@ -108,3 +108,29 @@ test('MuPDF does not read the copy-ID cells as highlighter marks over the text',
     'print(n)\n';
   assert.equal(execFileSync('python3', ['-c', script, f]).toString().trim(), '0');
 });
+
+test('PDFium draws the text of a marked page exactly as before (only the faint tint differs)', { skip: !canRender }, async () => {
+  // PDFium composites a Multiply-blended object over a backdrop cut to that
+  // object's bounding box; when the cells were drawn as many small tiles, the
+  // glyphs crossing tile edges came out a fraction of a pixel off (37 dB).
+  const src = fixture('contract.pdf');
+  const a = render(src, 100);
+  const b = render(await overlaid(src, 'C0FFEE1234'), 100);
+  for (let p = 0; p < a.length; p++) {
+    let se = 0;
+    let big = 0;
+    const [pa, pb] = [a[p].data, b[p].data];
+    for (let i = 0; i < pa.length; i += 4) {
+      let m = 0;
+      for (let k = 0; k < 3; k++) {
+        const d = pa[i + k] - pb[i + k];
+        se += d * d;
+        m = Math.max(m, Math.abs(d));
+      }
+      if (m > 24) big++;
+    }
+    const psnr = 10 * Math.log10((255 * 255) / (se / ((pa.length / 4) * 3)));
+    assert.ok(psnr >= 45, `page ${p + 1}: ${psnr.toFixed(1)} dB`);
+    assert.equal(big, 0, `page ${p + 1}: ${big} pixels changed by more than 24 levels`);
+  }
+});
