@@ -67,7 +67,14 @@ async function protectFile(page, fixture, { mode = 'standard', pages = 'original
   }
   const download = page.waitForEvent('download', { timeout: 180_000 });
   await page.setInputFiles('#file', join(FIX, fixture));
-  const d = await download;
+  // The app offers no download when a check fails; report which one instead of
+  // timing out.
+  const refused = page
+    .waitForSelector('#results li.result .result-state.failed', { timeout: 180_000 })
+    .then(() => page.$$eval('#results li.result .checks li', (els) => els.map((e) => `${e.className}: ${e.textContent.trim()}`)));
+  const first = await Promise.race([download.then((d) => ({ d })), refused.then((checks) => ({ checks }))]);
+  if (first.checks) assert.fail(`${fixture}: a check failed, no download:\n${first.checks.join('\n')}`);
+  const d = first.d;
   const out = join(tmp, `${mode}-${pages}-${d.suggestedFilename()}`);
   await d.saveAs(out);
   await page.waitForSelector('#results li.result', { timeout: 60_000 });
