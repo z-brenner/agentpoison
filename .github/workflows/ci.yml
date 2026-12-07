@@ -66,3 +66,10 @@ jobs:
           node -e "require('playwright')"
       - run: npm run build
       - run: npm run test:e2e
+      - name: Keep renders from a failed overlay check
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-renders
+          path: test-artifacts/
+          retention-days: 7

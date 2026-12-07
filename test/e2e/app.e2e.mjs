@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, mkdtempSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -233,8 +233,10 @@ test('the copy-ID overlay is invisible when pdf.js draws it in this browser', { 
         cv.width = Math.ceil(vp.width);
         cv.height = Math.ceil(vp.height);
         await pg.render({ canvas: cv, viewport: vp, intent: 'print' }).promise;
+        shots.push(cv.toDataURL('image/png'));
         return cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
       };
+      const shots = [];
       const [pa, pb] = [await draw(a), await draw(b)];
       let se = 0, n = 0, visible = 0, darkBefore = 0, lightAfter = 0;
       for (let i = 0; i < pa.length; i += 4) {
@@ -257,11 +259,19 @@ test('the copy-ID overlay is invisible when pdf.js draws it in this browser', { 
         psnr: mse ? 10 * Math.log10((255 * 255) / mse) : 99,
         visible: visible / (pa.length / 4),
         textCovered: darkBefore ? lightAfter / darkBefore : 0,
+        shots,
       };
     },
     { a: b64(join(FIX, 'interrogatories.pdf')), b: b64(out) },
   );
   await probe.close();
+  const shots = r.shots;
+  delete r.shots;
+  // Kept for CI to upload when this fails.
+  const dir = resolve(new URL('../../test-artifacts/', import.meta.url).pathname);
+  mkdirSync(dir, { recursive: true });
+  shots.forEach((u, i) => writeFileSync(join(dir, `overlay-${i ? 'copy' : 'original'}.png`), Buffer.from(u.split(',')[1], 'base64')));
+  writeFileSync(join(dir, 'overlay-copy.pdf'), readFileSync(out));
   const info = JSON.stringify(r);
   t.diagnostic(info);
   assert.deepEqual(r.canvasMultiply, [0, 0, 0], info);

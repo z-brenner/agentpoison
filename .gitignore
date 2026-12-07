@@ -7,3 +7,4 @@ harden_ledger.csv
 test-kit/
 bench/out/
 bench/_tmp/
+test-artifacts/
