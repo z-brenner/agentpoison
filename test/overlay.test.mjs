@@ -13,7 +13,7 @@ import { have } from './helpers/pki.mjs';
 const fixture = (name) => new Uint8Array(readFileSync(new URL(`../bench/fixtures/pdf/${name}`, import.meta.url)));
 const canRender = (() => {
   try {
-    execFileSync('python3', ['-c', 'import pypdfium2'], { stdio: 'ignore' });
+    execFileSync('python3', ['-c', 'import pypdfium2, PIL'], { stdio: 'ignore' });
     return true;
   } catch {
     return false;

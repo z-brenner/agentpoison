@@ -26,13 +26,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils qpdf openssl
-          pip install pyhanko pypdfium2 pymupdf
+          pip install pyhanko pypdfium2 pillow pymupdf
       - name: Oracles are present (tests that need them would otherwise skip)
         run: |
           pdftotext -v
           qpdf --version
           openssl version
-          python -c "import pyhanko, pypdfium2, pymupdf"
+          python -c "import pyhanko, pypdfium2, PIL, pymupdf"
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=moderate
       - run: npm test
@@ -57,7 +57,7 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils qpdf openssl
-          pip install pyhanko pypdfium2
+          pip install pyhanko pypdfium2 pillow
       - run: npm ci
       - name: Playwright (test-only, not a project dependency)
         run: |
