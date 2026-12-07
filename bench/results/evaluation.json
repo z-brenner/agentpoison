@@ -1,6 +1,6 @@
 {
- "when": "2026-12-07T22:51:55Z",
- "seconds": 162,
+ "when": "2026-12-07T23:39:03Z",
+ "seconds": 122,
  "renderDpi": 100,
  "decoys": 999,
  "tools": {
@@ -24,54 +24,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9163,
       "chars": 2556,
-      "ms": 155
+      "ms": 166
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2548,
-      "ms": 318
+      "ms": 212
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2567,
       "ms": 16
      },
      "mutool": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9163,
       "chars": 2600,
-      "ms": 8
+      "ms": 54
      },
      "pymupdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9163,
       "chars": 2558,
       "ms": 81
      },
      "pdfium": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9163,
       "chars": 2600,
-      "ms": 23
+      "ms": 25
      },
      "pdfjs": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9163,
       "chars": 2610,
-      "ms": 355
+      "ms": 359
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2701,
-      "ms": 1920
+      "ms": 1383
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 0.9829
+      "recovery": 0.9829,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -86,7 +95,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 112,
+      "ms": 177,
       "snr": null,
       "method": null,
       "error": null
@@ -94,7 +103,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 1893,
+      "ms": 2096,
       "snr": null,
       "method": null,
       "error": null,
@@ -104,13 +113,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "AA746373CD",
+     "copyId": "31ED9060FC",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.2,
+     "sizeRatio": 1.3,
      "structure": {
       "qpdf_check": "ok",
-      "size": 88688,
+      "size": 52486,
       "pages": 2,
       "tagged": true,
       "lang": "en",
@@ -120,38 +129,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3514,
-       "ms": 154,
+       "ms": 77,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9824,
        "chars": 3504,
-       "ms": 437,
+       "ms": 485,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9824,
        "chars": 3525,
-       "ms": 30,
+       "ms": 21,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3558,
-       "ms": 15,
+       "ms": 14,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3514,
        "ms": 11,
        "copyId": true,
@@ -160,54 +174,58 @@
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3562,
-       "ms": 15,
+       "ms": 23,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3568,
-       "ms": 436,
+       "ms": 401,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
-       "chars": 2706,
-       "ms": 750,
+       "phrases": 0.9383,
+       "chars": 2707,
+       "ms": 583,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
-       "recovery": 0.9886,
+       "recovery": 0.9829,
+       "phrases": 0.924,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.8,
+      "min": 42.86,
       "pages": [
-       47.13,
-       46.8
+       42.86,
+       44.52
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "AA746373CD",
+       "id": "31ED9060FC",
        "correct": true,
-       "ms": 66,
+       "ms": 80,
        "snr": 59.00075836382972,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "AA746373CD",
+       "id": "31ED9060FC",
        "correct": true,
-       "ms": 418,
+       "ms": 801,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -216,13 +234,13 @@
      }
     },
     "verified-keep": {
-     "copyId": "BB387020FD",
+     "copyId": "FCFD84BAF7",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.2,
+     "sizeRatio": 1.3,
      "structure": {
       "qpdf_check": "ok",
-      "size": 88643,
+      "size": 52483,
       "pages": 2,
       "tagged": true,
       "lang": "en",
@@ -232,94 +250,103 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3514,
-       "ms": 154,
+       "ms": 142,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9824,
        "chars": 3504,
-       "ms": 806,
+       "ms": 824,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9824,
        "chars": 3525,
-       "ms": 45,
+       "ms": 33,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3558,
-       "ms": 29,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3514,
-       "ms": 12,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3562,
-       "ms": 8,
+       "ms": 9,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3568,
-       "ms": 555,
+       "ms": 547,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
-       "chars": 2699,
-       "ms": 572,
+       "phrases": 0.9383,
+       "chars": 2714,
+       "ms": 872,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.9829,
+       "phrases": 0.924,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.8,
+      "min": 42.86,
       "pages": [
-       47.13,
-       46.8
+       42.86,
+       44.52
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "BB387020FD",
+       "id": "FCFD84BAF7",
        "correct": true,
-       "ms": 54,
+       "ms": 71,
        "snr": 59.00075836382972,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "BB387020FD",
+       "id": "FCFD84BAF7",
        "correct": true,
-       "ms": 354,
+       "ms": 811,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -328,13 +355,13 @@
      }
     },
     "verified-flat": {
-     "copyId": "D555E39F0F",
+     "copyId": "B39B3E99D3",
      "appOverall": "review",
      "delivered": true,
-     "sizeRatio": 15.1,
+     "sizeRatio": 15.11,
      "structure": {
       "qpdf_check": "ok",
-      "size": 609492,
+      "size": 609834,
       "pages": 2,
       "tagged": false,
       "lang": null,
@@ -344,22 +371,25 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1392,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 3,
+       "ms": 4,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1392,
+       "phrases": 0.0,
        "chars": 955,
-       "ms": 18,
+       "ms": 22,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1392,
+       "phrases": 0.0,
        "chars": 960,
        "ms": 15,
        "copyId": true,
@@ -368,22 +398,25 @@
       "mutool": {
        "ok": true,
        "recovery": 0.1392,
+       "phrases": 0.0,
        "chars": 962,
-       "ms": 7,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1392,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 4,
+       "ms": 2,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.1392,
+       "phrases": 0.0,
        "chars": 959,
        "ms": 2,
        "copyId": true,
@@ -392,22 +425,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.1392,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 351,
+       "ms": 297,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1392,
+       "phrases": 0.0,
        "chars": 968,
-       "ms": 566,
+       "ms": 357,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
-       "recovery": 1.0,
+       "recovery": 0.9829,
+       "phrases": 0.8889,
        "copyId": false
       }
      },
@@ -421,32 +457,32 @@
      },
      "watermark": {
       "known": {
-       "id": "D555E39F0F",
+       "id": "B39B3E99D3",
        "correct": true,
-       "ms": 114,
-       "snr": 53.24440582207604,
+       "ms": 74,
+       "snr": 53.276950522397854,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "D555E39F0F",
+       "id": "B39B3E99D3",
        "correct": true,
-       "ms": 507,
-       "snr": 27.38940852939918,
+       "ms": 861,
+       "snr": 26.48520216260601,
        "method": "blind",
        "error": null,
-       "maxSnr": 27.38940852939918
+       "maxSnr": 26.60945859114821
       }
      }
     },
     "crypto-keep": {
-     "copyId": "EAD76F72FD",
+     "copyId": "1D2BC37DF5",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.58,
+     "sizeRatio": 1.68,
      "structure": {
       "qpdf_check": "ok",
-      "size": 103994,
+      "size": 67808,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -461,70 +497,79 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1983,
+       "phrases": 0.0,
        "chars": 1634,
-       "ms": 7,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1983,
+       "phrases": 0.0,
        "chars": 1632,
-       "ms": 30,
+       "ms": 64,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1983,
+       "phrases": 0.0,
        "chars": 1638,
-       "ms": 11,
+       "ms": 19,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.1983,
+       "phrases": 0.0,
        "chars": 1650,
-       "ms": 6,
+       "ms": 12,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1983,
+       "phrases": 0.0,
        "chars": 1633,
-       "ms": 3,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.1983,
+       "phrases": 0.0,
        "chars": 1656,
-       "ms": 2,
+       "ms": 3,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.1983,
+       "phrases": 0.0,
        "chars": 1659,
-       "ms": 296,
+       "ms": 476,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1983,
+       "phrases": 0.0,
        "chars": 1717,
-       "ms": 360,
+       "ms": 423,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.2171,
+       "phrases": 0.0,
        "copyId": true
       }
      },
@@ -561,97 +606,105 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3514,
-       "ms": 154,
+       "ms": 77,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9824,
        "chars": 3504,
-       "ms": 473,
+       "ms": 486,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9824,
        "chars": 3525,
-       "ms": 21,
+       "ms": 28,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3558,
-       "ms": 12,
+       "ms": 17,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3514,
-       "ms": 12,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3562,
-       "ms": 13,
+       "ms": 9,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8987,
        "chars": 3568,
-       "ms": 549,
+       "ms": 517,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
-       "chars": 2701,
-       "ms": 1077,
+       "phrases": 0.9383,
+       "chars": 2705,
+       "ms": 668,
        "copyId": false,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 83026,
+      "size": 46760,
       "pages": 2,
       "tagged": true,
       "lang": "en",
       "attachments": []
      },
      "psnr": {
-      "min": 46.8,
+      "min": 42.86,
       "pages": [
-       47.13,
-       46.8
+       42.86,
+       44.52
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "EAD76F72FD",
+       "id": "1D2BC37DF5",
        "correct": true,
-       "ms": 59,
+       "ms": 76,
        "snr": 59.00075836382972,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "EAD76F72FD",
+       "id": "1D2BC37DF5",
        "correct": true,
-       "ms": 446,
+       "ms": 802,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -670,54 +723,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 0.9977,
+      "phrases": 0.445,
       "chars": 12072,
-      "ms": 173
+      "ms": 154
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 0.9977,
+      "phrases": 0.9824,
       "chars": 11862,
-      "ms": 354
+      "ms": 365
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 12062,
       "ms": 19
      },
      "mutool": {
       "ok": true,
       "recovery": 0.9977,
+      "phrases": 0.445,
       "chars": 12279,
       "ms": 10
      },
      "pymupdf": {
       "ok": true,
       "recovery": 0.9977,
+      "phrases": 0.445,
       "chars": 12050,
-      "ms": 87
+      "ms": 92
      },
      "pdfium": {
       "ok": true,
       "recovery": 0.9977,
+      "phrases": 0.445,
       "chars": 12233,
       "ms": 22
      },
      "pdfjs": {
       "ok": true,
       "recovery": 0.9977,
+      "phrases": 0.445,
       "chars": 12175,
-      "ms": 623
+      "ms": 445
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 0.9977,
+      "phrases": 0.4468,
       "chars": 11989,
-      "ms": 3001
+      "ms": 2062
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 0.9902
+      "recovery": 0.9902,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -732,7 +794,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 165,
+      "ms": 151,
       "snr": null,
       "method": null,
       "error": null
@@ -740,7 +802,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 2736,
+      "ms": 2506,
       "snr": null,
       "method": null,
       "error": null,
@@ -750,13 +812,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "43AA8433BB",
+     "copyId": "C955F399F8",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.48,
+     "sizeRatio": 1.28,
      "structure": {
       "qpdf_check": "ok",
-      "size": 114090,
+      "size": 58939,
       "pages": 3,
       "tagged": true,
       "lang": "en",
@@ -766,95 +828,104 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13271,
-       "ms": 281,
+       "ms": 81,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.9732,
        "chars": 13058,
-       "ms": 679,
+       "ms": 837,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9907,
        "chars": 13261,
-       "ms": 31,
+       "ms": 37,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13478,
-       "ms": 24,
+       "ms": 21,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13246,
-       "ms": 12,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13437,
-       "ms": 15,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13374,
-       "ms": 423,
+       "ms": 370,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.9977,
-       "chars": 11989,
-       "ms": 1479,
+       "phrases": 0.4403,
+       "chars": 12003,
+       "ms": 960,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.9902,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 47.18,
+      "min": 37.46,
       "pages": [
-       47.23,
-       47.23,
-       47.18
+       37.46,
+       38.11,
+       38.05
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "43AA8433BB",
+       "id": "C955F399F8",
        "correct": true,
-       "ms": 96,
+       "ms": 88,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "43AA8433BB",
+       "id": "C955F399F8",
        "correct": true,
-       "ms": 484,
+       "ms": 741,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -863,13 +934,13 @@
      }
     },
     "verified-keep": {
-     "copyId": "DB338A3291",
+     "copyId": "8650BE4518",
      "appOverall": "review",
      "delivered": true,
-     "sizeRatio": 2.48,
+     "sizeRatio": 1.28,
      "structure": {
       "qpdf_check": "ok",
-      "size": 113924,
+      "size": 58947,
       "pages": 3,
       "tagged": true,
       "lang": "en",
@@ -879,95 +950,104 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13271,
-       "ms": 158,
+       "ms": 81,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.9732,
        "chars": 13058,
-       "ms": 1158,
+       "ms": 849,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9907,
        "chars": 13261,
-       "ms": 40,
+       "ms": 67,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13478,
-       "ms": 27,
+       "ms": 55,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13246,
-       "ms": 18,
+       "ms": 47,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13437,
-       "ms": 19,
+       "ms": 26,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13374,
-       "ms": 446,
+       "ms": 459,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.9977,
-       "chars": 11989,
-       "ms": 1384,
+       "phrases": 0.4403,
+       "chars": 12003,
+       "ms": 1248,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.9902,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 47.18,
+      "min": 37.46,
       "pages": [
-       47.23,
-       47.23,
-       47.18
+       37.46,
+       38.11,
+       38.05
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "DB338A3291",
+       "id": "8650BE4518",
        "correct": true,
-       "ms": 85,
+       "ms": 92,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "DB338A3291",
+       "id": "8650BE4518",
        "correct": true,
-       "ms": 418,
+       "ms": 732,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -976,13 +1056,13 @@
      }
     },
     "verified-flat": {
-     "copyId": "70A75156ED",
+     "copyId": "64E2CE39FA",
      "appOverall": "review",
      "delivered": true,
      "sizeRatio": 46.34,
      "structure": {
       "qpdf_check": "ok",
-      "size": 2128371,
+      "size": 2128251,
       "pages": 3,
       "tagged": false,
       "lang": null,
@@ -992,38 +1072,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.022,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 16,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.022,
+       "phrases": 0.0,
        "chars": 1195,
-       "ms": 27,
+       "ms": 29,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.022,
+       "phrases": 0.0,
        "chars": 1202,
-       "ms": 11,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.022,
+       "phrases": 0.0,
        "chars": 1205,
-       "ms": 8,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.022,
+       "phrases": 0.0,
        "chars": 1198,
        "ms": 4,
        "copyId": true,
@@ -1032,30 +1117,34 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.022,
+       "phrases": 0.0,
        "chars": 1200,
-       "ms": 3,
+       "ms": 4,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.022,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 315,
+       "ms": 328,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.022,
-       "chars": 1210,
-       "ms": 1063,
+       "phrases": 0.0,
+       "chars": 1212,
+       "ms": 765,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.9934,
+       "phrases": 0.9079,
        "copyId": false
       }
      },
@@ -1070,32 +1159,32 @@
      },
      "watermark": {
       "known": {
-       "id": "70A75156ED",
+       "id": "64E2CE39FA",
        "correct": true,
-       "ms": 191,
-       "snr": 70.22424408456718,
+       "ms": 82,
+       "snr": 70.56916002212449,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "70A75156ED",
+       "id": "64E2CE39FA",
        "correct": true,
-       "ms": 767,
-       "snr": 25.494795743482346,
+       "ms": 834,
+       "snr": 26.16148616176961,
        "method": "blind",
        "error": null,
-       "maxSnr": 25.494795743482346
+       "maxSnr": 26.505744085392013
       }
      }
     },
     "crypto-keep": {
-     "copyId": "19AB41EB16",
+     "copyId": "8831F93A90",
      "appOverall": "review",
      "delivered": true,
-     "sizeRatio": 2.79,
+     "sizeRatio": 1.59,
      "structure": {
       "qpdf_check": "ok",
-      "size": 128206,
+      "size": 73119,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -1110,22 +1199,25 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.0265,
+       "phrases": 0.0,
        "chars": 1618,
-       "ms": 6,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.0265,
+       "phrases": 0.0,
        "chars": 1616,
-       "ms": 31,
+       "ms": 47,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.0265,
+       "phrases": 0.0,
        "chars": 1622,
        "ms": 12,
        "copyId": true,
@@ -1134,14 +1226,16 @@
       "mutool": {
        "ok": true,
        "recovery": 0.0265,
+       "phrases": 0.0,
        "chars": 1634,
-       "ms": 7,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.0265,
+       "phrases": 0.0,
        "chars": 1617,
        "ms": 3,
        "copyId": true,
@@ -1150,6 +1244,7 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.0265,
+       "phrases": 0.0,
        "chars": 1640,
        "ms": 3,
        "copyId": true,
@@ -1158,22 +1253,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.0265,
+       "phrases": 0.0,
        "chars": 1643,
-       "ms": 282,
+       "ms": 318,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.0265,
+       "phrases": 0.0,
        "chars": 1701,
-       "ms": 347,
+       "ms": 193,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.0754,
+       "phrases": 0.0,
        "copyId": true
       }
      },
@@ -1210,38 +1308,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13271,
-       "ms": 257,
+       "ms": 96,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.9732,
        "chars": 13058,
-       "ms": 735,
+       "ms": 1085,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9907,
        "chars": 13261,
-       "ms": 27,
+       "ms": 38,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13478,
-       "ms": 18,
+       "ms": 19,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13246,
        "ms": 14,
        "copyId": true,
@@ -1250,6 +1353,7 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13437,
        "ms": 14,
        "copyId": true,
@@ -1258,50 +1362,52 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.9977,
+       "phrases": 0.4366,
        "chars": 13374,
-       "ms": 465,
+       "ms": 409,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.9977,
-       "chars": 11989,
-       "ms": 1330,
+       "phrases": 0.4403,
+       "chars": 12003,
+       "ms": 1126,
        "copyId": false,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 108201,
+      "size": 53003,
       "pages": 3,
       "tagged": true,
       "lang": "en",
       "attachments": []
      },
      "psnr": {
-      "min": 47.18,
+      "min": 37.46,
       "pages": [
-       47.23,
-       47.23,
-       47.18
+       37.46,
+       38.11,
+       38.06
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "19AB41EB16",
+       "id": "8831F93A90",
        "correct": true,
-       "ms": 91,
+       "ms": 83,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "19AB41EB16",
+       "id": "8831F93A90",
        "correct": true,
-       "ms": 447,
+       "ms": 784,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -1320,54 +1426,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 0.9994,
+      "phrases": 0.997,
       "chars": 8758,
-      "ms": 168
+      "ms": 289
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 0.9994,
+      "phrases": 0.997,
       "chars": 8758,
-      "ms": 445
+      "ms": 421
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 8769,
-      "ms": 22
+      "ms": 25
      },
      "mutool": {
       "ok": true,
       "recovery": 0.9994,
+      "phrases": 0.997,
       "chars": 8954,
-      "ms": 22
+      "ms": 24
      },
      "pymupdf": {
       "ok": true,
       "recovery": 0.9994,
+      "phrases": 0.997,
       "chars": 8761,
-      "ms": 15
+      "ms": 86
      },
      "pdfium": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 8946,
-      "ms": 11
+      "ms": 28
      },
      "pdfjs": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 10778,
-      "ms": 424
+      "ms": 719
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 0.932,
+      "phrases": 0.3811,
       "chars": 10501,
-      "ms": 2243
+      "ms": 3174
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 0.9888
+      "recovery": 0.9888,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -1382,7 +1497,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 145,
+      "ms": 169,
       "snr": null,
       "method": null,
       "error": null
@@ -1390,7 +1505,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 2361,
+      "ms": 2305,
       "snr": null,
       "method": null,
       "error": null,
@@ -1400,13 +1515,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "3C3B338114",
+     "copyId": "51C3164BF0",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.41,
+     "sizeRatio": 1.19,
      "structure": {
       "qpdf_check": "ok",
-      "size": 350738,
+      "size": 295415,
       "pages": 3,
       "tagged": true,
       "lang": "en",
@@ -1416,30 +1531,34 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.9994,
+       "phrases": 0.9909,
        "chars": 9957,
-       "ms": 319,
+       "ms": 132,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.9957,
+       "phrases": 0.9848,
        "chars": 9948,
-       "ms": 844,
+       "ms": 1033,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.7628,
        "chars": 9972,
-       "ms": 31,
+       "ms": 61,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.9994,
+       "phrases": 0.9909,
        "chars": 10153,
        "ms": 26,
        "copyId": true,
@@ -1448,63 +1567,68 @@
       "pymupdf": {
        "ok": true,
        "recovery": 0.9994,
+       "phrases": 0.9909,
        "chars": 9957,
-       "ms": 16,
+       "ms": 22,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9939,
        "chars": 10150,
-       "ms": 11,
+       "ms": 24,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9939,
        "chars": 11977,
-       "ms": 656,
+       "ms": 525,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.9241,
+       "phrases": 0.3854,
        "chars": 10548,
-       "ms": 2229,
+       "ms": 1832,
        "copyId": true,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
-       "recovery": 0.992,
+       "recovery": 0.9872,
+       "phrases": 0.9228,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 47.16,
+      "min": 43.95,
       "pages": [
-       47.24,
-       47.24,
-       47.16
+       43.95,
+       44.94,
+       45.65
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "3C3B338114",
+       "id": "51C3164BF0",
        "correct": true,
-       "ms": 110,
+       "ms": 87,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "3C3B338114",
+       "id": "51C3164BF0",
        "correct": true,
-       "ms": 460,
+       "ms": 1012,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -1513,13 +1637,13 @@
      }
     },
     "verified-keep": {
-     "copyId": "1D3CF0F39A",
+     "copyId": "FD3E8934A2",
      "appOverall": "review",
      "delivered": true,
-     "sizeRatio": 1.41,
+     "sizeRatio": 1.19,
      "structure": {
       "qpdf_check": "ok",
-      "size": 350518,
+      "size": 295403,
       "pages": 3,
       "tagged": true,
       "lang": "en",
@@ -1529,95 +1653,104 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.9994,
+       "phrases": 0.9909,
        "chars": 9957,
-       "ms": 251,
+       "ms": 261,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.9957,
+       "phrases": 0.9848,
        "chars": 9948,
-       "ms": 811,
+       "ms": 1158,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.7628,
        "chars": 9972,
-       "ms": 26,
+       "ms": 42,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.9994,
+       "phrases": 0.9909,
        "chars": 10153,
-       "ms": 28,
+       "ms": 47,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.9994,
+       "phrases": 0.9909,
        "chars": 9957,
-       "ms": 50,
+       "ms": 42,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9939,
        "chars": 10150,
-       "ms": 40,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9939,
        "chars": 11977,
-       "ms": 538,
+       "ms": 424,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.9241,
-       "chars": 10562,
-       "ms": 2363,
+       "phrases": 0.3854,
+       "chars": 10548,
+       "ms": 2034,
        "copyId": true,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
-       "recovery": 0.9904,
+       "recovery": 0.9856,
+       "phrases": 0.9228,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 47.16,
+      "min": 43.93,
       "pages": [
-       47.24,
-       47.24,
-       47.16
+       43.93,
+       44.94,
+       45.64
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "1D3CF0F39A",
+       "id": "FD3E8934A2",
        "correct": true,
-       "ms": 81,
+       "ms": 167,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "1D3CF0F39A",
+       "id": "FD3E8934A2",
        "correct": true,
-       "ms": 386,
+       "ms": 852,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -1626,13 +1759,13 @@
      }
     },
     "verified-flat": {
-     "copyId": "89DEFF81A8",
+     "copyId": "D557A483A8",
      "appOverall": "review",
      "delivered": true,
      "sizeRatio": 6.47,
      "structure": {
       "qpdf_check": "ok",
-      "size": 1611347,
+      "size": 1610792,
       "pages": 3,
       "tagged": false,
       "lang": null,
@@ -1642,14 +1775,16 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.0103,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 7,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.0103,
+       "phrases": 0.0,
        "chars": 1195,
        "ms": 25,
        "copyId": true,
@@ -1658,54 +1793,61 @@
       "pdftotext": {
        "ok": true,
        "recovery": 0.0103,
+       "phrases": 0.0,
        "chars": 1202,
-       "ms": 18,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.0103,
+       "phrases": 0.0,
        "chars": 1205,
-       "ms": 9,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.0103,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 3,
+       "ms": 4,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.0103,
+       "phrases": 0.0,
        "chars": 1200,
-       "ms": 2,
+       "ms": 3,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.0103,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 341,
+       "ms": 362,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.0103,
-       "chars": 1210,
-       "ms": 978,
+       "phrases": 0.0,
+       "chars": 1208,
+       "ms": 851,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
-       "recovery": 0.9904,
+       "recovery": 0.9936,
+       "phrases": 0.9148,
        "copyId": false
       }
      },
@@ -1720,32 +1862,32 @@
      },
      "watermark": {
       "known": {
-       "id": "89DEFF81A8",
+       "id": "D557A483A8",
        "correct": true,
-       "ms": 121,
-       "snr": 84.10195293910103,
+       "ms": 98,
+       "snr": 84.24066885300394,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "89DEFF81A8",
+       "id": "D557A483A8",
        "correct": true,
-       "ms": 452,
-       "snr": 26.707399249070882,
+       "ms": 861,
+       "snr": 26.54599464951056,
        "method": "blind",
        "error": null,
-       "maxSnr": 26.707399249070882
+       "maxSnr": 26.889177521292122
       }
      }
     },
     "crypto-keep": {
-     "copyId": "A70D399B1F",
+     "copyId": "CB1938A9FD",
      "appOverall": "review",
      "delivered": true,
-     "sizeRatio": 1.72,
+     "sizeRatio": 1.5,
      "structure": {
       "qpdf_check": "ok",
-      "size": 427979,
+      "size": 373248,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -1760,46 +1902,52 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.0073,
+       "phrases": 0.0,
        "chars": 1628,
-       "ms": 8,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.0073,
+       "phrases": 0.0,
        "chars": 1626,
-       "ms": 35,
+       "ms": 33,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.0073,
+       "phrases": 0.0,
        "chars": 1632,
-       "ms": 11,
+       "ms": 13,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.0073,
+       "phrases": 0.0,
        "chars": 1644,
-       "ms": 12,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.0073,
+       "phrases": 0.0,
        "chars": 1627,
-       "ms": 12,
+       "ms": 3,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.0073,
+       "phrases": 0.0,
        "chars": 1650,
        "ms": 3,
        "copyId": true,
@@ -1808,22 +1956,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.0073,
+       "phrases": 0.0,
        "chars": 1653,
-       "ms": 331,
+       "ms": 301,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.0073,
+       "phrases": 0.0,
        "chars": 1711,
-       "ms": 334,
+       "ms": 311,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.0176,
+       "phrases": 0.0,
        "copyId": true
       }
      },
@@ -1860,98 +2011,106 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.9994,
+       "phrases": 0.9909,
        "chars": 9957,
-       "ms": 297,
+       "ms": 136,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.9957,
+       "phrases": 0.9848,
        "chars": 9948,
-       "ms": 934,
+       "ms": 912,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.7628,
        "chars": 9972,
-       "ms": 39,
+       "ms": 32,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.9994,
+       "phrases": 0.9909,
        "chars": 10153,
-       "ms": 36,
+       "ms": 31,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.9994,
+       "phrases": 0.9909,
        "chars": 9957,
-       "ms": 36,
+       "ms": 22,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9939,
        "chars": 10150,
-       "ms": 31,
+       "ms": 15,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9939,
        "chars": 11977,
-       "ms": 846,
+       "ms": 504,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
-       "recovery": 0.9241,
-       "chars": 10548,
-       "ms": 2074,
+       "recovery": 0.9247,
+       "phrases": 0.378,
+       "chars": 10566,
+       "ms": 1980,
        "copyId": true,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 340761,
+      "size": 285910,
       "pages": 3,
       "tagged": true,
       "lang": "en",
       "attachments": []
      },
      "psnr": {
-      "min": 47.16,
+      "min": 43.94,
       "pages": [
-       47.25,
-       47.25,
-       47.16
+       43.94,
+       44.95,
+       45.65
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "A70D399B1F",
+       "id": "CB1938A9FD",
        "correct": true,
-       "ms": 114,
+       "ms": 84,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "A70D399B1F",
+       "id": "CB1938A9FD",
        "correct": true,
-       "ms": 420,
+       "ms": 763,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -1970,54 +2129,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 382,
       "ms": 6
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 382,
-      "ms": 17
+      "ms": 16
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 390,
-      "ms": 16
+      "ms": 14
      },
      "mutool": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 395,
-      "ms": 8
+      "ms": 7
      },
      "pymupdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 383,
-      "ms": 38
+      "ms": 5
      },
      "pdfium": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 394,
-      "ms": 22
+      "ms": 4
      },
      "pdfjs": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 395,
-      "ms": 404
+      "ms": 457
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 434,
-      "ms": 211
+      "ms": 307
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 1.0
+      "recovery": 1.0,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -2032,7 +2200,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 79,
+      "ms": 82,
       "snr": null,
       "method": null,
       "error": null
@@ -2040,7 +2208,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 2547,
+      "ms": 2058,
       "snr": null,
       "method": null,
       "error": null,
@@ -2050,13 +2218,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "69BEB52EC0",
+     "copyId": "6473DDFA2A",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.59,
+     "sizeRatio": 1.19,
      "structure": {
       "qpdf_check": "ok",
-      "size": 69045,
+      "size": 51723,
       "pages": 1,
       "tagged": true,
       "lang": "en",
@@ -2066,70 +2234,79 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
-       "ms": 46,
+       "ms": 12,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 860,
-       "ms": 145,
+       "ms": 296,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 869,
-       "ms": 17,
+       "ms": 28,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 14,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
-       "ms": 8,
+       "ms": 4,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 875,
-       "ms": 13,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 456,
+       "ms": 363,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 434,
-       "ms": 329,
+       "ms": 318,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8684,
        "copyId": false
       }
      },
@@ -2143,40 +2320,40 @@
       }
      ],
      "psnr": {
-      "min": 46.21,
+      "min": 45.2,
       "pages": [
-       46.21
+       45.2
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "69BEB52EC0",
+       "id": "6473DDFA2A",
        "correct": true,
-       "ms": 57,
-       "snr": 29.141381128860548,
+       "ms": 48,
+       "snr": 29.128153564889466,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "69BEB52EC0",
+       "id": "6473DDFA2A",
        "correct": true,
-       "ms": 374,
-       "snr": 28.904256094520672,
+       "ms": 722,
+       "snr": 28.95514255723199,
        "method": "blind",
        "error": null,
-       "maxSnr": 28.904256094520672
+       "maxSnr": 28.97654261141719
       }
      }
     },
     "verified-keep": {
-     "copyId": "E363A4870F",
+     "copyId": "9DD765C375",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.59,
+     "sizeRatio": 1.19,
      "structure": {
       "qpdf_check": "ok",
-      "size": 69004,
+      "size": 51752,
       "pages": 1,
       "tagged": true,
       "lang": "en",
@@ -2186,38 +2363,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
-       "ms": 45,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 860,
-       "ms": 140,
+       "ms": 169,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 869,
-       "ms": 17,
+       "ms": 14,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 9,
+       "ms": 8,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
        "ms": 5,
        "copyId": true,
@@ -2226,30 +2408,34 @@
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 875,
-       "ms": 8,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 370,
+       "ms": 459,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 434,
-       "ms": 287,
+       "ms": 279,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8684,
        "copyId": false
       }
      },
@@ -2263,40 +2449,40 @@
       }
      ],
      "psnr": {
-      "min": 46.21,
+      "min": 45.2,
       "pages": [
-       46.21
+       45.2
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "E363A4870F",
+       "id": "9DD765C375",
        "correct": true,
-       "ms": 64,
-       "snr": 29.16541643180389,
+       "ms": 44,
+       "snr": 29.20359663164626,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "E363A4870F",
+       "id": "9DD765C375",
        "correct": true,
-       "ms": 792,
-       "snr": 29.050352120179593,
+       "ms": 857,
+       "snr": 29.052478398864242,
        "method": "blind",
        "error": null,
-       "maxSnr": 29.050352120179593
+       "maxSnr": 29.052478398864242
       }
      }
     },
     "verified-flat": {
-     "copyId": "ACF8C9745C",
+     "copyId": "45A2350BFA",
      "appOverall": "review",
      "delivered": true,
      "sizeRatio": 4.05,
      "structure": {
       "qpdf_check": "ok",
-      "size": 175789,
+      "size": 175763,
       "pages": 1,
       "tagged": false,
       "lang": null,
@@ -2306,6 +2492,7 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 478,
        "ms": 2,
        "copyId": true,
@@ -2314,30 +2501,34 @@
       "pdfplumber": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 477,
-       "ms": 11,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 480,
-       "ms": 10,
+       "ms": 8,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 481,
-       "ms": 26,
+       "ms": 5,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 478,
        "ms": 2,
        "copyId": true,
@@ -2346,30 +2537,34 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 479,
-       "ms": 2,
+       "ms": 1,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 478,
-       "ms": 408,
+       "ms": 472,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.125,
-       "chars": 484,
-       "ms": 251,
+       "phrases": 0.0,
+       "chars": 482,
+       "ms": 358,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.9792,
+       "phrases": 0.6842,
        "copyId": false
       }
      },
@@ -2383,32 +2578,32 @@
      },
      "watermark": {
       "known": {
-       "id": "ACF8C9745C",
+       "id": "45A2350BFA",
        "correct": true,
-       "ms": 54,
-       "snr": 26.10267950622208,
+       "ms": 73,
+       "snr": 25.658125192606406,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "ACF8C9745C",
+       "id": "45A2350BFA",
        "correct": true,
-       "ms": 442,
-       "snr": 26.121467791836217,
+       "ms": 885,
+       "snr": 25.976242717894838,
        "method": "blind",
        "error": null,
-       "maxSnr": 26.121467791836217
+       "maxSnr": 26.002465716043364
       }
      }
     },
     "crypto-keep": {
-     "copyId": "C5A225CF8B",
+     "copyId": "E2B29596B2",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.74,
+     "sizeRatio": 2.34,
      "structure": {
       "qpdf_check": "ok",
-      "size": 119071,
+      "size": 101744,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -2423,6 +2618,7 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.2083,
+       "phrases": 0.0,
        "chars": 1633,
        "ms": 7,
        "copyId": true,
@@ -2431,30 +2627,34 @@
       "pdfplumber": {
        "ok": true,
        "recovery": 0.2083,
+       "phrases": 0.0,
        "chars": 1631,
-       "ms": 178,
+       "ms": 34,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.2083,
+       "phrases": 0.0,
        "chars": 1637,
-       "ms": 12,
+       "ms": 23,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.2083,
+       "phrases": 0.0,
        "chars": 1649,
-       "ms": 9,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.2083,
+       "phrases": 0.0,
        "chars": 1632,
        "ms": 3,
        "copyId": true,
@@ -2463,6 +2663,7 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.2083,
+       "phrases": 0.0,
        "chars": 1655,
        "ms": 2,
        "copyId": true,
@@ -2471,22 +2672,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.2083,
+       "phrases": 0.0,
        "chars": 1658,
-       "ms": 321,
+       "ms": 319,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.2083,
+       "phrases": 0.0,
        "chars": 1716,
-       "ms": 336,
+       "ms": 334,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.2083,
+       "phrases": 0.0,
        "copyId": true
       }
      },
@@ -2523,38 +2727,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
-       "ms": 67,
+       "ms": 17,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 860,
-       "ms": 145,
+       "ms": 340,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 869,
-       "ms": 20,
+       "ms": 34,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 15,
+       "ms": 13,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
        "ms": 8,
        "copyId": true,
@@ -2563,6 +2772,7 @@
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 875,
        "ms": 11,
        "copyId": true,
@@ -2571,23 +2781,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 390,
+       "ms": 399,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 434,
-       "ms": 412,
+       "ms": 237,
        "copyId": false,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 98018,
+      "size": 80639,
       "pages": 1,
       "tagged": true,
       "lang": "en",
@@ -2612,29 +2824,29 @@
       ]
      },
      "psnr": {
-      "min": 46.21,
+      "min": 45.2,
       "pages": [
-       46.21
+       45.2
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "C5A225CF8B",
+       "id": "E2B29596B2",
        "correct": true,
-       "ms": 48,
-       "snr": 29.182383557869866,
+       "ms": 52,
+       "snr": 29.104076077221883,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "C5A225CF8B",
+       "id": "E2B29596B2",
        "correct": true,
-       "ms": 482,
-       "snr": 29.07623405080321,
+       "ms": 760,
+       "snr": 28.906836142676298,
        "method": "blind",
        "error": null,
-       "maxSnr": 29.07623405080321
+       "maxSnr": 28.906836142676298
       }
      }
     }
@@ -2649,54 +2861,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9599,
       "chars": 2102,
-      "ms": 63
+      "ms": 31
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9599,
       "chars": 2102,
-      "ms": 106
+      "ms": 95
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2309,
-      "ms": 17
+      "ms": 16
      },
      "mutool": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9599,
       "chars": 2153,
-      "ms": 11
+      "ms": 8
      },
      "pymupdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9599,
       "chars": 2104,
       "ms": 5
      },
      "pdfium": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9599,
       "chars": 2146,
       "ms": 7
      },
      "pdfjs": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9599,
       "chars": 2468,
-      "ms": 360
+      "ms": 331
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9599,
       "chars": 2393,
-      "ms": 1263
+      "ms": 1293
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 1.0
+      "recovery": 1.0,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -2719,7 +2940,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 2238,
+      "ms": 2154,
       "snr": null,
       "method": null,
       "error": null,
@@ -2729,13 +2950,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "3EE4A75564",
+     "copyId": "BF17E65B46",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.75,
+     "sizeRatio": 1.25,
      "structure": {
       "qpdf_check": "ok",
-      "size": 126573,
+      "size": 90482,
       "pages": 2,
       "tagged": true,
       "lang": "en",
@@ -2745,221 +2966,239 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3060,
-       "ms": 138,
+       "ms": 39,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3058,
-       "ms": 420,
+       "ms": 490,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9929,
        "chars": 3267,
-       "ms": 24,
+       "ms": 29,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3111,
-       "ms": 13,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3060,
-       "ms": 9,
-       "copyId": true,
-       "notice": true
-      },
-      "pdfium": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3108,
-       "ms": 9,
-       "copyId": true,
-       "notice": true
-      },
-      "pdfjs": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3426,
-       "ms": 393,
-       "copyId": true,
-       "notice": true
-      },
-      "pymupdf4llm": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 2396,
-       "ms": 1128,
-       "copyId": false,
-       "notice": false
-      },
-      "ocr-page1": {
-       "ok": true,
-       "recovery": 1.0,
-       "copyId": false
-      }
-     },
-     "psnr": {
-      "min": 47.06,
-      "pages": [
-       47.21,
-       47.06
-      ],
-      "samePageCount": true
-     },
-     "watermark": {
-      "known": {
-       "id": "3EE4A75564",
-       "correct": true,
-       "ms": 79,
-       "snr": 58.38301618246661,
-       "method": "blind",
-       "error": null
-      },
-      "blind": {
-       "id": "3EE4A75564",
-       "correct": true,
-       "ms": 421,
-       "snr": 29.143641955456445,
-       "method": "blind",
-       "error": null,
-       "maxSnr": 29.143641955456445
-      }
-     }
-    },
-    "verified-keep": {
-     "copyId": "856DF40CAB",
-     "appOverall": "review",
-     "delivered": true,
-     "sizeRatio": 1.75,
-     "structure": {
-      "qpdf_check": "ok",
-      "size": 126716,
-      "pages": 2,
-      "tagged": true,
-      "lang": "en",
-      "attachments": []
-     },
-     "extract": {
-      "pypdf": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3060,
-       "ms": 107,
-       "copyId": true,
-       "notice": true
-      },
-      "pdfplumber": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3058,
-       "ms": 314,
-       "copyId": true,
-       "notice": true
-      },
-      "pdftotext": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3267,
-       "ms": 22,
-       "copyId": true,
-       "notice": true
-      },
-      "mutool": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3111,
-       "ms": 14,
-       "copyId": true,
-       "notice": true
-      },
-      "pymupdf": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3060,
-       "ms": 9,
-       "copyId": true,
-       "notice": true
-      },
-      "pdfium": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3108,
        "ms": 10,
        "copyId": true,
        "notice": true
       },
+      "pdfium": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9599,
+       "chars": 3108,
+       "ms": 12,
+       "copyId": true,
+       "notice": true
+      },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3426,
-       "ms": 432,
+       "ms": 362,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
-       "chars": 2396,
-       "ms": 1658,
+       "phrases": 0.9599,
+       "chars": 2478,
+       "ms": 1221,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 47.07,
+      "min": 46.33,
       "pages": [
-       47.22,
-       47.07
+       46.33,
+       47.04
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "856DF40CAB",
+       "id": "BF17E65B46",
        "correct": true,
-       "ms": 81,
-       "snr": 58.41205093712126,
+       "ms": 148,
+       "snr": 58.37533287883515,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "856DF40CAB",
+       "id": "BF17E65B46",
        "correct": true,
-       "ms": 508,
-       "snr": 26.622445481013937,
+       "ms": 827,
+       "snr": 29.14871235944641,
        "method": "blind",
        "error": null,
-       "maxSnr": 26.622445481013937
+       "maxSnr": 29.14871235944641
+      }
+     }
+    },
+    "verified-keep": {
+     "copyId": "FB91EB3DAB",
+     "appOverall": "review",
+     "delivered": true,
+     "sizeRatio": 1.25,
+     "structure": {
+      "qpdf_check": "ok",
+      "size": 90519,
+      "pages": 2,
+      "tagged": true,
+      "lang": "en",
+      "attachments": []
+     },
+     "extract": {
+      "pypdf": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9599,
+       "chars": 3060,
+       "ms": 62,
+       "copyId": true,
+       "notice": true
+      },
+      "pdfplumber": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9599,
+       "chars": 3058,
+       "ms": 438,
+       "copyId": true,
+       "notice": true
+      },
+      "pdftotext": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9929,
+       "chars": 3267,
+       "ms": 20,
+       "copyId": true,
+       "notice": true
+      },
+      "mutool": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9599,
+       "chars": 3111,
+       "ms": 20,
+       "copyId": true,
+       "notice": true
+      },
+      "pymupdf": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9599,
+       "chars": 3060,
+       "ms": 22,
+       "copyId": true,
+       "notice": true
+      },
+      "pdfium": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9599,
+       "chars": 3108,
+       "ms": 20,
+       "copyId": true,
+       "notice": true
+      },
+      "pdfjs": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9599,
+       "chars": 3426,
+       "ms": 656,
+       "copyId": true,
+       "notice": true
+      },
+      "pymupdf4llm": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9599,
+       "chars": 2478,
+       "ms": 941,
+       "copyId": false,
+       "notice": false
+      },
+      "ocr-page1": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 1.0,
+       "copyId": false
+      }
+     },
+     "psnr": {
+      "min": 46.34,
+      "pages": [
+       46.34,
+       47.04
+      ],
+      "samePageCount": true
+     },
+     "watermark": {
+      "known": {
+       "id": "FB91EB3DAB",
+       "correct": true,
+       "ms": 90,
+       "snr": 58.348789024105265,
+       "method": "blind",
+       "error": null
+      },
+      "blind": {
+       "id": "FB91EB3DAB",
+       "correct": true,
+       "ms": 1353,
+       "snr": 29.135650463618855,
+       "method": "blind",
+       "error": null,
+       "maxSnr": 29.237343686514517
       }
      }
     },
     "verified-flat": {
-     "copyId": "90CE3E3F08",
+     "copyId": "81C14DBD1C",
      "appOverall": "review",
      "delivered": true,
-     "sizeRatio": 9.05,
+     "sizeRatio": 9.06,
      "structure": {
       "qpdf_check": "ok",
-      "size": 654250,
+      "size": 654704,
       "pages": 2,
       "tagged": false,
       "lang": null,
@@ -2969,6 +3208,7 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.0,
+       "phrases": 0.0,
        "chars": 957,
        "ms": 4,
        "copyId": true,
@@ -2977,38 +3217,43 @@
       "pdfplumber": {
        "ok": true,
        "recovery": 0.0,
+       "phrases": 0.0,
        "chars": 955,
-       "ms": 19,
+       "ms": 20,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.0,
+       "phrases": 0.0,
        "chars": 960,
-       "ms": 9,
+       "ms": 13,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.0,
+       "phrases": 0.0,
        "chars": 962,
-       "ms": 5,
+       "ms": 17,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.0,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 3,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.0,
+       "phrases": 0.0,
        "chars": 959,
        "ms": 2,
        "copyId": true,
@@ -3017,61 +3262,64 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.0,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 325,
+       "ms": 545,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.0,
+       "phrases": 0.0,
        "chars": 968,
-       "ms": 530,
+       "ms": 1236,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 22.11,
+      "min": 22.1,
       "pages": [
-       22.11,
-       29.28
+       22.1,
+       29.27
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "90CE3E3F08",
+       "id": "81C14DBD1C",
        "correct": true,
-       "ms": 131,
-       "snr": 38.04460733317931,
+       "ms": 77,
+       "snr": 37.77652849348016,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "90CE3E3F08",
+       "id": "81C14DBD1C",
        "correct": true,
-       "ms": 620,
-       "snr": 21.783835348419228,
+       "ms": 1067,
+       "snr": 21.573600363506067,
        "method": "blind",
        "error": null,
-       "maxSnr": 21.783835348419228
+       "maxSnr": 21.573600363506067
       }
      }
     },
     "crypto-keep": {
-     "copyId": "C54923213A",
+     "copyId": "D98EEBA0D5",
      "appOverall": "review",
      "delivered": true,
-     "sizeRatio": 2.12,
+     "sizeRatio": 1.62,
      "structure": {
       "qpdf_check": "ok",
-      "size": 153047,
+      "size": 116962,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -3086,38 +3334,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.0023,
+       "phrases": 0.0,
        "chars": 1634,
-       "ms": 10,
+       "ms": 15,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.0023,
+       "phrases": 0.0,
        "chars": 1632,
-       "ms": 53,
+       "ms": 98,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.0023,
+       "phrases": 0.0,
        "chars": 1638,
-       "ms": 11,
+       "ms": 32,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.0023,
+       "phrases": 0.0,
        "chars": 1650,
-       "ms": 7,
+       "ms": 22,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.0023,
+       "phrases": 0.0,
        "chars": 1633,
        "ms": 4,
        "copyId": true,
@@ -3126,31 +3379,35 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.0023,
+       "phrases": 0.0,
        "chars": 1656,
-       "ms": 3,
+       "ms": 2,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.0023,
+       "phrases": 0.0,
        "chars": 1659,
-       "ms": 272,
+       "ms": 342,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.0023,
+       "phrases": 0.0,
        "chars": 1717,
-       "ms": 350,
+       "ms": 282,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.0027,
-       "copyId": true
+       "phrases": 0.0,
+       "copyId": false
       }
      },
      "payloadRefused": {
@@ -3186,46 +3443,52 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3060,
-       "ms": 221,
+       "ms": 39,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3058,
-       "ms": 413,
+       "ms": 416,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9929,
        "chars": 3267,
-       "ms": 35,
+       "ms": 23,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3111,
-       "ms": 44,
+       "ms": 15,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3060,
-       "ms": 8,
+       "ms": 14,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3108,
        "ms": 10,
        "copyId": true,
@@ -3234,53 +3497,55 @@
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9599,
        "chars": 3426,
-       "ms": 643,
+       "ms": 695,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
-       "chars": 2396,
-       "ms": 1133,
+       "phrases": 0.9599,
+       "chars": 2478,
+       "ms": 1479,
        "copyId": false,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 120543,
+      "size": 84350,
       "pages": 2,
       "tagged": true,
       "lang": "en",
       "attachments": []
      },
      "psnr": {
-      "min": 47.07,
+      "min": 46.35,
       "pages": [
-       47.22,
-       47.07
+       46.35,
+       47.04
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "C54923213A",
+       "id": "D98EEBA0D5",
        "correct": true,
-       "ms": 69,
-       "snr": 58.373159019279676,
+       "ms": 78,
+       "snr": 58.37108107237754,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "C54923213A",
+       "id": "D98EEBA0D5",
        "correct": true,
-       "ms": 385,
-       "snr": 26.654386021995663,
+       "ms": 804,
+       "snr": 29.15750424670165,
        "method": "blind",
        "error": null,
-       "maxSnr": 26.654386021995663
+       "maxSnr": 29.202024362946165
       }
      }
     }
@@ -3295,54 +3560,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9431,
       "chars": 4193,
-      "ms": 131
+      "ms": 135
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 4181,
-      "ms": 313
+      "ms": 324
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 4208,
       "ms": 20
      },
      "mutool": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9431,
       "chars": 4256,
       "ms": 10
      },
      "pymupdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9431,
       "chars": 4196,
-      "ms": 7
+      "ms": 10
      },
      "pdfium": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9431,
       "chars": 4259,
-      "ms": 9
+      "ms": 8
      },
      "pdfjs": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9431,
       "chars": 4278,
-      "ms": 411
+      "ms": 378
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 4434,
-      "ms": 1122
+      "ms": 777
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 0.9829
+      "recovery": 0.9829,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -3357,7 +3631,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 163,
+      "ms": 176,
       "snr": null,
       "method": null,
       "error": null
@@ -3365,7 +3639,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 2284,
+      "ms": 2217,
       "snr": null,
       "method": null,
       "error": null,
@@ -3375,13 +3649,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "FFC34647EF",
+     "copyId": "6CD31FE6BD",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.35,
+     "sizeRatio": 1.27,
      "structure": {
       "qpdf_check": "ok",
-      "size": 119628,
+      "size": 64425,
       "pages": 3,
       "tagged": true,
       "lang": "en",
@@ -3391,95 +3665,104 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5392,
-       "ms": 335,
+       "ms": 136,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9731,
        "chars": 5377,
-       "ms": 647,
+       "ms": 1016,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9731,
        "chars": 5407,
-       "ms": 32,
+       "ms": 26,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5455,
-       "ms": 16,
+       "ms": 15,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5392,
-       "ms": 12,
+       "ms": 14,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5463,
-       "ms": 12,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5477,
-       "ms": 424,
+       "ms": 399,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
-       "chars": 4445,
-       "ms": 1089,
+       "phrases": 0.9581,
+       "chars": 4455,
+       "ms": 915,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.9829,
+       "phrases": 0.924,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.49,
+      "min": 42.86,
       "pages": [
-       47.12,
-       47.11,
-       46.49
+       42.86,
+       43.82,
+       44.56
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "FFC34647EF",
+       "id": "6CD31FE6BD",
        "correct": true,
-       "ms": 96,
+       "ms": 122,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "FFC34647EF",
+       "id": "6CD31FE6BD",
        "correct": true,
-       "ms": 437,
+       "ms": 1256,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -3488,13 +3771,13 @@
      }
     },
     "verified-keep": {
-     "copyId": "BBDFEF60E4",
+     "copyId": "02EA21BFB9",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.35,
+     "sizeRatio": 1.27,
      "structure": {
       "qpdf_check": "ok",
-      "size": 119658,
+      "size": 64420,
       "pages": 3,
       "tagged": true,
       "lang": "en",
@@ -3504,95 +3787,104 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5392,
-       "ms": 402,
+       "ms": 274,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9731,
        "chars": 5377,
-       "ms": 670,
+       "ms": 1783,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9731,
        "chars": 5407,
-       "ms": 30,
+       "ms": 80,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5455,
-       "ms": 17,
+       "ms": 38,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5392,
-       "ms": 12,
+       "ms": 23,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5463,
-       "ms": 13,
+       "ms": 14,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5477,
-       "ms": 387,
+       "ms": 510,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
-       "chars": 4438,
-       "ms": 831,
+       "phrases": 0.9581,
+       "chars": 4455,
+       "ms": 1922,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
-       "recovery": 0.9829,
+       "recovery": 0.9886,
+       "phrases": 0.9181,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.49,
+      "min": 42.86,
       "pages": [
-       47.13,
-       47.11,
-       46.49
+       42.86,
+       43.83,
+       44.56
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "BBDFEF60E4",
+       "id": "02EA21BFB9",
        "correct": true,
-       "ms": 77,
+       "ms": 133,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "BBDFEF60E4",
+       "id": "02EA21BFB9",
        "correct": true,
-       "ms": 378,
+       "ms": 862,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -3601,13 +3893,13 @@
      }
     },
     "verified-flat": {
-     "copyId": "5D57C2D4B8",
+     "copyId": "CAD40BCBC5",
      "appOverall": "review",
      "delivered": true,
      "sizeRatio": 18.26,
      "structure": {
       "qpdf_check": "ok",
-      "size": 927891,
+      "size": 928161,
       "pages": 3,
       "tagged": false,
       "lang": null,
@@ -3617,6 +3909,7 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1257,
+       "phrases": 0.0,
        "chars": 1198,
        "ms": 5,
        "copyId": true,
@@ -3625,14 +3918,16 @@
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1257,
+       "phrases": 0.0,
        "chars": 1195,
-       "ms": 25,
+       "ms": 24,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1257,
+       "phrases": 0.0,
        "chars": 1202,
        "ms": 10,
        "copyId": true,
@@ -3641,14 +3936,16 @@
       "mutool": {
        "ok": true,
        "recovery": 0.1257,
+       "phrases": 0.0,
        "chars": 1205,
-       "ms": 6,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1257,
+       "phrases": 0.0,
        "chars": 1198,
        "ms": 3,
        "copyId": true,
@@ -3657,6 +3954,7 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.1257,
+       "phrases": 0.0,
        "chars": 1200,
        "ms": 2,
        "copyId": true,
@@ -3665,22 +3963,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.1257,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 299,
+       "ms": 381,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1257,
-       "chars": 1210,
-       "ms": 903,
+       "phrases": 0.0,
+       "chars": 1212,
+       "ms": 775,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
-       "recovery": 0.9943,
+       "recovery": 1.0,
+       "phrases": 0.8889,
        "copyId": false
       }
      },
@@ -3695,32 +3996,32 @@
      },
      "watermark": {
       "known": {
-       "id": "5D57C2D4B8",
+       "id": "CAD40BCBC5",
        "correct": true,
-       "ms": 86,
-       "snr": 76.38924337700446,
+       "ms": 109,
+       "snr": 75.22911690778187,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "5D57C2D4B8",
+       "id": "CAD40BCBC5",
        "correct": true,
-       "ms": 418,
-       "snr": 26.478069941458138,
+       "ms": 828,
+       "snr": 25.90501103392295,
        "method": "blind",
        "error": null,
-       "maxSnr": 26.478069941458138
+       "maxSnr": 26.410600474594162
       }
      }
     },
     "crypto-keep": {
-     "copyId": "F92AB3DA49",
+     "copyId": "1D1136386A",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.68,
+     "sizeRatio": 1.59,
      "structure": {
       "qpdf_check": "ok",
-      "size": 136047,
+      "size": 80727,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -3735,38 +4036,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1657,
+       "phrases": 0.0,
        "chars": 1632,
-       "ms": 7,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1657,
+       "phrases": 0.0,
        "chars": 1630,
-       "ms": 34,
+       "ms": 49,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1657,
+       "phrases": 0.0,
        "chars": 1636,
-       "ms": 20,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.1657,
+       "phrases": 0.0,
        "chars": 1648,
-       "ms": 9,
+       "ms": 8,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1657,
+       "phrases": 0.0,
        "chars": 1631,
        "ms": 3,
        "copyId": true,
@@ -3775,30 +4081,34 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.1657,
+       "phrases": 0.0,
        "chars": 1654,
-       "ms": 3,
+       "ms": 2,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.1657,
+       "phrases": 0.0,
        "chars": 1657,
-       "ms": 335,
+       "ms": 538,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1657,
+       "phrases": 0.0,
        "chars": 1715,
-       "ms": 322,
+       "ms": 432,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.2229,
+       "phrases": 0.0,
        "copyId": true
       }
      },
@@ -3835,98 +4145,106 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5392,
-       "ms": 234,
+       "ms": 208,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9731,
        "chars": 5377,
-       "ms": 762,
+       "ms": 1055,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9731,
        "chars": 5407,
-       "ms": 31,
+       "ms": 35,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5455,
-       "ms": 17,
+       "ms": 18,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5392,
-       "ms": 18,
+       "ms": 13,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5463,
-       "ms": 19,
+       "ms": 14,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9162,
        "chars": 5477,
-       "ms": 489,
+       "ms": 447,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
-       "chars": 4438,
-       "ms": 934,
+       "phrases": 0.9581,
+       "chars": 4448,
+       "ms": 1128,
        "copyId": false,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 113888,
+      "size": 58453,
       "pages": 3,
       "tagged": true,
       "lang": "en",
       "attachments": []
      },
      "psnr": {
-      "min": 46.49,
+      "min": 42.86,
       "pages": [
-       47.13,
-       47.12,
-       46.49
+       42.86,
+       43.82,
+       44.55
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "F92AB3DA49",
+       "id": "1D1136386A",
        "correct": true,
-       "ms": 148,
+       "ms": 91,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "F92AB3DA49",
+       "id": "1D1136386A",
        "correct": true,
-       "ms": 510,
+       "ms": 884,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -3945,54 +4263,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9608,
       "chars": 2156,
-      "ms": 14
+      "ms": 107
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2141,
-      "ms": 73
+      "ms": 55
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2150,
-      "ms": 17
+      "ms": 14
      },
      "mutool": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9608,
       "chars": 2196,
-      "ms": 8
+      "ms": 10
      },
      "pymupdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9608,
       "chars": 2158,
       "ms": 3
      },
      "pdfium": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9608,
       "chars": 2189,
       "ms": 6
      },
      "pdfjs": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9608,
       "chars": 2180,
-      "ms": 351
+      "ms": 355
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 0.9967,
+      "phrases": 0.9412,
       "chars": 2196,
-      "ms": 469
+      "ms": 493
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 1.0
+      "recovery": 1.0,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -4007,7 +4334,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 117,
+      "ms": 155,
       "snr": null,
       "method": null,
       "error": null
@@ -4015,7 +4342,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 2600,
+      "ms": 2844,
       "snr": null,
       "method": null,
       "error": null,
@@ -4025,13 +4352,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "0FC3E5E7CB",
+     "copyId": "8061874653",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.23,
+     "sizeRatio": 1.3,
      "structure": {
       "qpdf_check": "ok",
-      "size": 87517,
+      "size": 51079,
       "pages": 2,
       "tagged": true,
       "lang": "en",
@@ -4041,30 +4368,34 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3114,
-       "ms": 112,
+       "ms": 44,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9804,
        "chars": 3097,
-       "ms": 443,
+       "ms": 602,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9804,
        "chars": 3108,
-       "ms": 19,
+       "ms": 46,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3154,
        "ms": 11,
        "copyId": true,
@@ -4073,77 +4404,82 @@
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3114,
-       "ms": 7,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3151,
-       "ms": 12,
+       "ms": 20,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3138,
-       "ms": 369,
+       "ms": 628,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.9967,
-       "chars": 2194,
-       "ms": 565,
+       "phrases": 0.9412,
+       "chars": 2200,
+       "ms": 1030,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 47.03,
+      "min": 40.16,
       "pages": [
-       47.18,
-       47.03
+       40.16,
+       47.01
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "0FC3E5E7CB",
+       "id": "8061874653",
        "correct": true,
-       "ms": 66,
-       "snr": 58.918333692683966,
+       "ms": 79,
+       "snr": 58.915189968363926,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "0FC3E5E7CB",
+       "id": "8061874653",
        "correct": true,
-       "ms": 365,
-       "snr": 29.26159947032321,
+       "ms": 820,
+       "snr": 29.42271896643275,
        "method": "blind",
        "error": null,
-       "maxSnr": 29.26159947032321
+       "maxSnr": 29.42271896643275
       }
      }
     },
     "verified-keep": {
-     "copyId": "2BDCB4FDE5",
-     "appOverall": "review",
+     "copyId": "C2F608AB04",
+     "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.23,
+     "sizeRatio": 1.3,
      "structure": {
       "qpdf_check": "ok",
-      "size": 87484,
+      "size": 51078,
       "pages": 2,
       "tagged": true,
       "lang": "en",
@@ -4153,109 +4489,118 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3114,
-       "ms": 119,
+       "ms": 33,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9804,
        "chars": 3097,
-       "ms": 617,
+       "ms": 562,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9804,
        "chars": 3108,
-       "ms": 33,
+       "ms": 23,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3154,
-       "ms": 22,
+       "ms": 15,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3114,
-       "ms": 11,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3151,
-       "ms": 17,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3138,
-       "ms": 612,
+       "ms": 372,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.9967,
+       "phrases": 0.9412,
        "chars": 2200,
-       "ms": 654,
+       "ms": 717,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 47.03,
+      "min": 40.17,
       "pages": [
-       47.18,
-       47.03
+       40.17,
+       47.01
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "2BDCB4FDE5",
+       "id": "C2F608AB04",
        "correct": true,
-       "ms": 89,
-       "snr": 58.91685133958322,
+       "ms": 64,
+       "snr": 58.91591788605658,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "2BDCB4FDE5",
+       "id": "C2F608AB04",
        "correct": true,
-       "ms": 380,
-       "snr": 29.260973357203426,
+       "ms": 816,
+       "snr": 29.421935300086627,
        "method": "blind",
        "error": null,
-       "maxSnr": 29.260973357203426
+       "maxSnr": 29.421935300086627
       }
      }
     },
     "verified-flat": {
-     "copyId": "69E497DCB4",
+     "copyId": "598DA85B0A",
      "appOverall": "review",
      "delivered": true,
      "sizeRatio": 14.51,
      "structure": {
       "qpdf_check": "ok",
-      "size": 569610,
+      "size": 569723,
       "pages": 2,
       "tagged": false,
       "lang": null,
@@ -4265,70 +4610,79 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1093,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 3,
+       "ms": 4,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1093,
+       "phrases": 0.0,
        "chars": 955,
-       "ms": 17,
+       "ms": 22,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1093,
+       "phrases": 0.0,
        "chars": 960,
-       "ms": 9,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.1093,
+       "phrases": 0.0,
        "chars": 962,
-       "ms": 5,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1093,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 2,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.1093,
+       "phrases": 0.0,
        "chars": 959,
-       "ms": 1,
+       "ms": 2,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.1093,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 309,
+       "ms": 243,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1093,
+       "phrases": 0.0,
        "chars": 964,
-       "ms": 458,
+       "ms": 561,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.9833,
+       "phrases": 0.94,
        "copyId": false
       }
      },
@@ -4336,38 +4690,38 @@
       "min": 21.55,
       "pages": [
        21.55,
-       45.09
+       45.1
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "69E497DCB4",
+       "id": "598DA85B0A",
        "correct": true,
-       "ms": 60,
-       "snr": 52.50850431089555,
+       "ms": 69,
+       "snr": 52.57695029128795,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "69E497DCB4",
+       "id": "598DA85B0A",
        "correct": true,
-       "ms": 396,
-       "snr": 25.88271192281044,
+       "ms": 972,
+       "snr": 25.881246520413065,
        "method": "blind",
        "error": null,
-       "maxSnr": 25.88271192281044
+       "maxSnr": 26.38002676015522
       }
      }
     },
     "crypto-keep": {
-     "copyId": "8E4104F16B",
+     "copyId": "35B03840CC",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.59,
+     "sizeRatio": 1.67,
      "structure": {
       "qpdf_check": "ok",
-      "size": 101558,
+      "size": 65389,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -4382,46 +4736,52 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1192,
+       "phrases": 0.0,
        "chars": 1614,
-       "ms": 8,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1192,
+       "phrases": 0.0,
        "chars": 1612,
-       "ms": 51,
+       "ms": 32,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1192,
+       "phrases": 0.0,
        "chars": 1618,
-       "ms": 24,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.1192,
+       "phrases": 0.0,
        "chars": 1630,
-       "ms": 9,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1192,
+       "phrases": 0.0,
        "chars": 1613,
-       "ms": 4,
+       "ms": 3,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.1192,
+       "phrases": 0.0,
        "chars": 1636,
        "ms": 2,
        "copyId": true,
@@ -4430,22 +4790,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.1192,
+       "phrases": 0.0,
        "chars": 1639,
-       "ms": 329,
+       "ms": 292,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1192,
+       "phrases": 0.0,
        "chars": 1697,
-       "ms": 278,
+       "ms": 422,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.1167,
+       "phrases": 0.0,
        "copyId": true
       }
      },
@@ -4482,101 +4845,109 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3114,
-       "ms": 97,
+       "ms": 22,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9804,
        "chars": 3097,
-       "ms": 293,
+       "ms": 410,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9804,
        "chars": 3108,
-       "ms": 20,
+       "ms": 46,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3154,
-       "ms": 12,
+       "ms": 23,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3114,
-       "ms": 9,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3151,
-       "ms": 8,
+       "ms": 21,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9412,
        "chars": 3138,
-       "ms": 602,
+       "ms": 450,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.9967,
-       "chars": 2196,
-       "ms": 640,
+       "phrases": 0.9412,
+       "chars": 2198,
+       "ms": 962,
        "copyId": false,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 81701,
+      "size": 45441,
       "pages": 2,
       "tagged": true,
       "lang": "en",
       "attachments": []
      },
      "psnr": {
-      "min": 47.03,
+      "min": 40.16,
       "pages": [
-       47.18,
-       47.03
+       40.16,
+       47.01
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "8E4104F16B",
+       "id": "35B03840CC",
        "correct": true,
-       "ms": 74,
-       "snr": 58.91661289897679,
+       "ms": 112,
+       "snr": 58.91591788605658,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "8E4104F16B",
+       "id": "35B03840CC",
        "correct": true,
-       "ms": 479,
-       "snr": 29.261936720834267,
+       "ms": 825,
+       "snr": 29.261440185102963,
        "method": "blind",
        "error": null,
-       "maxSnr": 29.261936720834267
+       "maxSnr": 29.261440185102963
       }
      }
     }
@@ -4591,54 +4962,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 0.9518,
+      "phrases": 0.7179,
       "chars": 601,
       "ms": 12
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 0.8072,
+      "phrases": 0.7051,
       "chars": 595,
-      "ms": 33
+      "ms": 28
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 609,
-      "ms": 13
+      "ms": 12
      },
      "mutool": {
       "ok": true,
       "recovery": 0.8554,
+      "phrases": 0.7692,
       "chars": 617,
-      "ms": 8
+      "ms": 9
      },
      "pymupdf": {
       "ok": true,
       "recovery": 0.9518,
+      "phrases": 0.7051,
       "chars": 602,
       "ms": 3
      },
      "pdfium": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.8462,
       "chars": 614,
-      "ms": 4
+      "ms": 3
      },
      "pdfjs": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.7692,
       "chars": 657,
-      "ms": 346
+      "ms": 288
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 0.988,
+      "phrases": 0.7821,
       "chars": 643,
-      "ms": 255
+      "ms": 339
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 0.5181
+      "recovery": 0.5181,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -4653,7 +5033,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 95,
+      "ms": 183,
       "snr": null,
       "method": null,
       "error": null
@@ -4661,7 +5041,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 2125,
+      "ms": 2379,
       "snr": null,
       "method": null,
       "error": null,
@@ -4671,13 +5051,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "4CE8CAAE8A",
+     "copyId": "E55D9E0EC8",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.52,
+     "sizeRatio": 1.2,
      "structure": {
       "qpdf_check": "ok",
-      "size": 81850,
+      "size": 64608,
       "pages": 1,
       "tagged": true,
       "lang": "en",
@@ -4687,93 +5067,102 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.9518,
+       "phrases": 0.7179,
        "chars": 1080,
-       "ms": 51,
+       "ms": 17,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.8072,
+       "phrases": 0.7051,
        "chars": 1073,
-       "ms": 184,
+       "ms": 259,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 1088,
-       "ms": 15,
+       "ms": 18,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.8554,
+       "phrases": 0.7692,
        "chars": 1096,
-       "ms": 11,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.9518,
+       "phrases": 0.7051,
        "chars": 1080,
-       "ms": 7,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8462,
        "chars": 1095,
-       "ms": 7,
+       "ms": 5,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.7692,
        "chars": 1136,
-       "ms": 451,
+       "ms": 344,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.988,
+       "phrases": 0.7821,
        "chars": 643,
-       "ms": 229,
+       "ms": 367,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
-       "recovery": 0.5181,
+       "recovery": 0.506,
+       "phrases": 0.4512,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.59,
+      "min": 40.84,
       "pages": [
-       46.59
+       40.84
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "4CE8CAAE8A",
+       "id": "E55D9E0EC8",
        "correct": true,
-       "ms": 55,
+       "ms": 79,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "4CE8CAAE8A",
+       "id": "E55D9E0EC8",
        "correct": true,
-       "ms": 517,
+       "ms": 813,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -4782,13 +5171,13 @@
      }
     },
     "verified-keep": {
-     "copyId": "4DA3DDF2F3",
+     "copyId": "2B0B39D7D4",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.52,
+     "sizeRatio": 1.2,
      "structure": {
       "qpdf_check": "ok",
-      "size": 81908,
+      "size": 64633,
       "pages": 1,
       "tagged": true,
       "lang": "en",
@@ -4798,46 +5187,52 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.9518,
+       "phrases": 0.7179,
        "chars": 1080,
-       "ms": 46,
+       "ms": 22,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.8072,
+       "phrases": 0.7051,
        "chars": 1073,
-       "ms": 270,
+       "ms": 186,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 1088,
-       "ms": 23,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.8554,
+       "phrases": 0.7692,
        "chars": 1096,
-       "ms": 15,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.9518,
+       "phrases": 0.7051,
        "chars": 1080,
-       "ms": 7,
+       "ms": 8,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8462,
        "chars": 1095,
        "ms": 8,
        "copyId": true,
@@ -4846,45 +5241,48 @@
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.7692,
        "chars": 1136,
-       "ms": 377,
+       "ms": 483,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.988,
+       "phrases": 0.7821,
        "chars": 643,
-       "ms": 275,
+       "ms": 487,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
-       "recovery": 0.5181,
+       "recovery": 0.506,
+       "phrases": 0.4634,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.58,
+      "min": 40.83,
       "pages": [
-       46.58
+       40.83
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "4DA3DDF2F3",
+       "id": "2B0B39D7D4",
        "correct": true,
-       "ms": 51,
+       "ms": 63,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "4DA3DDF2F3",
+       "id": "2B0B39D7D4",
        "correct": true,
-       "ms": 382,
+       "ms": 790,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -4893,13 +5291,13 @@
      }
     },
     "verified-flat": {
-     "copyId": "33448C13F2",
+     "copyId": "95D80EF2F8",
      "appOverall": "review",
      "delivered": true,
      "sizeRatio": 4.01,
      "structure": {
       "qpdf_check": "ok",
-      "size": 216002,
+      "size": 216017,
       "pages": 1,
       "tagged": false,
       "lang": null,
@@ -4909,6 +5307,7 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.0602,
+       "phrases": 0.0,
        "chars": 478,
        "ms": 2,
        "copyId": true,
@@ -4917,30 +5316,34 @@
       "pdfplumber": {
        "ok": true,
        "recovery": 0.0602,
+       "phrases": 0.0,
        "chars": 477,
-       "ms": 11,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.0602,
+       "phrases": 0.0,
        "chars": 480,
-       "ms": 10,
+       "ms": 9,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.0602,
+       "phrases": 0.0,
        "chars": 481,
-       "ms": 5,
+       "ms": 4,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.0602,
+       "phrases": 0.0,
        "chars": 478,
        "ms": 2,
        "copyId": true,
@@ -4949,6 +5352,7 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.0602,
+       "phrases": 0.0,
        "chars": 479,
        "ms": 1,
        "copyId": true,
@@ -4957,22 +5361,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.0602,
+       "phrases": 0.0,
        "chars": 478,
-       "ms": 277,
+       "ms": 266,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.0602,
+       "phrases": 0.0,
        "chars": 482,
-       "ms": 260,
+       "ms": 215,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.506,
+       "phrases": 0.3902,
        "copyId": false
       }
      },
@@ -4985,32 +5392,32 @@
      },
      "watermark": {
       "known": {
-       "id": "33448C13F2",
+       "id": "95D80EF2F8",
        "correct": true,
-       "ms": 45,
-       "snr": 27.79793907033405,
+       "ms": 40,
+       "snr": 27.844613713769338,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "33448C13F2",
+       "id": "95D80EF2F8",
        "correct": true,
-       "ms": 468,
-       "snr": 27.375984140009283,
+       "ms": 790,
+       "snr": 27.063147709094686,
        "method": "blind",
        "error": null,
-       "maxSnr": 27.375984140009283
+       "maxSnr": 27.095348833282138
       }
      }
     },
     "crypto-keep": {
-     "copyId": "BE0BAF0A41",
+     "copyId": "3725B44EB0",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.8,
+     "sizeRatio": 1.48,
      "structure": {
       "qpdf_check": "ok",
-      "size": 96739,
+      "size": 79468,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -5025,38 +5432,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1084,
+       "phrases": 0.0,
        "chars": 1625,
-       "ms": 9,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1084,
+       "phrases": 0.0,
        "chars": 1623,
-       "ms": 36,
+       "ms": 32,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1084,
+       "phrases": 0.0,
        "chars": 1629,
-       "ms": 10,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.1084,
+       "phrases": 0.0,
        "chars": 1641,
-       "ms": 6,
+       "ms": 5,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1084,
+       "phrases": 0.0,
        "chars": 1624,
        "ms": 3,
        "copyId": true,
@@ -5065,30 +5477,34 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.1084,
+       "phrases": 0.0,
        "chars": 1647,
-       "ms": 2,
+       "ms": 3,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.1084,
+       "phrases": 0.0,
        "chars": 1650,
-       "ms": 415,
+       "ms": 308,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1084,
+       "phrases": 0.0,
        "chars": 1708,
-       "ms": 497,
+       "ms": 223,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.1084,
+       "phrases": 0.0,
        "copyId": false
       }
      },
@@ -5125,22 +5541,25 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.9518,
+       "phrases": 0.7179,
        "chars": 1080,
-       "ms": 84,
+       "ms": 33,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.8072,
+       "phrases": 0.7051,
        "chars": 1073,
-       "ms": 147,
+       "ms": 360,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 1088,
        "ms": 16,
        "copyId": true,
@@ -5149,14 +5568,16 @@
       "mutool": {
        "ok": true,
        "recovery": 0.8554,
+       "phrases": 0.7692,
        "chars": 1096,
-       "ms": 10,
+       "ms": 13,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.9518,
+       "phrases": 0.7051,
        "chars": 1080,
        "ms": 6,
        "copyId": true,
@@ -5165,6 +5586,7 @@
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8462,
        "chars": 1095,
        "ms": 6,
        "copyId": true,
@@ -5173,48 +5595,50 @@
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.7692,
        "chars": 1136,
-       "ms": 394,
+       "ms": 489,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.988,
+       "phrases": 0.7821,
        "chars": 643,
-       "ms": 325,
+       "ms": 487,
        "copyId": false,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 76514,
+      "size": 59175,
       "pages": 1,
       "tagged": true,
       "lang": "en",
       "attachments": []
      },
      "psnr": {
-      "min": 46.59,
+      "min": 40.84,
       "pages": [
-       46.59
+       40.84
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "BE0BAF0A41",
+       "id": "3725B44EB0",
        "correct": true,
-       "ms": 47,
+       "ms": 62,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "BE0BAF0A41",
+       "id": "3725B44EB0",
        "correct": true,
-       "ms": 378,
+       "ms": 1571,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -5233,54 +5657,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9448,
       "chars": 2815,
-      "ms": 15
+      "ms": 30
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2801,
-      "ms": 56
+      "ms": 144
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2824,
-      "ms": 12
+      "ms": 18
      },
      "mutool": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9448,
       "chars": 2866,
       "ms": 7
      },
      "pymupdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9448,
       "chars": 2817,
-      "ms": 4
+      "ms": 3
      },
      "pdfium": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9448,
       "chars": 2870,
-      "ms": 4
+      "ms": 3
      },
      "pdfjs": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9448,
       "chars": 2865,
-      "ms": 324
+      "ms": 341
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 0.995,
+      "phrases": 0.9797,
       "chars": 2984,
-      "ms": 781
+      "ms": 977
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 1.0
+      "recovery": 1.0,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -5295,7 +5728,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 112,
+      "ms": 115,
       "snr": null,
       "method": null,
       "error": null
@@ -5303,7 +5736,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 2271,
+      "ms": 2211,
       "snr": null,
       "method": null,
       "error": null,
@@ -5313,13 +5746,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "9864818E98",
+     "copyId": "7C17CD1FE8",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.23,
+     "sizeRatio": 1.31,
      "structure": {
       "qpdf_check": "ok",
-      "size": 88070,
+      "size": 51815,
       "pages": 2,
       "tagged": true,
       "lang": "en",
@@ -5329,94 +5762,103 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3773,
-       "ms": 176,
+       "ms": 45,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9855,
        "chars": 3757,
-       "ms": 281,
+       "ms": 519,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9855,
        "chars": 3782,
-       "ms": 29,
+       "ms": 19,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3824,
-       "ms": 13,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3773,
-       "ms": 7,
+       "ms": 9,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3832,
-       "ms": 7,
+       "ms": 8,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3823,
-       "ms": 737,
+       "ms": 447,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.995,
-       "chars": 2984,
-       "ms": 709,
+       "phrases": 0.939,
+       "chars": 2992,
+       "ms": 601,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.86,
+      "min": 39.25,
       "pages": [
-       47.16,
-       46.86
+       39.49,
+       39.25
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "9864818E98",
+       "id": "7C17CD1FE8",
        "correct": true,
-       "ms": 90,
+       "ms": 61,
        "snr": 59.00075836382972,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "9864818E98",
+       "id": "7C17CD1FE8",
        "correct": true,
-       "ms": 426,
+       "ms": 1109,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -5425,13 +5867,13 @@
      }
     },
     "verified-keep": {
-     "copyId": "A61B0953DA",
+     "copyId": "71D3786D9B",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.23,
+     "sizeRatio": 1.31,
      "structure": {
       "qpdf_check": "ok",
-      "size": 88045,
+      "size": 51832,
       "pages": 2,
       "tagged": true,
       "lang": "en",
@@ -5441,46 +5883,52 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3773,
-       "ms": 95,
+       "ms": 38,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9855,
        "chars": 3757,
-       "ms": 426,
+       "ms": 424,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9855,
        "chars": 3782,
-       "ms": 25,
+       "ms": 20,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3824,
-       "ms": 13,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3773,
-       "ms": 7,
+       "ms": 9,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3832,
        "ms": 7,
        "copyId": true,
@@ -5489,46 +5937,49 @@
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3823,
-       "ms": 429,
+       "ms": 339,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.995,
-       "chars": 2984,
-       "ms": 707,
+       "phrases": 0.939,
+       "chars": 2992,
+       "ms": 601,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.86,
+      "min": 39.25,
       "pages": [
-       47.16,
-       46.86
+       39.49,
+       39.25
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "A61B0953DA",
+       "id": "71D3786D9B",
        "correct": true,
-       "ms": 78,
+       "ms": 61,
        "snr": 59.00075836382972,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "A61B0953DA",
+       "id": "71D3786D9B",
        "correct": true,
-       "ms": 387,
+       "ms": 1197,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -5537,13 +5988,13 @@
      }
     },
     "verified-flat": {
-     "copyId": "CE6EC4D831",
+     "copyId": "BF82D08B07",
      "appOverall": "review",
      "delivered": true,
      "sizeRatio": 20.7,
      "structure": {
       "qpdf_check": "ok",
-      "size": 818805,
+      "size": 818626,
       "pages": 2,
       "tagged": false,
       "lang": null,
@@ -5553,6 +6004,7 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.0877,
+       "phrases": 0.0,
        "chars": 957,
        "ms": 4,
        "copyId": true,
@@ -5561,38 +6013,43 @@
       "pdfplumber": {
        "ok": true,
        "recovery": 0.0877,
+       "phrases": 0.0,
        "chars": 955,
-       "ms": 19,
+       "ms": 20,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.0877,
+       "phrases": 0.0,
        "chars": 960,
-       "ms": 10,
+       "ms": 12,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.0877,
+       "phrases": 0.0,
        "chars": 962,
-       "ms": 5,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.0877,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 2,
+       "ms": 3,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.0877,
+       "phrases": 0.0,
        "chars": 959,
        "ms": 2,
        "copyId": true,
@@ -5601,22 +6058,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.0877,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 293,
+       "ms": 512,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.0877,
+       "phrases": 0.0,
        "chars": 968,
-       "ms": 603,
+       "ms": 740,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.975,
        "copyId": false
       }
      },
@@ -5630,32 +6090,32 @@
      },
      "watermark": {
       "known": {
-       "id": "CE6EC4D831",
+       "id": "BF82D08B07",
        "correct": true,
-       "ms": 81,
-       "snr": 50.259012503655605,
+       "ms": 82,
+       "snr": 50.32478549735832,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "CE6EC4D831",
+       "id": "BF82D08B07",
        "correct": true,
-       "ms": 410,
-       "snr": 25.485556460578348,
+       "ms": 1539,
+       "snr": 25.223651069311778,
        "method": "blind",
        "error": null,
-       "maxSnr": 25.485556460578348
+       "maxSnr": 27.14449370754139
       }
      }
     },
     "crypto-keep": {
-     "copyId": "2E01E65172",
+     "copyId": "1D9F3FDCB3",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.63,
+     "sizeRatio": 1.72,
      "structure": {
       "qpdf_check": "ok",
-      "size": 103967,
+      "size": 67962,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -5670,22 +6130,25 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1554,
+       "phrases": 0.0,
        "chars": 1646,
-       "ms": 11,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1554,
+       "phrases": 0.0,
        "chars": 1644,
-       "ms": 35,
+       "ms": 34,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1554,
+       "phrases": 0.0,
        "chars": 1650,
        "ms": 12,
        "copyId": true,
@@ -5694,6 +6157,7 @@
       "mutool": {
        "ok": true,
        "recovery": 0.1554,
+       "phrases": 0.0,
        "chars": 1662,
        "ms": 7,
        "copyId": true,
@@ -5702,6 +6166,7 @@
       "pymupdf": {
        "ok": true,
        "recovery": 0.1554,
+       "phrases": 0.0,
        "chars": 1645,
        "ms": 3,
        "copyId": true,
@@ -5710,30 +6175,34 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.1554,
+       "phrases": 0.0,
        "chars": 1668,
-       "ms": 3,
+       "ms": 2,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.1554,
+       "phrases": 0.0,
        "chars": 1671,
-       "ms": 347,
+       "ms": 437,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1554,
+       "phrases": 0.0,
        "chars": 1729,
-       "ms": 391,
+       "ms": 225,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.2124,
+       "phrases": 0.0,
        "copyId": true
       }
      },
@@ -5770,97 +6239,105 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3773,
-       "ms": 89,
+       "ms": 25,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9855,
        "chars": 3757,
-       "ms": 296,
+       "ms": 367,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9855,
        "chars": 3782,
-       "ms": 23,
+       "ms": 21,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3824,
-       "ms": 14,
+       "ms": 13,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3773,
-       "ms": 12,
+       "ms": 8,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3832,
-       "ms": 9,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9302,
        "chars": 3823,
-       "ms": 423,
+       "ms": 357,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.995,
-       "chars": 2984,
-       "ms": 753,
+       "phrases": 0.939,
+       "chars": 2992,
+       "ms": 841,
        "copyId": false,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 82245,
+      "size": 46163,
       "pages": 2,
       "tagged": true,
       "lang": "en",
       "attachments": []
      },
      "psnr": {
-      "min": 46.86,
+      "min": 39.25,
       "pages": [
-       47.15,
-       46.86
+       39.48,
+       39.25
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "2E01E65172",
+       "id": "1D9F3FDCB3",
        "correct": true,
-       "ms": 202,
+       "ms": 82,
        "snr": 59.00075836382972,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "2E01E65172",
+       "id": "1D9F3FDCB3",
        "correct": true,
-       "ms": 475,
+       "ms": 939,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -5879,54 +6356,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9446,
       "chars": 2699,
-      "ms": 26
+      "ms": 17
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2684,
-      "ms": 79
+      "ms": 72
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2707,
-      "ms": 12
+      "ms": 13
      },
      "mutool": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9446,
       "chars": 2748,
       "ms": 6
      },
      "pymupdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9446,
       "chars": 2699,
-      "ms": 4
+      "ms": 3
      },
      "pdfium": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9446,
       "chars": 2750,
-      "ms": 4
+      "ms": 3
      },
      "pdfjs": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 0.9446,
       "chars": 2749,
-      "ms": 352
+      "ms": 392
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 0.9894,
+      "phrases": 0.9592,
       "chars": 2865,
-      "ms": 562
+      "ms": 755
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 1.0
+      "recovery": 1.0,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -5941,7 +6427,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 139,
+      "ms": 167,
       "snr": null,
       "method": null,
       "error": null
@@ -5949,7 +6435,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 2095,
+      "ms": 2508,
       "snr": null,
       "method": null,
       "error": null,
@@ -5959,13 +6445,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "A517E45250",
+     "copyId": "542CE6710D",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.23,
+     "sizeRatio": 1.31,
      "structure": {
       "qpdf_check": "ok",
-      "size": 87864,
+      "size": 51652,
       "pages": 2,
       "tagged": true,
       "lang": "en",
@@ -5975,134 +6461,25 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.93,
        "chars": 3657,
-       "ms": 85,
+       "ms": 25,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9854,
        "chars": 3640,
-       "ms": 669,
+       "ms": 510,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
-       "chars": 3665,
-       "ms": 21,
-       "copyId": true,
-       "notice": true
-      },
-      "mutool": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3706,
-       "ms": 13,
-       "copyId": true,
-       "notice": true
-      },
-      "pymupdf": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3655,
-       "ms": 7,
-       "copyId": true,
-       "notice": true
-      },
-      "pdfium": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3712,
-       "ms": 7,
-       "copyId": true,
-       "notice": true
-      },
-      "pdfjs": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3707,
-       "ms": 386,
-       "copyId": true,
-       "notice": true
-      },
-      "pymupdf4llm": {
-       "ok": true,
-       "recovery": 0.9894,
-       "chars": 2865,
-       "ms": 642,
-       "copyId": false,
-       "notice": false
-      },
-      "ocr-page1": {
-       "ok": true,
-       "recovery": 1.0,
-       "copyId": false
-      }
-     },
-     "psnr": {
-      "min": 46.85,
-      "pages": [
-       47.15,
-       46.85
-      ],
-      "samePageCount": true
-     },
-     "watermark": {
-      "known": {
-       "id": "A517E45250",
-       "correct": true,
-       "ms": 73,
-       "snr": 59.00075836382972,
-       "method": "blind",
-       "error": null
-      },
-      "blind": {
-       "id": "A517E45250",
-       "correct": true,
-       "ms": 396,
-       "snr": 29.50037918191486,
-       "method": "blind",
-       "error": null,
-       "maxSnr": 29.50037918191486
-      }
-     }
-    },
-    "verified-keep": {
-     "copyId": "16BA63A731",
-     "appOverall": "ready",
-     "delivered": true,
-     "sizeRatio": 2.23,
-     "structure": {
-      "qpdf_check": "ok",
-      "size": 87592,
-      "pages": 2,
-      "tagged": true,
-      "lang": "en",
-      "attachments": []
-     },
-     "extract": {
-      "pypdf": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3657,
-       "ms": 80,
-       "copyId": true,
-       "notice": true
-      },
-      "pdfplumber": {
-       "ok": true,
-       "recovery": 1.0,
-       "chars": 3640,
-       "ms": 632,
-       "copyId": true,
-       "notice": true
-      },
-      "pdftotext": {
-       "ok": true,
-       "recovery": 1.0,
+       "phrases": 0.9854,
        "chars": 3665,
        "ms": 20,
        "copyId": true,
@@ -6111,6 +6488,7 @@
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.93,
        "chars": 3706,
        "ms": 11,
        "copyId": true,
@@ -6119,62 +6497,188 @@
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.93,
        "chars": 3655,
-       "ms": 7,
+       "ms": 8,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.93,
        "chars": 3712,
-       "ms": 6,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.93,
        "chars": 3707,
-       "ms": 454,
+       "ms": 373,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.9894,
-       "chars": 2865,
-       "ms": 722,
+       "phrases": 0.9184,
+       "chars": 2873,
+       "ms": 447,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.85,
+      "min": 42.3,
       "pages": [
-       47.15,
-       46.85
+       42.3,
+       42.4
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "16BA63A731",
+       "id": "542CE6710D",
        "correct": true,
-       "ms": 90,
+       "ms": 129,
        "snr": 59.00075836382972,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "16BA63A731",
+       "id": "542CE6710D",
        "correct": true,
-       "ms": 595,
+       "ms": 851,
+       "snr": 29.50037918191486,
+       "method": "blind",
+       "error": null,
+       "maxSnr": 29.50037918191486
+      }
+     }
+    },
+    "verified-keep": {
+     "copyId": "B1DDDA5C15",
+     "appOverall": "ready",
+     "delivered": true,
+     "sizeRatio": 1.31,
+     "structure": {
+      "qpdf_check": "ok",
+      "size": 51640,
+      "pages": 2,
+      "tagged": true,
+      "lang": "en",
+      "attachments": []
+     },
+     "extract": {
+      "pypdf": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.93,
+       "chars": 3657,
+       "ms": 48,
+       "copyId": true,
+       "notice": true
+      },
+      "pdfplumber": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9854,
+       "chars": 3640,
+       "ms": 691,
+       "copyId": true,
+       "notice": true
+      },
+      "pdftotext": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.9854,
+       "chars": 3665,
+       "ms": 68,
+       "copyId": true,
+       "notice": true
+      },
+      "mutool": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.93,
+       "chars": 3706,
+       "ms": 45,
+       "copyId": true,
+       "notice": true
+      },
+      "pymupdf": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.93,
+       "chars": 3655,
+       "ms": 19,
+       "copyId": true,
+       "notice": true
+      },
+      "pdfium": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.93,
+       "chars": 3712,
+       "ms": 15,
+       "copyId": true,
+       "notice": true
+      },
+      "pdfjs": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 0.93,
+       "chars": 3707,
+       "ms": 489,
+       "copyId": true,
+       "notice": true
+      },
+      "pymupdf4llm": {
+       "ok": true,
+       "recovery": 0.9894,
+       "phrases": 0.9184,
+       "chars": 2873,
+       "ms": 918,
+       "copyId": false,
+       "notice": false
+      },
+      "ocr-page1": {
+       "ok": true,
+       "recovery": 1.0,
+       "phrases": 1.0,
+       "copyId": false
+      }
+     },
+     "psnr": {
+      "min": 42.3,
+      "pages": [
+       42.3,
+       42.41
+      ],
+      "samePageCount": true
+     },
+     "watermark": {
+      "known": {
+       "id": "B1DDDA5C15",
+       "correct": true,
+       "ms": 123,
+       "snr": 59.00075836382972,
+       "method": "blind",
+       "error": null
+      },
+      "blind": {
+       "id": "B1DDDA5C15",
+       "correct": true,
+       "ms": 949,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -6183,13 +6687,13 @@
      }
     },
     "verified-flat": {
-     "copyId": "50D187F6EB",
+     "copyId": "3FFF329649",
      "appOverall": "review",
      "delivered": true,
-     "sizeRatio": 20.18,
+     "sizeRatio": 20.19,
      "structure": {
       "qpdf_check": "ok",
-      "size": 794219,
+      "size": 794501,
       "pages": 2,
       "tagged": false,
       "lang": null,
@@ -6199,6 +6703,7 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.0931,
+       "phrases": 0.0,
        "chars": 957,
        "ms": 4,
        "copyId": true,
@@ -6207,38 +6712,43 @@
       "pdfplumber": {
        "ok": true,
        "recovery": 0.0931,
+       "phrases": 0.0,
        "chars": 955,
-       "ms": 19,
+       "ms": 54,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.0931,
+       "phrases": 0.0,
        "chars": 960,
-       "ms": 11,
+       "ms": 19,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.0931,
+       "phrases": 0.0,
        "chars": 962,
-       "ms": 6,
+       "ms": 9,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.0931,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 3,
+       "ms": 2,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.0931,
+       "phrases": 0.0,
        "chars": 959,
        "ms": 2,
        "copyId": true,
@@ -6247,22 +6757,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.0931,
+       "phrases": 0.0,
        "chars": 957,
-       "ms": 303,
+       "ms": 489,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.0931,
-       "chars": 966,
-       "ms": 623,
+       "phrases": 0.0,
+       "chars": 964,
+       "ms": 885,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9747,
        "copyId": false
       }
      },
@@ -6276,32 +6789,32 @@
      },
      "watermark": {
       "known": {
-       "id": "50D187F6EB",
+       "id": "3FFF329649",
        "correct": true,
-       "ms": 75,
-       "snr": 50.664695528392535,
+       "ms": 119,
+       "snr": 50.35600350518003,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "50D187F6EB",
+       "id": "3FFF329649",
        "correct": true,
-       "ms": 575,
-       "snr": 25.057979606194916,
+       "ms": 917,
+       "snr": 25.025148329835698,
        "method": "blind",
        "error": null,
-       "maxSnr": 25.057979606194916
+       "maxSnr": 25.229203940430065
       }
      }
     },
     "crypto-keep": {
-     "copyId": "C814A9ABE4",
+     "copyId": "FF549A9807",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.64,
+     "sizeRatio": 1.72,
      "structure": {
       "qpdf_check": "ok",
-      "size": 103995,
+      "size": 67811,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -6316,70 +6829,79 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1622,
+       "phrases": 0.0,
        "chars": 1648,
-       "ms": 11,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1622,
+       "phrases": 0.0,
        "chars": 1646,
-       "ms": 75,
+       "ms": 31,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1622,
+       "phrases": 0.0,
        "chars": 1652,
-       "ms": 12,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.1622,
+       "phrases": 0.0,
        "chars": 1664,
-       "ms": 17,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1622,
+       "phrases": 0.0,
        "chars": 1647,
-       "ms": 7,
+       "ms": 3,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.1622,
+       "phrases": 0.0,
        "chars": 1670,
-       "ms": 3,
+       "ms": 2,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.1622,
+       "phrases": 0.0,
        "chars": 1673,
-       "ms": 520,
+       "ms": 294,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1622,
+       "phrases": 0.0,
        "chars": 1731,
-       "ms": 361,
+       "ms": 334,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.2083,
+       "phrases": 0.0,
        "copyId": true
       }
      },
@@ -6416,22 +6938,25 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.93,
        "chars": 3657,
-       "ms": 258,
+       "ms": 26,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9854,
        "chars": 3640,
-       "ms": 435,
+       "ms": 535,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.9854,
        "chars": 3665,
        "ms": 22,
        "copyId": true,
@@ -6440,73 +6965,78 @@
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.93,
        "chars": 3706,
-       "ms": 17,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.93,
        "chars": 3655,
-       "ms": 9,
+       "ms": 8,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.93,
        "chars": 3712,
-       "ms": 9,
+       "ms": 7,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.93,
        "chars": 3707,
-       "ms": 475,
+       "ms": 370,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.9894,
-       "chars": 2865,
-       "ms": 964,
+       "phrases": 0.9184,
+       "chars": 2873,
+       "ms": 751,
        "copyId": false,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 82255,
+      "size": 45988,
       "pages": 2,
       "tagged": true,
       "lang": "en",
       "attachments": []
      },
      "psnr": {
-      "min": 46.85,
+      "min": 42.3,
       "pages": [
-       47.15,
-       46.85
+       42.3,
+       42.41
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "C814A9ABE4",
+       "id": "FF549A9807",
        "correct": true,
-       "ms": 91,
+       "ms": 73,
        "snr": 59.00075836382972,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "C814A9ABE4",
+       "id": "FF549A9807",
        "correct": true,
-       "ms": 446,
+       "ms": 813,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -6525,54 +7055,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 0.0,
+      "phrases": 0.0,
       "chars": 2,
-      "ms": 2
+      "ms": 7
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 0.0,
+      "phrases": 0.0,
       "chars": 2,
-      "ms": 3
+      "ms": 2
      },
      "pdftotext": {
       "ok": true,
       "recovery": 0.0,
+      "phrases": 0.0,
       "chars": 3,
-      "ms": 12
+      "ms": 29
      },
      "mutool": {
       "ok": true,
       "recovery": 0.0,
+      "phrases": 0.0,
       "chars": 6,
-      "ms": 7
+      "ms": 13
      },
      "pymupdf": {
       "ok": true,
       "recovery": 0.0,
+      "phrases": 0.0,
       "chars": 2,
       "ms": 2
      },
      "pdfium": {
       "ok": true,
       "recovery": 0.0,
+      "phrases": 0.0,
       "chars": 2,
       "ms": 1
      },
      "pdfjs": {
       "ok": true,
       "recovery": 0.0,
+      "phrases": 0.0,
       "chars": 2,
-      "ms": 301
+      "ms": 563
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 2763,
-      "ms": 5719
+      "ms": 6745
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 1.0
+      "recovery": 1.0,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -6587,7 +7126,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 209,
+      "ms": 383,
       "snr": null,
       "method": null,
       "error": null
@@ -6595,7 +7134,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 2937,
+      "ms": 3849,
       "snr": null,
       "method": null,
       "error": null,
@@ -6605,13 +7144,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "4C43189A89",
+     "copyId": "F7FC0A6283",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.1,
+     "sizeRatio": 1.02,
      "structure": {
       "qpdf_check": "ok",
-      "size": 740862,
+      "size": 685660,
       "pages": 3,
       "tagged": false,
       "lang": null,
@@ -6621,38 +7160,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 212,
+       "ms": 27,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1195,
-       "ms": 274,
+       "ms": 583,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1202,
-       "ms": 17,
+       "ms": 22,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1205,
-       "ms": 17,
+       "ms": 14,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
        "ms": 10,
        "copyId": true,
@@ -6661,55 +7205,59 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1200,
-       "ms": 7,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 404,
+       "ms": 344,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1208,
-       "ms": 1024,
+       "ms": 850,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 47.08,
+      "min": 47.06,
       "pages": [
-       47.13,
-       47.11,
-       47.08
+       47.12,
+       47.1,
+       47.06
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "4C43189A89",
+       "id": "F7FC0A6283",
        "correct": true,
-       "ms": 110,
+       "ms": 146,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "4C43189A89",
+       "id": "F7FC0A6283",
        "correct": true,
-       "ms": 448,
+       "ms": 1003,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -6718,13 +7266,13 @@
      }
     },
     "verified-keep": {
-     "copyId": "C054CB818F",
+     "copyId": "AEC493D080",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.1,
+     "sizeRatio": 1.02,
      "structure": {
       "qpdf_check": "ok",
-      "size": 740830,
+      "size": 685671,
       "pages": 3,
       "tagged": false,
       "lang": null,
@@ -6734,38 +7282,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 181,
+       "ms": 23,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1195,
-       "ms": 341,
+       "ms": 572,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1202,
-       "ms": 17,
+       "ms": 22,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1205,
-       "ms": 11,
+       "ms": 13,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
        "ms": 9,
        "copyId": true,
@@ -6774,55 +7327,59 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1200,
-       "ms": 5,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 397,
+       "ms": 344,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1208,
-       "ms": 1026,
+       "ms": 797,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 47.08,
+      "min": 47.06,
       "pages": [
-       47.13,
        47.11,
-       47.08
+       47.1,
+       47.06
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "C054CB818F",
+       "id": "AEC493D080",
        "correct": true,
-       "ms": 116,
+       "ms": 83,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "C054CB818F",
+       "id": "AEC493D080",
        "correct": true,
-       "ms": 406,
+       "ms": 741,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -6831,13 +7388,13 @@
      }
     },
     "verified-flat": {
-     "copyId": "F4D73D7CEF",
+     "copyId": "D78B83FDA9",
      "appOverall": "ready",
      "delivered": true,
      "sizeRatio": 1.17,
      "structure": {
       "qpdf_check": "ok",
-      "size": 790788,
+      "size": 790996,
       "pages": 3,
       "tagged": false,
       "lang": null,
@@ -6847,38 +7404,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 7,
+       "ms": 5,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1195,
-       "ms": 39,
+       "ms": 61,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1202,
-       "ms": 10,
+       "ms": 24,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1205,
-       "ms": 6,
+       "ms": 13,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
        "ms": 3,
        "copyId": true,
@@ -6887,70 +7449,74 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1200,
-       "ms": 3,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 319,
+       "ms": 258,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1210,
-       "ms": 826,
+       "ms": 837,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 48.9,
+      "min": 48.92,
       "pages": [
-       48.9,
-       48.98,
-       49.02
+       48.92,
+       48.97,
+       49.01
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "F4D73D7CEF",
+       "id": "D78B83FDA9",
        "correct": true,
-       "ms": 90,
-       "snr": 66.9029670805488,
+       "ms": 91,
+       "snr": 68.20684223108,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "F4D73D7CEF",
+       "id": "D78B83FDA9",
        "correct": true,
-       "ms": 414,
-       "snr": 25.412604961691308,
+       "ms": 942,
+       "snr": 24.943920778624154,
        "method": "blind",
        "error": null,
-       "maxSnr": 25.412604961691308
+       "maxSnr": 25.777140626171633
       }
      }
     },
     "crypto-keep": {
-     "copyId": "639FC1F156",
+     "copyId": "ACEE409DE0",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.12,
+     "sizeRatio": 1.04,
      "structure": {
       "qpdf_check": "ok",
-      "size": 754802,
+      "size": 699498,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -6965,70 +7531,79 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.2151,
+       "phrases": 0.0,
        "chars": 1616,
-       "ms": 6,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.2151,
+       "phrases": 0.0,
        "chars": 1614,
-       "ms": 32,
+       "ms": 40,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.2151,
+       "phrases": 0.0,
        "chars": 1620,
-       "ms": 11,
+       "ms": 13,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.2151,
+       "phrases": 0.0,
        "chars": 1632,
-       "ms": 6,
+       "ms": 8,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.2151,
+       "phrases": 0.0,
        "chars": 1615,
-       "ms": 3,
+       "ms": 4,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 0.2151,
+       "phrases": 0.0,
        "chars": 1638,
-       "ms": 2,
+       "ms": 3,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.2151,
+       "phrases": 0.0,
        "chars": 1641,
-       "ms": 349,
+       "ms": 330,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.2151,
+       "phrases": 0.0,
        "chars": 1699,
-       "ms": 306,
+       "ms": 293,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.2151,
+       "phrases": 0.0,
        "copyId": true
       }
      },
@@ -7065,38 +7640,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 107,
+       "ms": 14,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1195,
-       "ms": 472,
+       "ms": 475,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1202,
-       "ms": 25,
+       "ms": 23,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1205,
-       "ms": 13,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
        "ms": 7,
        "copyId": true,
@@ -7105,58 +7685,61 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1200,
-       "ms": 6,
+       "ms": 5,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1198,
-       "ms": 365,
+       "ms": 341,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.1628,
+       "phrases": 0.0,
        "chars": 1208,
-       "ms": 761,
+       "ms": 618,
        "copyId": true,
        "notice": true
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 737276,
+      "size": 681942,
       "pages": 3,
       "tagged": false,
       "lang": null,
       "attachments": []
      },
      "psnr": {
-      "min": 47.08,
+      "min": 47.06,
       "pages": [
-       47.13,
        47.11,
-       47.08
+       47.1,
+       47.06
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "639FC1F156",
+       "id": "ACEE409DE0",
        "correct": true,
-       "ms": 91,
+       "ms": 83,
        "snr": 88.50113754574474,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "639FC1F156",
+       "id": "ACEE409DE0",
        "correct": true,
-       "ms": 395,
+       "ms": 765,
        "snr": 29.50037918191486,
        "method": "blind",
        "error": null,
@@ -7175,54 +7758,63 @@
      "pypdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 382,
-      "ms": 6
+      "ms": 5
      },
      "pdfplumber": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 382,
-      "ms": 16
+      "ms": 17
      },
      "pdftotext": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 390,
       "ms": 13
      },
      "mutool": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 395,
-      "ms": 6
+      "ms": 7
      },
      "pymupdf": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 383,
       "ms": 6
      },
      "pdfium": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 394,
       "ms": 5
      },
      "pdfjs": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 395,
-      "ms": 305
+      "ms": 327
      },
      "pymupdf4llm": {
       "ok": true,
       "recovery": 1.0,
+      "phrases": 1.0,
       "chars": 434,
-      "ms": 222
+      "ms": 225
      },
      "ocr-page1": {
       "ok": true,
-      "recovery": 1.0
+      "recovery": 1.0,
+      "phrases": 1.0
      }
     },
     "structure": {
@@ -7237,7 +7829,7 @@
      "known": {
       "id": null,
       "correct": null,
-      "ms": 87,
+      "ms": 89,
       "snr": null,
       "method": null,
       "error": null
@@ -7245,7 +7837,7 @@
      "blind": {
       "id": null,
       "correct": null,
-      "ms": 1947,
+      "ms": 2091,
       "snr": null,
       "method": null,
       "error": null,
@@ -7255,13 +7847,13 @@
    },
    "configs": {
     "standard-keep": {
-     "copyId": "105CC82EA8",
+     "copyId": "93454A2088",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.78,
+     "sizeRatio": 1.29,
      "structure": {
       "qpdf_check": "ok",
-      "size": 63493,
+      "size": 46233,
       "pages": 1,
       "tagged": true,
       "lang": "en",
@@ -7271,108 +7863,117 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
-       "ms": 43,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 860,
-       "ms": 166,
+       "ms": 553,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 869,
-       "ms": 16,
+       "ms": 32,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 8,
+       "ms": 26,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
-       "ms": 4,
+       "ms": 5,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 875,
-       "ms": 7,
+       "ms": 16,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 387,
+       "ms": 435,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 434,
-       "ms": 288,
+       "ms": 249,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.8684,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.21,
+      "min": 45.2,
       "pages": [
-       46.21
+       45.2
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "105CC82EA8",
+       "id": "93454A2088",
        "correct": true,
-       "ms": 59,
-       "snr": 29.220575584338583,
+       "ms": 55,
+       "snr": 29.193347172977337,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "105CC82EA8",
+       "id": "93454A2088",
        "correct": true,
-       "ms": 427,
-       "snr": 29.07836046670055,
+       "ms": 836,
+       "snr": 29.00242298085003,
        "method": "blind",
        "error": null,
-       "maxSnr": 29.07836046670055
+       "maxSnr": 29.00242298085003
       }
      }
     },
     "verified-keep": {
-     "copyId": "67C1236DD1",
+     "copyId": "0E3E8E9884",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 1.78,
+     "sizeRatio": 1.29,
      "structure": {
       "qpdf_check": "ok",
-      "size": 63512,
+      "size": 46225,
       "pages": 1,
       "tagged": true,
       "lang": "en",
@@ -7382,22 +7983,25 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
-       "ms": 113,
+       "ms": 12,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 860,
-       "ms": 141,
+       "ms": 171,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 869,
        "ms": 16,
        "copyId": true,
@@ -7406,14 +8010,16 @@
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 8,
+       "ms": 9,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
        "ms": 4,
        "copyId": true,
@@ -7422,68 +8028,72 @@
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 875,
-       "ms": 7,
+       "ms": 6,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 379,
+       "ms": 315,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 434,
-       "ms": 366,
+       "ms": 260,
        "copyId": false,
        "notice": false
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 0.7368,
        "copyId": false
       }
      },
      "psnr": {
-      "min": 46.21,
+      "min": 45.2,
       "pages": [
-       46.21
+       45.2
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "67C1236DD1",
+       "id": "0E3E8E9884",
        "correct": true,
-       "ms": 57,
-       "snr": 29.217484402125702,
+       "ms": 55,
+       "snr": 29.20128082085522,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "67C1236DD1",
+       "id": "0E3E8E9884",
        "correct": true,
-       "ms": 505,
-       "snr": 29.051016992290492,
+       "ms": 1189,
+       "snr": 29.033451131394287,
        "method": "blind",
        "error": null,
-       "maxSnr": 29.051016992290492
+       "maxSnr": 29.033451131394287
       }
      }
     },
     "verified-flat": {
-     "copyId": "3D49D22A9D",
+     "copyId": "290CBA703E",
      "appOverall": "review",
      "delivered": true,
      "sizeRatio": 4.93,
      "structure": {
       "qpdf_check": "ok",
-      "size": 175901,
+      "size": 175926,
       "pages": 1,
       "tagged": false,
       "lang": null,
@@ -7493,38 +8103,43 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 478,
-       "ms": 6,
+       "ms": 2,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 477,
-       "ms": 18,
+       "ms": 12,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 480,
-       "ms": 22,
+       "ms": 9,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 481,
-       "ms": 15,
+       "ms": 5,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 478,
        "ms": 2,
        "copyId": true,
@@ -7533,6 +8148,7 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 479,
        "ms": 1,
        "copyId": true,
@@ -7541,22 +8157,25 @@
       "pdfjs": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 478,
-       "ms": 561,
+       "ms": 282,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.125,
+       "phrases": 0.0,
        "chars": 482,
-       "ms": 332,
+       "ms": 291,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.9792,
+       "phrases": 0.8421,
        "copyId": false
       }
      },
@@ -7569,32 +8188,32 @@
      },
      "watermark": {
       "known": {
-       "id": "3D49D22A9D",
+       "id": "290CBA703E",
        "correct": true,
-       "ms": 80,
-       "snr": 25.736933419067416,
+       "ms": 44,
+       "snr": 26.1113482301342,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "3D49D22A9D",
+       "id": "290CBA703E",
        "correct": true,
-       "ms": 492,
-       "snr": 25.865738390162928,
+       "ms": 739,
+       "snr": 26.1113482301342,
        "method": "blind",
        "error": null,
-       "maxSnr": 25.865738390162928
+       "maxSnr": 26.439415930815215
       }
      }
     },
     "crypto-keep": {
-     "copyId": "201D9B8256",
+     "copyId": "BD7F8E752E",
      "appOverall": "ready",
      "delivered": true,
-     "sizeRatio": 2.19,
+     "sizeRatio": 1.7,
      "structure": {
       "qpdf_check": "ok",
-      "size": 78141,
+      "size": 60865,
       "pages": 1,
       "tagged": false,
       "lang": "en",
@@ -7609,6 +8228,7 @@
       "pypdf": {
        "ok": true,
        "recovery": 0.2292,
+       "phrases": 0.0,
        "chars": 1631,
        "ms": 7,
        "copyId": true,
@@ -7617,22 +8237,25 @@
       "pdfplumber": {
        "ok": true,
        "recovery": 0.2292,
+       "phrases": 0.0,
        "chars": 1629,
-       "ms": 54,
+       "ms": 32,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 0.2292,
+       "phrases": 0.0,
        "chars": 1635,
-       "ms": 13,
+       "ms": 11,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 0.2292,
+       "phrases": 0.0,
        "chars": 1647,
        "ms": 7,
        "copyId": true,
@@ -7641,6 +8264,7 @@
       "pymupdf": {
        "ok": true,
        "recovery": 0.2292,
+       "phrases": 0.0,
        "chars": 1630,
        "ms": 3,
        "copyId": true,
@@ -7649,30 +8273,34 @@
       "pdfium": {
        "ok": true,
        "recovery": 0.2292,
+       "phrases": 0.0,
        "chars": 1653,
-       "ms": 5,
+       "ms": 2,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 0.2292,
+       "phrases": 0.0,
        "chars": 1656,
-       "ms": 319,
+       "ms": 260,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 0.2292,
+       "phrases": 0.0,
        "chars": 1714,
-       "ms": 308,
+       "ms": 222,
        "copyId": true,
        "notice": true
       },
       "ocr-page1": {
        "ok": true,
        "recovery": 0.2292,
+       "phrases": 0.0,
        "copyId": true
       }
      },
@@ -7709,100 +8337,108 @@
       "pypdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
-       "ms": 41,
+       "ms": 12,
        "copyId": true,
        "notice": true
       },
       "pdfplumber": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 860,
-       "ms": 126,
+       "ms": 168,
        "copyId": true,
        "notice": true
       },
       "pdftotext": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 869,
-       "ms": 16,
+       "ms": 27,
        "copyId": true,
        "notice": true
       },
       "mutool": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 9,
+       "ms": 14,
        "copyId": true,
        "notice": true
       },
       "pymupdf": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 861,
-       "ms": 4,
+       "ms": 8,
        "copyId": true,
        "notice": true
       },
       "pdfium": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 875,
-       "ms": 7,
+       "ms": 10,
        "copyId": true,
        "notice": true
       },
       "pdfjs": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 874,
-       "ms": 386,
+       "ms": 348,
        "copyId": true,
        "notice": true
       },
       "pymupdf4llm": {
        "ok": true,
        "recovery": 1.0,
+       "phrases": 1.0,
        "chars": 434,
-       "ms": 307,
+       "ms": 305,
        "copyId": false,
        "notice": false
       }
      },
      "recipientStructure": {
       "qpdf_check": "ok",
-      "size": 58167,
+      "size": 40826,
       "pages": 1,
       "tagged": true,
       "lang": "en",
       "attachments": []
      },
      "psnr": {
-      "min": 46.21,
+      "min": 45.2,
       "pages": [
-       46.21
+       45.2
       ],
       "samePageCount": true
      },
      "watermark": {
       "known": {
-       "id": "201D9B8256",
+       "id": "BD7F8E752E",
        "correct": true,
-       "ms": 58,
-       "snr": 29.128937390556192,
+       "ms": 49,
+       "snr": 29.163067610743287,
        "method": "blind",
        "error": null
       },
       "blind": {
-       "id": "201D9B8256",
+       "id": "BD7F8E752E",
        "correct": true,
-       "ms": 464,
-       "snr": 28.956262239535477,
+       "ms": 911,
+       "snr": 29.027732247788542,
        "method": "blind",
        "error": null,
-       "maxSnr": 28.956262239535477
+       "maxSnr": 29.027732247788542
       }
      }
     }
