@@ -49,11 +49,12 @@ for e in EX:
 print("\n### Phrase recovery by extractor (share of the original's 6-word phrases found; min–max)\n")
 print("Word recovery counts words wherever they appear, so the protection notice and a cover page score a few percent "
       "even when none of the document's text is present. Phrase recovery does not.\n")
-print("| Extractor | " + " | ".join(LABEL[c] for c in CFG) + " |")
-print("|---|" + "---|" * len(CFG))
+print("| Extractor | Original | " + " | ".join(LABEL[c] for c in CFG) + " |")
+print("|---|" + "---|" * (len(CFG) + 1))
 for e in EX:
     row = [e]
     sel = [r for r in res if e == "ocr-page1" or not r["fixture"].startswith("scanned")]
+    row.append(rng([r["original"]["extract"][e].get("phrases") for r in sel if r["original"]["extract"][e]["ok"]]))
     for c in CFG:
         vals = [r["configs"][c]["extract"][e] for r in sel if "extract" in r["configs"].get(c, {})]
         row.append(rng([v.get("phrases") for v in vals if v["ok"]]))
