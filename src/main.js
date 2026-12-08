@@ -4,52 +4,44 @@ import './style.css';
 import { protect, traceFile, ProtectError } from './protect.js';
 import { openPdf, renderPage, release } from './pdfjs.js';
 import { reportHtml, reportJson, OVERALL_LABEL, STATUS_LABEL } from './report.js';
-import { appendRecord, verifyChain, migrateLegacy, toCsv, toJson, findCopy } from './ledger.js';
+import { appendRecord, verifyChain, migrateLegacy, toCsv, toJson, fromJson, findCopy, chainHead, reconcile, sha256Hex } from './ledger.js';
+import { loadRegister, saveRegister, saveMeta, clearRegister, askToPersist, isPersisted, canMirror, chooseMirror, getMirror, forgetMirror, mirrorPermission, writeMirror } from './register-store.js';
+import { displayId, parseTypedId } from './copy-id.js';
+import { buildTraceReport, traceReportHtml, fmtBound } from './trace-report.js';
+import { zip } from './zip.js';
+import { splitRecipients, nameFor } from './batch.js';
 
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.4.0';
 const $ = (id) => document.getElementById(id);
 const firm = $('firm');
 const recipient = $('recipient');
 const sheet = $('drop');
 const fileInput = $('file');
+const folderInput = $('folder');
 const status = $('status');
 const results = $('results');
 
-// ---- small saved settings (this browser only) ------------------------------
-const store = {
-  get(key, fallback) {
-    try {
-      const v = localStorage.getItem(`agentpoison.${key}`);
-      return v === null ? fallback : JSON.parse(v);
-    } catch {
-      return fallback;
-    }
-  },
-  set(key, value) {
-    try {
-      localStorage.setItem(`agentpoison.${key}`, JSON.stringify(value));
-    } catch {
-      /* private browsing or storage full: carry on without saving */
-    }
-  },
-  remove(key) {
-    try {
-      localStorage.removeItem(`agentpoison.${key}`);
-    } catch {
-      /* ignore */
-    }
-  },
-};
+// The firm name is the one setting remembered between visits (this browser only).
+const FIRM_KEY = 'agentpoison.firm';
+try {
+  firm.value = JSON.parse(localStorage.getItem(FIRM_KEY) ?? '""');
+} catch {
+  /* private browsing: start blank */
+}
+firm.addEventListener('change', () => {
+  try {
+    localStorage.setItem(FIRM_KEY, JSON.stringify(firm.value.trim()));
+  } catch {
+    /* carry on without saving */
+  }
+});
+if (firm.value) $('optional').open = true;
 
 // One way of protecting, the same for everyone: keep the text and structure,
 // add the notice and the hidden copy ID, and check the copy against the
 // original before saving it. protect() also supports flattened pages and the
 // legacy lock; the app deliberately does not offer them.
 const SETTINGS = { mode: 'verified', pages: 'original', watermark: true, lock: false };
-
-firm.value = store.get('firm', '');
-firm.addEventListener('change', () => store.set('firm', firm.value.trim()));
-if (firm.value) $('optional').open = true;
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -58,8 +50,8 @@ function el(tag, className, text) {
   return node;
 }
 
-// keep: leave the link working while the page is open, for files whose links
-// stay on screen. The browser frees them when the page closes.
+// Links made with blobUrl stay valid while the page is open (the browser
+// frees them when it closes), so download links on screen keep working.
 function blobUrl(bytes, type) {
   return URL.createObjectURL(new Blob([bytes], { type }));
 }
@@ -71,21 +63,46 @@ function download(bytes, name, type) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
+const today = () => new Date().toLocaleDateString('en-CA');
 
-// ---- the ledger ----------------------------------------------------------------
+// ---- the register of copies -------------------------------------------------------
 let ledger = [];
+let backend = 'indexeddb';
+let meta = {};
+let mirror = null; // FileSystemFileHandle, Chrome and Edge only
+let mirrorState = 'none'; // none | granted | prompt | denied | failed
 
 async function loadLedger() {
-  const chained = store.get('ledger2', null);
-  if (chained) {
-    ledger = chained;
-  } else {
-    const legacy = store.get('ledger', []);
-    ledger = legacy.length ? await migrateLegacy(legacy) : [];
-    store.set('ledger2', ledger);
-    // The old list stays until the user clears it, so nothing is lost if the migration is wrong.
+  const got = await loadRegister();
+  backend = got.backend;
+  meta = got.meta ?? {};
+  if (got.ledger) ledger = got.ledger;
+  else if (got.legacy?.length) {
+    // Pre-0.2 list without hashes. The old list stays until the user clears it,
+    // so nothing is lost if the migration is wrong.
+    ledger = await migrateLegacy(got.legacy);
+    await saveRegister(ledger, backend);
   }
+  mirror = canMirror() ? await getMirror() : null;
+  mirrorState = mirror ? await mirrorPermission(mirror) : 'none';
   await renderLedger();
+  await renderStorage();
+}
+
+/** Called after the register changes: store it, then update the backup file if there is one. */
+async function persistLedger() {
+  const saved = await saveRegister(ledger, backend);
+  if (mirror && mirrorState === 'granted') {
+    try {
+      await writeMirror(mirror, toJson(ledger));
+      meta = { ...meta, backedUp: ledger.length, backedUpAt: new Date().toISOString(), backedUpHead: chainHead(ledger) };
+      await saveMeta(meta, backend);
+    } catch {
+      mirrorState = 'failed';
+    }
+  }
+  await renderStorage();
+  return saved;
 }
 
 async function renderLedger(highlight) {
@@ -97,22 +114,114 @@ async function renderLedger(highlight) {
       .map((row) => {
         const tr = el('tr', row.copyId === highlight ? 'hit' : '');
         const date = row.time ? new Date(row.time).toLocaleDateString('en-CA') : '';
-        for (const value of [row.copyId, date, row.recipient ?? '', row.file ?? '']) tr.append(el('td', '', value));
+        for (const value of [row.copyId ? displayId(row.copyId) : '', date, row.recipient ?? '', row.file ?? '']) tr.append(el('td', '', value));
         return tr;
       }),
   );
   const empty = ledger.length === 0;
   $('ledgerEmpty').hidden = !empty;
   document.querySelector('.tablewrap').hidden = empty;
-  for (const id of ['exportCsv', 'exportJson', 'clearLedger']) $(id).hidden = empty;
+  for (const id of ['exportCsv', 'exportJson', 'clearLedger', 'lookup']) $(id).hidden = empty;
   const chain = await verifyChain(ledger);
   const cs = $('chainStatus');
   cs.className = chain.ok ? '' : 'chain-bad';
   cs.textContent = empty ? '' : chain.ok ? `Record chain intact (${chain.records}).` : `Record chain broken at entry ${chain.firstBad + 1}: ${chain.reason}.`;
+  if (highlight) body.querySelector('tr.hit')?.scrollIntoView({ block: 'nearest' });
 }
 
-$('exportCsv').addEventListener('click', () => download(toCsv(ledger), 'agentpoison-copies.csv', 'text/csv'));
-$('exportJson').addEventListener('click', () => download(toJson(ledger), 'agentpoison-copies.json', 'application/json'));
+async function renderStorage() {
+  const persisted = await isPersisted();
+  const where =
+    backend === 'localstorage'
+      ? 'Kept in this browser’s basic storage, which it can clear.'
+      : persisted
+        ? 'Kept in this browser, which has agreed not to clear it on its own.'
+        : 'Kept in this browser. Clearing browsing data removes it.';
+  $('storageStatus').textContent = where;
+
+  const mb = $('mirrorButton');
+  const ms = $('mirrorStatus');
+  mb.hidden = !canMirror();
+  if (mirror && mirrorState === 'granted') {
+    ms.textContent = `Backup file ${mirror.name} is rewritten after every copy.`;
+    mb.textContent = 'Stop updating it';
+  } else if (mirror) {
+    ms.textContent =
+      mirrorState === 'failed'
+        ? `Backup file ${mirror.name} could not be updated.`
+        : `Backup file ${mirror.name} needs your permission again before it can be updated.`;
+    mb.textContent = 'Reconnect backup file';
+  } else {
+    ms.textContent = '';
+    mb.textContent = 'Keep a backup file updated';
+  }
+
+  // The reminder counts copies made since the last backup of this same list.
+  const backedUp = meta.backedUpHead && ledger.some((r) => r.hash === meta.backedUpHead) ? meta.backedUp ?? 0 : 0;
+  const pending = ledger.length - backedUp;
+  const live = mirror && mirrorState === 'granted';
+  const banner = $('backupBanner');
+  banner.hidden = live || pending <= 0;
+  if (!banner.hidden) {
+    $('backupText').textContent =
+      `${pending === 1 ? 'One copy is' : `${pending} copies are`} not in a backup yet. ` +
+      'If this browser’s data is cleared, the list goes with it, and a copy ID found later cannot be matched to a recipient.';
+  }
+}
+
+async function saveBackup() {
+  download(toJson(ledger), `agentpoison-register-${today()}.json`, 'application/json');
+  meta = { ...meta, backedUp: ledger.length, backedUpAt: new Date().toISOString(), backedUpHead: chainHead(ledger) };
+  await saveMeta(meta, backend);
+  await renderStorage();
+}
+
+$('exportCsv').addEventListener('click', () => download(toCsv(ledger), `agentpoison-copies-${today()}.csv`, 'text/csv'));
+$('exportJson').addEventListener('click', saveBackup);
+$('backupNow').addEventListener('click', saveBackup);
+
+$('mirrorButton').addEventListener('click', async () => {
+  const ms = $('mirrorStatus');
+  try {
+    if (mirror && mirrorState === 'granted') {
+      await forgetMirror();
+      mirror = null;
+      mirrorState = 'none';
+    } else if (mirror) {
+      mirrorState = await mirrorPermission(mirror, true);
+      if (mirrorState === 'granted') await persistLedger();
+    } else {
+      mirror = await chooseMirror();
+      mirrorState = await mirrorPermission(mirror, true);
+      if (mirrorState === 'granted') await persistLedger();
+    }
+  } catch (err) {
+    if (err?.name !== 'AbortError') ms.textContent = 'The browser did not allow a backup file here.';
+    return;
+  }
+  await renderStorage();
+});
+
+$('restoreFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const out = $('registerMessage');
+  try {
+    const backup = fromJson(await file.text());
+    const { ledger: next, added } = await reconcile(ledger, backup);
+    if (added) {
+      ledger = next;
+      await persistLedger();
+      await renderLedger();
+    }
+    out.className = 'status ok';
+    out.textContent = added ? `Restored ${added} ${added === 1 ? 'entry' : 'entries'} from ${file.name}.` : `Nothing to restore: every entry in ${file.name} is already here.`;
+  } catch (err) {
+    out.className = 'status error';
+    out.textContent = err instanceof SyntaxError ? `${file.name} is not a register backup.` : err.message;
+  }
+});
 
 let clearArmed = false;
 $('clearLedger').addEventListener('click', async (e) => {
@@ -125,12 +234,36 @@ $('clearLedger').addEventListener('click', async (e) => {
     }, 4000);
     return;
   }
+  // The backup file is disconnected, not emptied: it keeps the old list.
+  await clearRegister();
+  await forgetMirror();
+  mirror = null;
+  mirrorState = 'none';
   ledger = [];
-  store.set('ledger2', ledger);
-  store.remove('ledger');
+  meta = {};
+  await saveMeta(meta, backend);
   clearArmed = false;
   e.target.textContent = 'Clear list';
   await renderLedger();
+  await renderStorage();
+});
+
+$('lookup').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const parsed = parseTypedId($('lookupId').value);
+  if (!parsed.id) {
+    traceStatus.className = 'status error';
+    traceStatus.textContent = parsed.reason;
+    return;
+  }
+  const rows = findCopy(ledger, parsed.id);
+  const row = rows[rows.length - 1];
+  traceStatus.className = row ? 'status ok' : 'status error';
+  traceStatus.textContent = row
+    ? `Copy ${displayId(parsed.id)}: sent to ${row.recipient ?? 'an unrecorded recipient'} on ${new Date(row.time).toLocaleDateString('en-CA')} (${row.file}).`
+    : `Copy ${displayId(parsed.id)} is not in this browser’s list.`;
+  $('traceReport').replaceChildren();
+  await renderLedger(row ? parsed.id : undefined);
 });
 
 // ---- protecting files -----------------------------------------------------------
@@ -170,8 +303,8 @@ async function thumbnail(bytes, width = 360) {
 
 function stamp(previewUrl, result, to) {
   $('preview').src = previewUrl;
-  $('preview').alt = `First page of the protected copy, copy ID ${result.copyId}`;
-  $('stampId').textContent = `Copy ${result.copyId}`;
+  $('preview').alt = `First page of the protected copy, copy ID ${displayId(result.copyId)}`;
+  $('stampId').textContent = `Copy ${displayId(result.copyId)}`;
   $('stampTo').textContent = to ? `for ${to}` : '';
   setSheet('done');
   void sheet.offsetWidth; // restart the stamp animation for each new file
@@ -185,18 +318,36 @@ function link(text, url, name, cls = 'button quiet') {
   return a;
 }
 
-function addResult(result, before, after) {
+/** A Share button where the system share sheet takes files (mostly phones, Safari, Windows). */
+function shareButton(bytes, name) {
+  try {
+    const file = new File([bytes], name, { type: 'application/pdf' });
+    if (!navigator.canShare?.({ files: [file] })) return null;
+    const b = el('button', 'button quiet', 'Share');
+    b.type = 'button';
+    b.addEventListener('click', () => navigator.share({ files: [file], title: name }).catch(() => {}));
+    return b;
+  } catch {
+    return null;
+  }
+}
+
+function addResult(result, before, after, to) {
   const rep = result.report;
   const li = el('li', `result ${rep.overall}`);
   const top = el('div', 'result-top');
   const text = el('div');
   text.append(
     el('span', 'result-name', result.name),
-    el('span', 'result-meta', `${result.pages} page${result.pages === 1 ? '' : 's'} · copy ${result.copyId}`),
+    el('span', 'result-meta', `${result.pages} page${result.pages === 1 ? '' : 's'} · copy ${displayId(result.copyId)}${to ? ` · for ${to}` : ''}`),
     el('span', `result-state ${rep.overall}`, OVERALL_LABEL[rep.overall]),
   );
   const actions = el('div', 'result-actions');
-  actions.append(link('Download', blobUrl(result.bytes, 'application/pdf'), result.name, 'button'));
+  if (result.bytes.length) {
+    actions.append(link('Download', blobUrl(result.bytes, 'application/pdf'), result.name, 'button'));
+    const share = shareButton(result.bytes, result.name);
+    if (share) actions.append(share);
+  }
   top.append(text, actions);
   li.append(top);
 
@@ -252,6 +403,8 @@ function askAboutSignature(name, detail) {
   });
 }
 
+let asked = false;
+
 async function handle(files) {
   if (busy) return;
   const list = Array.from(files);
@@ -259,128 +412,194 @@ async function handle(files) {
 
   // Read the form once, so edits made while files are processing cannot
   // change what gets written or logged for this batch.
-  const job = {
-    ...SETTINGS,
-    firm: firm.value.trim(),
-    recipient: recipient.value.trim(),
-    appVersion: APP_VERSION,
-  };
+  const recipients = splitRecipients(recipient.value);
+  const job = { ...SETTINGS, firm: firm.value.trim(), appVersion: APP_VERSION };
+
+  // The first time, ask the browser to keep the register (a click got us here).
+  if (!asked) {
+    asked = true;
+    askToPersist().then(renderStorage);
+  }
 
   busy = true;
   say('');
   const failed = [];
-  let made = 0;
+  const made = [];
   let review = 0;
+  const total = list.length * recipients.length;
+  let n = 0;
 
-  for (const [index, file] of list.entries()) {
+  for (const file of list) {
     const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
     if (!isPdf) {
       failed.push(/\.(docx?|rtf|odt)$/i.test(file.name) ? `${file.name} is a Word file. Save it as a PDF first.` : `${file.name} isn't a PDF.`);
       continue;
     }
-    const batch = list.length > 1 ? ` (file ${index + 1} of ${list.length})` : '';
-    try {
-      working(file.name, 0, `Reading${batch}`);
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      const run = (extra = {}) =>
-        protect(bytes, {
-          ...job,
-          ...extra,
-          fileName: file.name,
-          onProgress: (done, total) => working(file.name, done / total, `Page ${done} of ${total}${batch}`),
-          onStage: (s) => working(file.name, 1, `${s}${batch}`),
-        });
-      let result;
+    let bytes;
+    let acknowledged = false;
+    let before = null;
+    for (const to of recipients) {
+      n++;
+      const batch = total > 1 ? ` (${n} of ${total})` : '';
+      const label = to && recipients.length > 1 ? `${file.name}, for ${to}` : file.name;
       try {
-        result = await run();
-      } catch (err) {
-        if (!(err instanceof ProtectError && err.code === 'signed')) throw err;
-        setSheet('empty');
-        if (!(await askAboutSignature(file.name, err.detail))) {
-          failed.push(`${file.name} was left unprotected because it is signed.`);
+        working(label, 0, `Reading${batch}`);
+        bytes ??= new Uint8Array(await file.arrayBuffer());
+        const run = () =>
+          protect(bytes, {
+            ...job,
+            recipient: to,
+            acknowledgeSignature: acknowledged,
+            fileName: file.name,
+            onProgress: (done, all) => working(label, done / all, `Page ${done} of ${all}${batch}`),
+            onStage: (s) => working(label, 1, `${s}${batch}`),
+          });
+        let result;
+        try {
+          result = await run();
+        } catch (err) {
+          if (!(err instanceof ProtectError && err.code === 'signed') || acknowledged) throw err;
+          setSheet('empty');
+          if (!(await askAboutSignature(file.name, err.detail))) {
+            failed.push(`${file.name} was left unprotected because it is signed.`);
+            break;
+          }
+          acknowledged = true;
+          result = await run();
+        }
+        if (recipients.length > 1) result.name = nameFor(result.name, to);
+
+        if (result.report.overall === 'failed') {
+          // Keep the report, offer no download.
+          addResult({ ...result, bytes: new Uint8Array() }, '', '', to);
+          failed.push(`${label}: a check failed, so no copy was saved. See its report.`);
           continue;
         }
-        result = await run({ acknowledgeSignature: true });
+        before ??= await thumbnail(bytes);
+        const after = await thumbnail(result.bytes);
+        if (total === 1) download(result.bytes, result.name, 'application/pdf');
+        addResult(result, before, after, to);
+        stamp(after, result, to);
+        if (result.report.overall === 'review') review++;
+        ledger = await appendRecord(ledger, {
+          copyId: result.copyId,
+          mode: job.mode,
+          sender: job.firm || null,
+          recipient: to || null,
+          file: file.name,
+          output: result.name,
+          pages: result.pages,
+          inputSha256: result.report.input.sha256,
+          outputSha256: result.report.output.sha256,
+        });
+        if (!(await persistLedger())) failed.push('This browser refused to save the list of copies. Save a backup now.');
+        await renderLedger();
+        made.push({ name: result.name, bytes: result.bytes });
+      } catch (err) {
+        failed.push(`${label}: ${err instanceof ProtectError || err?.code ? err.message : 'Something went wrong while protecting it.'}`);
+        if (!(err instanceof ProtectError)) console.error(err);
       }
-
-      if (result.report.overall === 'failed') {
-        // Keep the report, offer no download.
-        addResult({ ...result, bytes: new Uint8Array() }, '', '');
-        results.firstChild.querySelector('.result-actions a.button')?.remove();
-        failed.push(`${file.name}: a check failed, so no copy was saved. See its report.`);
-        continue;
-      }
-      const [before, after] = await Promise.all([thumbnail(bytes), thumbnail(result.bytes)]);
-      download(result.bytes, result.name, 'application/pdf');
-      addResult(result, before, after);
-      stamp(after, result, job.recipient);
-      if (result.report.overall === 'review') review++;
-      ledger = await appendRecord(ledger, {
-        copyId: result.copyId,
-        mode: job.mode,
-        sender: job.firm || null,
-        recipient: job.recipient || null,
-        file: file.name,
-        output: result.name,
-        pages: result.pages,
-        inputSha256: result.report.input.sha256,
-        outputSha256: result.report.output.sha256,
-      });
-      store.set('ledger2', ledger);
-      await renderLedger();
-      made++;
-    } catch (err) {
-      failed.push(`${file.name}: ${err instanceof ProtectError || err?.code ? err.message : 'Something went wrong while protecting it.'}`);
-      if (!(err instanceof ProtectError)) console.error(err);
     }
   }
 
+  // Several copies download as one ZIP file instead of a prompt for each.
+  if (total > 1 && made.length) download(zip(made), `protected-copies-${today()}.zip`, 'application/zip');
+
   busy = false;
   fileInput.value = '';
-  if (!made && sheet.dataset.state === 'working') setSheet('empty');
+  folderInput.value = '';
+  if (!made.length && sheet.dataset.state === 'working') setSheet('empty');
+  const where = total > 1 && made.length > 1 ? `${made.length} copies saved to your downloads in one ZIP file.` : 'Saved to your downloads.';
   if (failed.length) say(failed.join(' '), 'error');
-  else if (review) say(`Saved to your downloads. ${review === 1 ? 'One copy has' : `${review} copies have`} points to review below.`, 'ok');
-  else say(made === 1 ? 'Saved to your downloads.' : `${made} copies saved to your downloads.`, 'ok');
+  else if (review) say(`${where} ${review === 1 ? 'One copy has' : `${review} copies have`} points to review below.`, 'ok');
+  else say(where, 'ok');
 }
 
 fileInput.addEventListener('change', () => handle(fileInput.files));
+folderInput.addEventListener('change', () => handle(Array.from(folderInput.files).filter((f) => /\.pdf$/i.test(f.name))));
+
+/** Files from a drop, including the PDFs inside dropped folders (and their sub-folders). */
+async function droppedFiles(dt) {
+  const entries = Array.from(dt.items ?? [])
+    .map((i) => (i.kind === 'file' ? i.webkitGetAsEntry?.() : null))
+    .filter(Boolean);
+  if (!entries.some((e) => e.isDirectory)) return Array.from(dt.files ?? []);
+  const out = [];
+  const walk = async (entry, depth) => {
+    if (entry.isFile) {
+      if (/\.pdf$/i.test(entry.name)) out.push(await new Promise((ok, no) => entry.file(ok, no)));
+    } else if (entry.isDirectory && depth < 8) {
+      const reader = entry.createReader();
+      for (;;) {
+        const batch = await new Promise((ok, no) => reader.readEntries(ok, no));
+        if (!batch.length) break;
+        for (const e of batch) await walk(e, depth + 1);
+      }
+    }
+  };
+  for (const e of entries) await walk(e, 0);
+  return out;
+}
 
 // ---- tracing ----------------------------------------------------------------
 const traceDrop = $('traceDrop');
 const traceInput = $('traceFile');
 const traceStatus = $('traceStatus');
 
+function howText(found) {
+  const d = found.detail ?? {};
+  if (found.how === 'watermark') {
+    return d.method === 'ledger'
+      ? ` Read from the hidden pattern and matched to your list; chance of a false match ${fmtBound(d.falseMatchBound)}.`
+      : ` Read from the hidden pattern, without your list (chance of a false reading ${fmtBound(d.falseMatchBound)}).`;
+  }
+  if (found.how === 'metadata') return ' Read from the file’s metadata.';
+  return d.checked === false ? ' Read from the notice text (made before copy IDs had a check character).' : ' Read from the notice text; its check character matches.';
+}
+
 async function trace(file) {
   if (!file || busy) return;
   busy = true;
   traceStatus.className = 'status';
   traceStatus.textContent = `Looking for a copy ID in ${file.name}...`;
+  const reportBox = $('traceReport');
+  reportBox.replaceChildren();
   try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
     const knownIds = [...new Set(ledger.map((r) => r.copyId).filter(Boolean))];
     const found = await traceFile(file, { knownIds });
+    const rows = found.id ? findCopy(ledger, found.id) : [];
+    const row = rows[rows.length - 1];
     if (!found.id) {
       traceStatus.className = 'status error';
-      traceStatus.textContent = 'No copy ID found. Try a sharper picture showing a few inches of the page, held straight.';
+      traceStatus.textContent = found.garbled
+        ? `A copy ID was found in the text (“${found.garbled}”), but its check character does not match, so part of it was changed or misread. Try the screenshot of a page instead.`
+        : 'No copy ID found. Try a sharper picture showing a few inches of the page, held straight.';
     } else {
-      const rows = findCopy(ledger, found.id);
-      const row = rows[rows.length - 1];
-      const how =
-        found.how === 'watermark'
-          ? found.detail?.method === 'ledger'
-            ? ` Read from the hidden pattern and matched to your list with ${found.detail.distance} unclear bit(s); chance of a false match below ${found.detail.falseMatchBound.toExponential(1)}.`
-            : ' Read from the hidden pattern.'
-          : found.how === 'metadata'
-            ? ' Read from the file’s metadata.'
-            : ' Read from the notice text.';
       traceStatus.className = 'status ok';
       traceStatus.textContent =
         (row
-          ? `Copy ${found.id}: sent to ${row.recipient ?? 'an unrecorded recipient'} on ${new Date(row.time).toLocaleDateString('en-CA')} (${row.file}).`
-          : `Possible copy ${found.id}. It isn't in this browser's list: it was made on another computer, the list was cleared, or this is a false reading${found.detail?.falseMatchBound ? ` (chance at most ${(found.detail.falseMatchBound * 100).toFixed(1)}%)` : ''}.`) +
-        how +
+          ? `Copy ${displayId(found.id)}: sent to ${row.recipient ?? 'an unrecorded recipient'} on ${new Date(row.time).toLocaleDateString('en-CA')} (${row.file}).`
+          : `Possible copy ${displayId(found.id)}. It isn't in this browser's list: it was made on another computer, the list was cleared, or this is a false reading.`) +
+        howText(found) +
         ' This shows which copy the file came from, not who shared it or where.';
       await renderLedger(row ? found.id : undefined);
     }
+    const report = buildTraceReport({
+      examined: { name: file.name, size: bytes.length, type: file.type || 'unknown', sha256: await sha256Hex(bytes) },
+      found,
+      record: row ?? null,
+      matchingRecords: rows.length,
+      chain: await verifyChain(ledger),
+      chainHead: chainHead(ledger),
+      registerSize: ledger.length,
+      appVersion: APP_VERSION,
+    });
+    const base = `trace-${found.id ? displayId(found.id) : 'none'}-${today()}`;
+    reportBox.append(
+      link('Tracing report (HTML)', blobUrl(traceReportHtml(report), 'text/html'), `${base}.html`, 'textbutton'),
+      link('Tracing report (JSON)', blobUrl(JSON.stringify(report, null, 1), 'application/json'), `${base}.json`, 'textbutton'),
+    );
   } catch (err) {
     traceStatus.className = 'status error';
     traceStatus.textContent = err.message;
@@ -412,15 +631,33 @@ window.addEventListener('dragleave', () => {
   dragDepth = Math.max(0, dragDepth - 1);
   if (dragDepth === 0) clearDrag();
 });
-window.addEventListener('drop', (e) => {
+window.addEventListener('drop', async (e) => {
   e.preventDefault();
   dragDepth = 0;
   const z = zone(e);
   clearDrag();
-  const files = e.dataTransfer?.files;
-  if (!files?.length) return;
-  if (z === 'trace') trace(files[0]);
+  if (!e.dataTransfer?.files?.length) return;
+  if (z === 'trace') return trace(e.dataTransfer.files[0]);
+  // Entries must be taken from the drop before the first await.
+  const files = await droppedFiles(e.dataTransfer);
+  if (!files.length) say('No PDFs found in what was dropped.', 'error');
   else handle(files);
 });
+
+// ---- installed app ----------------------------------------------------------
+// Opening a PDF with the installed app (Chrome and Edge "Open with") hands it here.
+if ('launchQueue' in window) {
+  window.launchQueue.setConsumer(async (params) => {
+    if (!params.files?.length) return;
+    const files = await Promise.all(params.files.map((h) => h.getFile()));
+    handle(files);
+  });
+}
+
+// The service worker keeps a copy of this app so it opens without a network.
+// It caches the app's own files only; documents never pass through it.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
 
 loadLedger();

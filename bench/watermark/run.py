@@ -6,7 +6,13 @@ Renders fixture pages, embeds copy IDs with the same JavaScript the app uses
 (libjpeg for JPEG), and reads them back. Also runs the reader on unmarked
 pages, under the same degradations, to measure false positives.
 
-    python3 bench/watermark/run.py [--quick] [--fp-pages N]
+    python3 bench/watermark/run.py [--quick] [--fp-pages N] [--marks v1,v2,v3,vector,vector-pairs,...]
+
+Marks: v1, v2, v3 are image marks (v1, v2 in the 3.5 x 2 inch "pairs" layout,
+v3 in the 2 x 1.75 inch "cells" layout). Vector marks are what the app
+writes: "vector" is the app's mark (pairs layout), "vector-cells" the cells
+layout tested for 0.4, "vector-cells-l2" the cells layout with twice the
+brightness change. Neither cells variant is shipped.
 
 Writes bench/results/watermark.json.
 """
@@ -32,6 +38,11 @@ FIX = ROOT / "bench" / "fixtures" / "pdf"
 OUT = ROOT / "bench" / "results"
 CLI = ROOT / "bench" / "watermark" / "wm-cli.mjs"
 DPI = 200  # the app's default ("Sharp")
+VECTOR_MARKS = {  # name: overlay options
+    "vector": {"layout": "pairs"},  # what the app writes (0.3 and 0.4)
+    "vector-cells": {"layout": "cells"},  # tested for 0.4, not shipped
+    "vector-cells-l2": {"layout": "cells", "tint": {"r": 2, "g": 2, "b": 3}},  # the same at twice the tint
+}
 RNG = random.Random(4242)
 
 PAGES = [  # (fixture, page index): a sparse, a dense, a coloured, a tabular, a scanned page
@@ -183,7 +194,12 @@ def main():
     ap.add_argument("--quick", action="store_true", help="fewer pages and attacks")
     ap.add_argument("--fp-pages", type=int, default=0, help="extra unmarked page renders for false positives (all fixture pages are always used)")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    ap.add_argument("--marks", default="v1,v2,v3,vector,vector-cells,vector-cells-l2", help="comma-separated marks to test")
+    ap.add_argument("--out", default="watermark.json")
     args = ap.parse_args()
+    marks = args.marks.split(",")
+    image_versions = [int(m[1:]) for m in marks if m in ("v1", "v2", "v3")]
+    vector_marks = [m for m in marks if m in VECTOR_MARKS]
 
     pages = PAGES[:3] if args.quick else PAGES
     attacks = dict(list(ATTACKS.items())[:8]) if args.quick else ATTACKS
@@ -197,7 +213,7 @@ def main():
         name = f"{fx[:-4]}-p{idx + 1}"
         originals[name] = img
         meta = write_raw(img, tmp / f"{name}.rgba")
-        for version in (1, 2):
+        for version in image_versions:
             cid = secrets.token_hex(5).upper()
             ids[(name, version)] = cid
             embed_jobs.append({"key": f"{name}|v{version}", "op": "embed", **meta, "out": str(tmp / f"{name}.v{version}.rgba"),
@@ -214,21 +230,23 @@ def main():
 
     # vector copy ID over the original page (the "keep text" path), rendered by PDFium
     over_jobs = []
-    for fx, idx in pages:
-        name = f"{fx[:-4]}-p{idx + 1}"
-        cid = secrets.token_hex(5).upper()
-        ids[(name, "vector")] = cid
-        over_jobs.append({"key": name, "op": "overlayPdf", "in": str(FIX / fx), "out": str(tmp / f"{name}.vector.pdf"), "id": cid})
+    for vm in vector_marks:
+        for fx, idx in pages:
+            name = f"{fx[:-4]}-p{idx + 1}"
+            cid = secrets.token_hex(5).upper()
+            ids[(name, vm)] = cid
+            over_jobs.append({"key": f"{name}|{vm}", "op": "overlayPdf", "in": str(FIX / fx), "out": str(tmp / f"{name}.{vm}.pdf"), "id": cid, **VECTOR_MARKS[vm]})
     run_cli(over_jobs, args.workers)
-    for fx, idx in pages:
-        name = f"{fx[:-4]}-p{idx + 1}"
-        marked[(name, "vector")] = render(tmp / f"{name}.vector.pdf", idx, DPI)
-        visibility[f"{name}|vector"] = ciede2000_stats(originals[name], marked[(name, "vector")])
+    for vm in vector_marks:
+        for fx, idx in pages:
+            name = f"{fx[:-4]}-p{idx + 1}"
+            marked[(name, vm)] = render(tmp / f"{name}.{vm}.pdf", idx, DPI)
+            visibility[f"{name}|{vm}"] = ciede2000_stats(originals[name], marked[(name, vm)])
 
     # 2. attacks on marked and unmarked pages
     detect_jobs = []
     for (name, version), img in marked.items():
-        tag = version if version == "vector" else f"v{version}"
+        tag = version if isinstance(version, str) else f"v{version}"
         for an, fn in attacks.items():
             att = fn(img)
             meta = write_raw(att, tmp / f"{name}.{tag}.{an}.rgba")
@@ -275,7 +293,7 @@ def main():
         for i in range(len(doc)):
             img = render(FIX / fx, i, DPI)
             meta = write_raw(img, tmp / f"kg.{fx}.{i}.rgba")
-            run_cli([{"key": "e", "op": "embed", **meta, "out": meta["in"], "id": cid, "pxPerPt": DPI / 72, "version": 2}], 1)
+            run_cli([{"key": "e", "op": "embed", **meta, "out": meta["in"], "id": cid, "pxPerPt": DPI / 72, "version": 3}], 1)
             m = Image.frombytes("RGBA", (meta["w"], meta["h"]), pathlib.Path(meta["in"]).read_bytes()).convert("RGB")
             m = m.resize((round(m.width * 108 / DPI), round(m.height * 108 / DPI)), Image.LANCZOS)
             pages_meta.append(write_raw(m, tmp / f"kg.{fx}.{i}.small.rgba"))
@@ -289,14 +307,15 @@ def main():
     for (name, version), cid in ids.items():
         if name == "known":
             continue
-        version = version if version == "vector" else f"v{version}"
+        version = version if isinstance(version, str) else f"v{version}"
         for an in attacks:
             for mode in ("blind", "ledger"):
                 r = res[f"{mode}|{name}|{version}|{an}"]
                 outcome = "read" if r.get("id") == cid else ("WRONG" if r.get("id") else "not read")
                 robustness.setdefault(f"{version}|{mode}", {}).setdefault(an, {})[name] = {
                     "outcome": outcome, "snr": round(r.get("snr", 0), 2) if r.get("id") else None,
-                    "feature": r.get("feature"), "distance": r.get("distance"), "ms": r["ms"]}
+                    "feature": r.get("feature"), "distance": r.get("distance"), "layout": r.get("layout"),
+                    "bound": r.get("bound"), "ms": r["ms"]}
     fp = {"trials": 0, "blind_false": 0, "ledger_false": 0, "details": []}
     fp_snr = []
     for k, r in res.items():
@@ -325,7 +344,8 @@ def main():
         "ledger_size": len(ledger_noise) + 1,
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "watermark.json").write_text(json.dumps(out, indent=1) + "\n")
+    out["marks"] = marks
+    (OUT / args.out).write_text(json.dumps(out, indent=1) + "\n")
 
     for key, table in robustness.items():
         print(f"\n== {key}")

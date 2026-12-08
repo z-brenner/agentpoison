@@ -21,7 +21,7 @@
 // extractors pick it up; it puts no ink on the page.
 
 import { PDFName, PDFNumber, StandardFonts, PDFArray } from '@cantoo/pdf-lib';
-import { CELL_PT, TILE_PAIRS, TILE_ROWS, BIT_AT, idToBits } from '../watermark-core.js';
+import { CELL_PT, tilePattern } from '../watermark-core.js';
 import { printable, wrap } from './text.js';
 
 // Levels removed from white paper, per channel. Whole levels round cleanly in
@@ -30,22 +30,27 @@ import { printable, wrap } from './text.js';
 // after the benchmark: the colour signal had been a third weaker than the
 // image watermark's, with visibility to spare (docs/benchmark-results.md).
 export const VECTOR_TINT = { r: 1, g: 1, b: 3 };
+// 'pairs' (3.5 x 2 in tile). The shorter 'cells' tile (2 x 1.75 in) is read
+// but not written: at this tint it failed the app's own blind read-back on
+// some pages, and at twice the tint it was still weaker than 'pairs' on a
+// half-size screenshot (docs/error-rates.md).
+export const DEFAULT_LAYOUT = 'pairs';
 const INSET = 0.08; // fraction of the cell left untinted on each side
 const CHAMFER = 0.6; // points cut from each cell corner (see above)
 
 const n = (x) => (Math.round(x * 1000) / 1000).toString();
 
-/** Tinted cells for one page, as rectangles in the page's visual space (points from top left). */
-export function tintedCells(copyId, width, height) {
-  const bits = idToBits(copyId);
+/**
+ * Tinted cells for one page, as rectangles in the page's visual space (points
+ * from top left). layout: 'cells' (version 0.4 default) or 'pairs' (earlier
+ * copies); see watermark-core.js.
+ */
+export function tintedCells(copyId, width, height, layout = DEFAULT_LAYOUT) {
+  const { tinted, cols, rows } = tilePattern(copyId, layout);
   const cells = [];
-  const tileCols = TILE_PAIRS * 2;
   for (let row = 0; row * CELL_PT < height; row++) {
     for (let col = 0; col * CELL_PT < width; col++) {
-      const pair = Math.floor((col % tileCols) / 2);
-      const bit = bits[BIT_AT[(row % TILE_ROWS) * TILE_PAIRS + pair]];
-      const left = col % 2 === 0;
-      if (bit ? !left : left) continue; // bit 1: left cell tinted
+      if (!tinted[(row % rows) * cols + (col % cols)]) continue;
       const x = col * CELL_PT + INSET * CELL_PT;
       const y = row * CELL_PT + INSET * CELL_PT;
       const s = CELL_PT * (1 - 2 * INSET);
@@ -95,10 +100,10 @@ function visualMatrix(box, rotation) {
  * and with many small objects the glyphs crossing their edges come out a
  * fraction of a pixel off (measured: 37 dB against 47 dB for one path).
  */
-function pageCells(copyId, visW, visH) {
+function pageCells(copyId, visW, visH, layout, tint) {
   const c = (lv) => n(1 - lv / 255);
-  const ops = [`${c(VECTOR_TINT.r)} ${c(VECTOR_TINT.g)} ${c(VECTOR_TINT.b)} rg`];
-  for (const [x, y, w, h] of tintedCells(copyId, visW, visH)) {
+  const ops = [`${c(tint.r)} ${c(tint.g)} ${c(tint.b)} rg`];
+  for (const [x, y, w, h] of tintedCells(copyId, visW, visH, layout)) {
     const k = Math.min(CHAMFER, w / 4, h / 4);
     ops.push(
       `${n(x + k)} ${n(y)} m ${n(x + w - k)} ${n(y)} l ${n(x + w)} ${n(y + k)} l ${n(x + w)} ${n(y + h - k)} l ` +
@@ -121,9 +126,11 @@ function pageBox(page) {
  * @param {string} o.notice       full notice, for the first and last page
  * @param {string} o.shortNotice  for the pages between
  * @param {boolean} [o.mark]      draw the copy ID pattern (default true)
+ * @param {'cells'|'pairs'} [o.layout]
+ * @param {{r:number,g:number,b:number}} [o.tint]  levels below white
  * @returns {Promise<{noticeLines: string[][]}>} the notice text placed on each page
  */
-export async function addOverlay(doc, { copyId, notice, shortNotice, mark = true }) {
+export async function addOverlay(doc, { copyId, notice, shortNotice, mark = true, layout = DEFAULT_LAYOUT, tint = VECTOR_TINT }) {
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const gs = doc.context.register(doc.context.obj({ Type: 'ExtGState', BM: 'Multiply', ca: 1, CA: 1 }));
   // The cells of a page, as a form shared by every page of the same size, so
@@ -133,7 +140,7 @@ export async function addOverlay(doc, { copyId, notice, shortNotice, mark = true
     const key = `${n(visW)}x${n(visH)}`;
     if (!forms.has(key)) {
       forms.set(key, doc.context.register(
-        doc.context.flateStream(pageCells(copyId, visW, visH), { Type: 'XObject', Subtype: 'Form', BBox: [0, 0, visW, visH] }),
+        doc.context.flateStream(pageCells(copyId, visW, visH, layout, tint), { Type: 'XObject', Subtype: 'Form', BBox: [0, 0, visW, visH] }),
       ));
     }
     return forms.get(key);

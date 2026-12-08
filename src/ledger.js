@@ -117,8 +117,34 @@ export async function migrateLegacy(rows) {
 /** Looks a copy ID up. */
 export const findCopy = (ledger, copyId) => ledger.filter((r) => r.copyId === copyId);
 
+/** Hash of the last record: one value that commits to the whole register. */
+export const chainHead = (ledger) => (ledger.length ? ledger[ledger.length - 1].hash : GENESIS);
+
 export function toJson(ledger) {
-  return JSON.stringify({ format: 'agentpoison-ledger', version: 1, exported: new Date().toISOString(), records: ledger }, null, 1);
+  return JSON.stringify(
+    { format: 'agentpoison-ledger', version: 1, exported: new Date().toISOString(), count: ledger.length, chainHead: chainHead(ledger), records: ledger },
+    null,
+    1,
+  );
+}
+
+/**
+ * Restoring a backup. The backup is accepted when its chain is intact and
+ * this browser's register is empty or is an earlier state of the same chain
+ * (every local record appears, unchanged, at the start of the backup).
+ * @returns {Promise<{ledger:object[], added:number}>}
+ */
+export async function reconcile(local, backup) {
+  const check = await verifyChain(backup);
+  if (!check.ok) throw new Error(`The backup's record chain is broken at entry ${check.firstBad + 1}: ${check.reason}.`);
+  if (local.length > backup.length) {
+    const isPrefix = backup.every((r, i) => r.hash === local[i].hash);
+    if (isPrefix) return { ledger: local, added: 0 };
+    throw new Error('This backup and the list in this browser have different entries. Keep both files; neither was changed.');
+  }
+  const isPrefix = local.every((r, i) => r.hash === backup[i].hash);
+  if (!isPrefix) throw new Error('This backup and the list in this browser have different entries. Keep both files; neither was changed.');
+  return { ledger: backup, added: backup.length - local.length };
 }
 
 const CSV_COLUMNS = ['seq', 'time', 'copyId', 'mode', 'sender', 'recipient', 'file', 'output', 'pages', 'inputSha256', 'outputSha256', 'certificates', 'migrated', 'hash', 'prev'];

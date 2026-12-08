@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -25,7 +25,7 @@ const PDFJS = resolve(new URL('../../node_modules/pdfjs-dist/', import.meta.url)
 const FIX = resolve(new URL('../../bench/fixtures/pdf/', import.meta.url).pathname);
 const ready = chromium && existsSync(join(DIST, 'index.html'));
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.wasm': 'application/wasm', '.bcmap': 'application/octet-stream', '.pfb': 'application/octet-stream', '.ttf': 'font/ttf', '.icc': 'application/octet-stream' };
+const TYPES = { '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.json': 'application/json', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.wasm': 'application/wasm', '.bcmap': 'application/octet-stream', '.pfb': 'application/octet-stream', '.ttf': 'font/ttf', '.icc': 'application/octet-stream' };
 
 function serve() {
   const server = createServer((req, res) => {
@@ -123,8 +123,7 @@ test('just drop a file: the protected copy downloads, with every check run and p
   assert.match(state, /All checks passed/);
   const t = text(out).replace(/\s+/g, ' ');
   assert.match(t, /INTERROGATORY/i);
-  assert.match(t, /Copy [0-9A-F]{10}/);
-  assert.match(t, /The sender, the author of this document/);
+  assert.match(t, /Confidentiality notice: copy [0-9A-F]{10}-[0-9A-F] of this document was issued by its author to its recipient/);
   execFileSync('qpdf', ['--check', out], { stdio: 'ignore' });
   // The extended checks ran: the copy was compared with the original page by page.
   const checks = await page.$$eval('#results li.result .checks > ul > li', (els) => els.map((e) => e.className + ':' + e.querySelector('.check-label').textContent));
@@ -139,8 +138,8 @@ test('the optional names go into the notice', { skip: !ready }, async () => {
   const page = await newPage();
   const { out } = await protectFile(page, 'letter.pdf');
   const t = text(out).replace(/\s+/g, ' ');
-  assert.match(t, /Example LLP, the author of this document/);
-  assert.match(t, /issued to Opposing Counsel/);
+  assert.match(t, /issued by Example LLP to Opposing Counsel/);
+  assert.match(t, /not authorized by Example LLP/);
   assert.match(await page.textContent('#ledger'), /Opposing Counsel/);
   await page.context().close();
 });
@@ -164,7 +163,7 @@ test('a signed PDF asks before protecting; tracing a screenshot finds the copy',
   const d = await download;
   const out = join(tmp, 'signed-copy.pdf');
   await d.saveAs(out);
-  const id = text(out).match(/Copy\s+([0-9A-F]{10})/)[1];
+  const id = text(out).match(/copy\s+([0-9A-F]{10})-/i)[1];
 
   // Screenshot-like picture of page 1 (PDFium render at 96 dpi), then trace it.
   const png = join(tmp, 'shot.png');
@@ -174,6 +173,94 @@ test('a signed PDF asks before protecting; tracing a screenshot finds the copy',
   const traced = await page.textContent('#traceStatus');
   assert.match(traced, new RegExp(`Copy ${id}`));
   assert.match(traced, /hidden pattern/);
+  await page.context().close();
+});
+
+test('several recipients: one copy each, with its own copy ID, downloaded as one ZIP file', { skip: !ready }, async () => {
+  const page = await newPage();
+  await page.fill('#recipient', 'Alpha LLP; Beta & Co');
+  const download = page.waitForEvent('download', { timeout: 300_000 });
+  await page.setInputFiles('#file', join(FIX, 'letter.pdf'));
+  const d = await download;
+  assert.match(d.suggestedFilename(), /^protected-copies-\d{4}-\d{2}-\d{2}\.zip$/);
+  const dir = mkdtempSync(join(tmp, 'zip-'));
+  const z = join(dir, 'batch.zip');
+  await d.saveAs(z);
+  execFileSync('unzip', ['-q', z, '-d', dir]);
+  const names = readdirSync(dir).filter((n) => n.endsWith('.pdf')).sort();
+  assert.equal(names.length, 2, names.join(', '));
+  assert.match(names[0], /\(Alpha LLP\)\.protected\.pdf$/);
+  assert.match(names[1], /\(Beta & Co\)\.protected\.pdf$/);
+  const ids = names.map((n) => {
+    const t = text(join(dir, n)).replace(/\s+/g, ' ');
+    assert.match(t, new RegExp(`issued by Example LLP to ${n.includes('Alpha') ? 'Alpha LLP' : 'Beta & Co'}`));
+    return t.match(/copy ([0-9A-F]{10})-/)[1];
+  });
+  assert.notEqual(ids[0], ids[1]);
+  await page.waitForFunction(() => /2 copies saved/.test(document.querySelector('#status').textContent), null, { timeout: 60_000 });
+  assert.equal(await page.$$eval('#ledger tbody tr', (r) => r.length), 2);
+  await page.context().close();
+});
+
+test('the list survives a reload, reminds about backups, restores from one, and looks up a typed ID', { skip: !ready }, async () => {
+  const page = await newPage({ names: false });
+  const { out } = await protectFile(page, 'interrogatories.pdf');
+  const id = text(out).match(/copy\s+([0-9A-F]{10}-[0-9A-F])/i)[1];
+  assert.equal(await page.isVisible('#backupBanner'), true);
+  assert.match(await page.textContent('#backupText'), /One copy is not in a backup yet/);
+
+  await page.reload();
+  await page.waitForSelector('#ledger tbody tr');
+  assert.equal(await page.$$eval('#ledger tbody tr', (r) => r.length), 1);
+  assert.equal(await page.isVisible('#backupBanner'), true, 'reminder still shown after reload');
+
+  const saved = page.waitForEvent('download');
+  await page.click('#backupNow');
+  const backup = join(tmp, 'register-backup.json');
+  await (await saved).saveAs(backup);
+  assert.equal(JSON.parse(readFileSync(backup, 'utf8')).count, 1);
+  await page.waitForSelector('#backupBanner', { state: 'hidden' });
+
+  // typed lookup, with a mistyped check character and with O for 0
+  await page.fill('#lookupId', id.replace(/0/g, 'O'));
+  await page.click('#lookup button');
+  assert.match(await page.textContent('#traceStatus'), /sent to an unrecorded recipient/);
+  const wrong = id.slice(0, -1) + (id.endsWith('0') ? '1' : '0');
+  await page.fill('#lookupId', wrong);
+  await page.click('#lookup button');
+  assert.match(await page.textContent('#traceStatus'), /does not match/);
+
+  await page.click('#clearLedger');
+  await page.click('#clearLedger');
+  await page.waitForSelector('#ledgerEmpty:not([hidden])');
+  await page.setInputFiles('#restoreFile', backup);
+  await page.waitForFunction(() => /Restored 1 entry/.test(document.querySelector('#registerMessage').textContent));
+  assert.equal(await page.$$eval('#ledger tbody tr', (r) => r.length), 1);
+  assert.match(await page.textContent('#chainStatus'), /Record chain intact \(1\)/);
+
+  // tracing the copy itself offers a tracing report that names the exact copy
+  await page.setInputFiles('#traceFile', out);
+  await page.waitForSelector('#traceReport a');
+  const rep = page.waitForEvent('download');
+  await page.click('#traceReport a[download$=".json"]');
+  const report = JSON.parse(readFileSync(await (await rep).path(), 'utf8'));
+  assert.equal(report.result.copyIdWithCheck, id);
+  assert.equal(report.result.readFrom, 'text');
+  assert.equal(report.result.exactCopy, true);
+  await page.context().close();
+});
+
+test('the app can be installed and opened offline', { skip: !ready }, async () => {
+  const manifest = JSON.parse(readFileSync(join(DIST, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(manifest.display, 'standalone');
+  assert.deepEqual(manifest.file_handlers[0].accept, { 'application/pdf': ['.pdf'] });
+  const sw = readFileSync(join(DIST, 'sw.js'), 'utf8');
+  assert.doesNotMatch(sw, /https?:\/\//);
+  const page = await newPage({ names: false });
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.context().setOffline(true);
+  await page.reload();
+  assert.match(await page.textContent('h1'), /Protect a PDF/);
   await page.context().close();
 });
 

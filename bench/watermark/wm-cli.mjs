@@ -19,17 +19,17 @@ for (const job of jobs) {
       result = { ok: true };
     } else if (job.op === 'detect') {
       const got = detectRGBA(load(job.in, job.w, job.h), { knownIds: job.knownIds, rotations: job.rotations !== false, diagnostics: true });
-      result = got.id ? { id: got.id, method: got.method, distance: got.distance, snr: got.snr, feature: got.feature, rotation: got.rotation, bound: got.falseMatchBound, maxSnr: got.maxSnr } : { id: null, maxSnr: got.maxSnr, trials: got.trials };
+      result = got.id ? { id: got.id, method: got.method, distance: got.distance, snr: got.snr, feature: got.feature, rotation: got.rotation, layout: got.layout, bound: got.falseMatchBound, maxSnr: got.maxSnr } : { id: null, maxSnr: got.maxSnr, trials: got.trials };
     } else if (job.op === 'overlayPdf') {
       // the "keep text and structure" path: vector copy ID over the original pages
       const doc = await PDFDocument.load(readFileSync(job.in), { updateMetadata: false });
-      await addOverlay(doc, { copyId: job.id, notice: `Notice. Copy ${job.id}.`, shortNotice: `Copy ${job.id}.` });
+      await addOverlay(doc, { copyId: job.id, notice: `Notice. Copy ${job.id}.`, shortNotice: `Copy ${job.id}.`, ...(job.layout ? { layout: job.layout } : {}), ...(job.tint ? { tint: job.tint } : {}) });
       writeFileSync(job.out, await doc.save({ useObjectStreams: false }));
       result = { ok: true };
     } else if (job.op === 'detectKnown') {
       const pages = job.pages.map((p) => load(p.in, p.w, p.h));
       const got = detectKnownGrid(pages, job.pxPerPt, { knownIds: job.knownIds });
-      result = got ? { id: got.id, method: got.method, distance: got.distance, snr: got.snr, feature: got.feature } : { id: null };
+      result = got ? { id: got.id, method: got.method, distance: got.distance, snr: got.snr, feature: got.feature, layout: got.layout, bound: got.falseMatchBound } : { id: null };
     }
   } catch (err) {
     result = { error: String(err?.message ?? err) };
