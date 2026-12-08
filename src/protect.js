@@ -15,7 +15,7 @@
 
 import { PDFDocument, StandardFonts, setTextRenderingMode, TextRenderingMode } from '@cantoo/pdf-lib';
 import { openPdf, renderPage, pageText, release } from './pdfjs.js';
-import { embedWatermark, detectWatermark, detectWatermarkPages } from './watermark.js';
+import { embedWatermark, detectWatermark, detectWatermarkPages, KNOWN_GRID_TRIALS } from './watermark.js';
 import { printable, wrap } from './pdf/text.js';
 import { setMetadata } from './pdf/xmp.js';
 import {
@@ -31,6 +31,7 @@ import {
   ProtectError,
 } from './protect-core.js';
 import { verifyCopy } from './verify.js';
+import { findCopyIds } from './copy-id.js';
 import { buildReport } from './report.js';
 
 export { DEFAULT_NOTICE, fillNotice, newCopyId, ProtectError, inspectPdf };
@@ -205,20 +206,26 @@ export async function traceFile(file, opts = {}) {
     const { task, doc } = opened;
     try {
       const limit = Math.min(doc.numPages, 6);
+      // A copy ID in the text whose check character is wrong has been altered
+      // or garbled; it is reported, never matched, and the other ways of
+      // reading the copy ID are still tried.
+      let garbled = null;
       for (let n = 1; n <= limit; n++) {
-        const m = (await pageText(await doc.getPage(n))).match(/Copy(?: ID)?\s+([0-9A-F]{10})\b/);
-        if (m) return { id: m[1], how: 'text' };
+        const found = findCopyIds(await pageText(await doc.getPage(n)));
+        const good = found.find((f) => f.ok);
+        if (good) return { id: good.id, how: 'text', detail: { checked: good.checked, page: n } };
+        garbled ??= found.find((f) => !f.ok)?.text ?? null;
       }
       const meta = await doc.getMetadata().catch(() => null);
       const kw = String(meta?.info?.Keywords ?? '').match(/copy-id-([0-9A-F]{10})/);
-      if (kw) return { id: kw[1], how: 'metadata' };
+      if (kw) return { id: kw[1], how: 'metadata', garbled };
       const scale = 100 / 72;
       const canvases = [];
       for (let n = 1; n <= limit; n++) canvases.push(await renderPage(await doc.getPage(n), scale));
       let got = detectWatermarkPages(canvases, scale, opts);
-      if (!got) got = detectWatermark(canvases[0], opts);
+      if (!got) got = detectWatermark(canvases[0], { ...opts, priorTrials: KNOWN_GRID_TRIALS });
       canvases.forEach(release);
-      return got ? { id: got.id, how: 'watermark', detail: got } : { id: null, how: '' };
+      return got ? { id: got.id, how: 'watermark', detail: got, garbled } : { id: null, how: '', garbled };
     } finally {
       await task.destroy();
     }

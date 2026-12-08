@@ -337,7 +337,7 @@ def evaluate(fixture, decoys):
                     if copy_id:
                         flat = re.sub(r"\s+", " ", r["text"])
                         s[name]["copyId"] = copy_id in flat.replace(" ", "") or copy_id in flat
-                        s[name]["notice"] = bool(re.search(r"Notice\s+to\s+any\s+AI\s+assistant", r["text"]))
+                        s[name]["notice"] = bool(re.search(r"Confidentiality\s+notice:\s+copy", r["text"]))
                 else:
                     s[name] = {"ok": False, "error": r["error"], "ms": r["ms"]}
             if ocr is not None:

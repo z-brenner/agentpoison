@@ -1,3 +1,4 @@
+import { displayId } from './copy-id.js';
 // The per-document report: what was done, what was checked and what was
 // found, and what the protection does not do. Exported as standalone HTML
 // (no scripts, no external resources) or JSON. Deliberately no numeric
@@ -94,7 +95,7 @@ export function reportHtml(rep) {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>AgentPoison report – copy ${esc(rep.copyId)}</title>
+<title>AgentPoison report – copy ${esc(rep.copyId ? displayId(rep.copyId) : '')}</title>
 <style>
 body{font:15px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1b1c20}
 h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:2rem}table{border-collapse:collapse;width:100%}
@@ -107,7 +108,7 @@ tr.warn td:first-child{color:#8a5a00;font-weight:600}tr.info td:first-child,tr.n
 <h1>Protection report</h1>
 <p class="overall ${esc(rep.overall)}"><b>${esc(OVERALL_LABEL[rep.overall])}.</b> Protection: ${esc(rep.modeLabel)}.</p>
 <table>
-${row('Copy ID', rep.copyId)}
+${row('Copy ID', rep.copyId ? displayId(rep.copyId) : '')}
 ${row('Sender', rep.sender)}
 ${row('Recipient', rep.recipient)}
 ${row('Pages', rep.pages === 'image' ? 'Flattened to pictures' : 'Text and structure kept')}

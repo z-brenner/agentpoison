@@ -13,7 +13,9 @@ import {
   BIT_AT,
   ledgerFalseMatchBound,
   blindFalseMatchBound,
+  registerTail,
   MIN_SNR,
+  LEDGER_MAX_BOUND,
 } from '../src/watermark-core.js';
 
 // A synthetic letter page at `dpi`: off-white paper with dark "text" bars.
@@ -142,9 +144,53 @@ test('known-grid reading pools pages', () => {
 test('false-match bounds are computed, monotone and capped', () => {
   assert.equal(blindFalseMatchBound(2 ** 16), 1);
   assert.ok(blindFalseMatchBound(56) < 0.001);
-  // V(56,3) = 1 + 56 + 1540 + 27720 = 29317
-  assert.ok(Math.abs(ledgerFalseMatchBound(1, 1) - 29317 / 2 ** 56) < 1e-25);
-  assert.ok(ledgerFalseMatchBound(1000, 1000) < ledgerFalseMatchBound(1000, 10000));
+  assert.equal(ledgerFalseMatchBound(1e-3, 1000, 1000), 1);
+  assert.ok(ledgerFalseMatchBound(1e-12, 1000, 1000) < ledgerFalseMatchBound(1e-12, 1000, 10000));
+});
+
+test('the register tail bound is exact on ID bits and never below the truth', () => {
+  // Evidence on 12 ID bits only: the bound must equal the exact tail of a
+  // weighted coin-flip sum, up to the rounding the bound adds against itself.
+  const s = new Float64Array(BITS);
+  const w = [5, 3.2, 2.9, 2.5, 2.2, 1.9, 1.5, 1.2, 0.8, 0.7, 0.4, 0.1];
+  w.forEach((v, i) => (s[i * 3] = i % 2 ? v : -v));
+  const exact = (score) => {
+    let hit = 0;
+    for (let m = 0; m < 1 << w.length; m++) {
+      let t = 0;
+      for (let i = 0; i < w.length; i++) t += (m >> i) & 1 ? w[i] : -w[i];
+      if (t >= score - 1e-12) hit++;
+    }
+    return hit / (1 << w.length);
+  };
+  for (const score of [0.5, 5, 10, 15, 20, 25, 30]) {
+    const b = registerTail(s, score);
+    assert.ok(b >= exact(score) - 1e-12, `score ${score}: ${b} < ${exact(score)}`);
+    assert.ok(b <= exact(score - 0.1) + 1e-12, `score ${score}: ${b} too loose`);
+  }
+  assert.equal(registerTail(s, w.reduce((a, b) => a + b) + 0.01), 0);
+});
+
+test('the register tail bound holds for random IDs against structured evidence', () => {
+  // Evidence shaped like a ruled page: strong, one-signed, on a few bits.
+  const s = new Float64Array(BITS);
+  for (let i = 0; i < BITS; i++) s[i] = i % 7 === 0 ? 4 : i % 3 === 0 ? -1 : 0.3;
+  let rnd = 12345;
+  const next = () => ((rnd = (rnd * 1103515245 + 12345) >>> 0) / 2 ** 32);
+  const scores = [];
+  for (let k = 0; k < 20000; k++) {
+    const id = Array.from({ length: 10 }, () => '0123456789ABCDEF'[Math.floor(next() * 16)]).join('');
+    const bits = idToBits(id);
+    let t = 0;
+    for (let i = 0; i < BITS; i++) t += s[i] * (bits[i] ? 1 : -1);
+    scores.push(t);
+  }
+  scores.sort((a, b) => b - a);
+  for (const q of [0.001, 0.01, 0.1]) {
+    const x = scores[Math.floor(q * scores.length)];
+    const empirical = scores.filter((v) => v >= x).length / scores.length;
+    assert.ok(registerTail(s, x) >= empirical * 0.8, `quantile ${q}: bound ${registerTail(s, x)} vs ${empirical}`);
+  }
 });
 
 test('embedding changes only light pixels and by at most a few levels', () => {
@@ -164,25 +210,44 @@ test('embedding changes only light pixels and by at most a few levels', () => {
   assert.ok(changed > 0);
 });
 
-test('candidate choice: registered IDs win, and two different IDs read equally well give no answer', async () => {
+test('candidate choice: register matches decide, two issued IDs matching give no answer', async () => {
   const { _internal } = await import('../src/watermark-core.js');
   const { pick } = _internal;
-  const c = (id, method, distance, snr, rotation = 0) => ({ id, method, distance, snr, rotation, feature: 'chroma' });
-  // A blind read of an ID nobody issued must not beat a register match, even
-  // when the blind read is exact. (The benchmark caught exactly this case: a
-  // structured misreading of a page turned half a turn passed the CRC.)
-  const known = new Set(['CAFEBABE00']);
-  assert.equal(pick([c('1234567890', 'blind', 0, 21), c('CAFEBABE00', 'ledger', 1, 18, 180)], 56, 1, known).id, 'CAFEBABE00');
-  // Without a register, two exact reads of different IDs are ambiguous.
-  assert.equal(pick([c('1234567890', 'blind', 0, 21), c('CAFEBABE00', 'blind', 0, 18, 180)], 112, 0, null), null);
-  // A blind read is still reported when no registered ID was read.
-  assert.equal(pick([c('1234567890', 'blind', 0, 21)], 56, 1, known).id, '1234567890');
-  // Weak readings are ignored, and a blind reading of an unregistered ID needs
-  // more signal than a register match.
-  assert.equal(pick([c('1234567890', 'blind', 0, MIN_SNR / 2)], 56, 0, null), null);
-  assert.equal(pick([c('1234567890', 'blind', 0, 1.83)], 4000, 0, null), null);
-  assert.equal(pick([c('1234567890', 'blind', 0, 1.83)], 4000, 1, known), null);
-  assert.equal(pick([c('CAFEBABE00', 'ledger', 2, 1.83)], 4000, 1, known).id, 'CAFEBABE00');
+  const c = (id, method, snr, p) => ({ id, method, distance: 0, snr, p, rotation: 0, feature: 'chroma' });
+  const known = new Set(['CAFEBABE00', '0123456789']);
+  // A register match beats an exact blind read of an ID nobody issued.
+  assert.equal(pick([c('1234567890', 'blind', 21), c('CAFEBABE00', 'ledger', 3, 1e-15)], 56, 2, known, 6160).id, 'CAFEBABE00');
+  // Its bound counts every trial and every issued ID.
+  assert.equal(pick([c('CAFEBABE00', 'ledger', 3, 1e-15)], 56, 2, known, 6160).falseMatchBound, 1e-15 * 6160 * 2);
+  // A register match too weak for the bound is ignored.
+  assert.equal(pick([c('CAFEBABE00', 'ledger', 3, 1e-6)], 56, 2, known, 6160), null);
+  // Two different issued IDs both matching: no answer.
+  assert.equal(pick([c('CAFEBABE00', 'ledger', 3, 1e-15), c('0123456789', 'ledger', 3, 1e-12)], 56, 2, known, 6160), null);
+  // Without a register, two exact blind reads of different IDs are ambiguous.
+  assert.equal(pick([c('1234567890', 'blind', 21), c('CAFEBABE00', 'blind', 18)], 112, 0, null), null);
+  // A rival blind read at least half as strong as the best gives no answer;
+  // a much weaker one does not block it.
+  assert.equal(pick([c('1234567890', 'blind', 10), c('CAFEBABE01', 'blind', 5.3)], 56, 0, null), null);
+  assert.equal(pick([c('1234567890', 'blind', 12), c('CAFEBABE01', 'blind', 3)], 56, 0, null).id, '1234567890');
+  // A blind read is reported when no register match was found.
+  assert.equal(pick([c('1234567890', 'blind', 21)], 56, 2, known).id, '1234567890');
+  // Weak blind reads are ignored; an unregistered one needs more signal.
+  assert.equal(pick([c('1234567890', 'blind', MIN_SNR / 2)], 56, 0, null), null);
+  assert.equal(pick([c('1234567890', 'blind', 1.83)], 4000, 0, null), null);
+});
+
+test('the register reads a crop smaller than one tile, with a bound, and nothing from unmarked crops', () => {
+  const img = page(150, 3);
+  embedRGBA(img, 'DEADBEEF01', 150 / 72);
+  const many = Array.from({ length: 999 }, (_, i) => (((i + 7) * 2654435761) % 2 ** 40).toString(16).toUpperCase().padStart(10, '0').slice(-10));
+  // 3 x 2 inches: 6 of the tile's 7 pairs across. Blind reading cannot work here.
+  const small = crop(img, 195, 315, 450, 300);
+  assert.equal(detectRGBA(small), null);
+  const got = detectRGBA(small, { knownIds: [...many, 'DEADBEEF01'] });
+  assert.equal(got?.id, 'DEADBEEF01');
+  assert.equal(got.method, 'ledger');
+  assert.ok(got.falseMatchBound <= LEDGER_MAX_BOUND);
+  for (const seed of [5, 6]) assert.equal(detectRGBA(crop(page(150, seed), 195, 315, 450, 300), { knownIds: [...many, 'DEADBEEF01'] }), null);
 });
 
 test('a page turned a quarter turn whose upright read has a chance CRC match gives no wrong ID', () => {

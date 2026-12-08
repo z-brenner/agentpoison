@@ -37,23 +37,31 @@ The app has one way of protecting a file: drop it in, get the protected copy. It
                │              appearance comparison with the original
      ┌─────────▼──────────┐   buildReport / reportHtml / reportJson
      │ 5. Report + ledger │   (src/report.js); appendRecord (src/ledger.js)
-     └─────────┬──────────┘   hash-chained, in localStorage
+     └─────────┬──────────┘   hash-chained, in IndexedDB (src/register-store.js)
                │
             download
 ```
 
 A failed check blocks the download. A "review" result allows it, with the warnings shown in plain language.
 
+A batch runs this flow once per file and recipient: recipients are separated by semicolons, and each gets their own copy with its own copy ID and register entry (`src/batch.js`). One copy downloads as a PDF; several download as one stored ZIP file (`src/zip.js`).
+
 ## Modules
 
 | Module | Role | Runs in |
 |---|---|---|
-| `src/main.js` | Interface: drop zone, optional names, results with previews, signed-file dialog, register (ledger), tracing. Calls `protect` with one fixed configuration | Browser |
+| `src/main.js` | Interface: drop zone (files and folders), optional names and recipients, results with previews and Share, signed-file dialog, register with backup and restore, tracing and typed look-up, file-handler launches. Calls `protect` with one fixed configuration | Browser |
+| `src/batch.js` | Splitting recipients; per-recipient file names | Both |
+| `src/zip.js` | Minimal ZIP writer (stored entries, UTF-8 names) for batch downloads | Both |
+| `src/copy-id.js` | Copy-ID check character (Luhn mod 16), display form, finding IDs in text, parsing typed IDs | Both |
+| `src/register-store.js` | Where the register is kept: IndexedDB, persistent-storage request, backup file (Chrome, Edge), migration from localStorage | Browser |
+| `src/trace-report.js` | Tracing report (JSON and standalone HTML): method, false-match bound, register entry, limits | Both |
+| `src/sw-template.js` | Service worker for the installed, offline app; filled in at build time by `vite.config.js` | Browser |
 | `src/protect.js` | Orchestration, `traceFile`; also flattening and the legacy lock, which the app does not use | Browser (needs canvas) |
 | `src/protect-core.js` | Environment-neutral pipeline: preflight, active-content stripping, unreachable-object pruning, `markOriginal` | Browser and Node (tests) |
 | `src/verify.js` | Post-processing checks | Browser |
 | `src/report.js` | Per-document report (HTML with its own CSP, and JSON), limitation texts, status labels | Both |
-| `src/ledger.js` | Hash-chained register of issued copies, CSV/JSON export | Both |
+| `src/ledger.js` | Hash-chained register of issued copies, CSV/JSON export, chain head, restoring a backup | Both |
 | `src/pdf/inspect.js` | Facts about a PDF without rendering it; output safety scan | Both |
 | `src/pdf/overlay.js` | Vector copy-ID pattern and invisible notice over existing pages | Both |
 | `src/pdf/xmp.js` | XMP packet: Dublin Core rights, XMP Rights Management, W3C TDMRep | Both |
@@ -65,14 +73,18 @@ A failed check blocks the download. A "review" result allows it, with the warnin
 
 ## Reading a copy ID
 
-The ID is 40 bits plus a 16-bit CRC, written as a repeating grid of faint cells (`src/watermark-core.js`). A reading is accepted by these rules, each of which came from a failure the benchmark found (`docs/benchmark-results.md`):
+The ID is 40 random bits plus a 16-bit CRC, written as a repeating grid of faint quarter-inch cells (`src/watermark-core.js`). In text (the notice) it is written with a check character, `7F3A9C21E0-5`. A text reading whose check character does not match is reported as garbled and never matched. The reader tries, in order: the notice text, the document metadata, then the pattern in the page pictures.
 
-- **Register first.** When the register of issued IDs is available, a reading of an issued ID (at most 3 bits wrong) wins over a blind reading of an ID nobody issued. Its false-match bound is the number of trials × IDs × 29,317 / 2^56.
-- **Blind readings need more signal.** A blind reading rests on the CRC alone, so each grid and alignment tried passes by chance with probability 2^-16. Its bound is the number of trials / 2^16, and a full search tries a few thousand. Blind readings of unregistered IDs need signal-to-noise 2.5; register matches need 1.6.
-- **Orientation is checked, not assumed.** The page turned half a turn is always read too. The search stops early only on a strong reading (signal-to-noise 4) of a registered ID, or of any ID without a register; otherwise every orientation is read.
-- **Ambiguity gives no answer.** If two different IDs read equally well, nothing is returned.
+Two tile layouts exist. "pairs" (3.5 × 2 in, each bit a pair of cells, one darker) is what the app writes. "cells" (2 × 1.75 in, each bit one cell) is read but not written by default, because it was weaker in the app's own checks (`docs/error-rates.md`). The reader tries both.
 
-The app shows a blind reading of an ID that is not in this browser's register as a possible copy, with its false-match bound. A match is evidence of which issued copy a picture came from. It is not proof of an upload.
+A pattern reading is accepted by these rules, each of which came from a failure the benchmark found (`docs/benchmark-results.md`):
+
+- **Register matching.** When the register of issued IDs is available, the reader scores every issued ID directly against the soft evidence (how strongly each cell votes) at every grid position, instead of decoding bits first. This works on crops smaller than one tile, where bits are missing. A match is accepted when its false-match bound is at most 1 in 1,000. The bound is the exact tail probability that a random 56-bit codeword scores as well (40 positions solved exactly over the code's generator rows, the rest counted against the match), times every position, orientation and layout tried, times the number of IDs in the register. It assumes only that copy IDs are random, which they are (`crypto.getRandomValues`), and holds whatever the picture shows. Two different issued IDs passing gives no answer.
+- **Blind readings need more signal.** A blind reading rests on the CRC alone, so each grid and alignment tried passes by chance with probability 2^-16. Its bound is the number of trials / 2^16, and a full search tries a few thousand. Blind readings of unregistered IDs need signal-to-noise 2.5.
+- **Orientation is checked, not assumed.** The page turned half a turn is always read too. The search stops early only on a strong reading (signal-to-noise 8, or a register bound below 10^-6); otherwise every orientation and layout is read.
+- **Ambiguity gives no answer.** If a rival ID reads at least half as well, nothing is returned.
+
+The app shows a blind reading of an ID that is not in this browser's register as a possible copy, with its false-match bound. A match is evidence of which issued copy a picture came from. It is not proof of an upload. The tracing report (`src/trace-report.js`) states all of this for a third party.
 
 ## Dependencies shipped to the browser
 
@@ -99,11 +111,17 @@ There are no analytics, no error reporting and no fonts or scripts from a CDN.
 
 ## Storage on the user's machine
 
-| `localStorage` key | Contents | Cleared by |
-|---|---|---|
-| `agentpoison.ledger2` | Register of issued copies: copy ID, time, mode, sender, recipient, file names, page count, SHA-256 of input and output, chain hashes (older entries may also hold certificate fingerprints) | "Clear" in the register |
-| `agentpoison.certificates` | Public recipient certificates imported by versions before 0.3. No longer read or written | Browser site-data controls |
-| `agentpoison.firm` | The optional name or firm. (`.mode`, `.pages`, `.dpi`, `.watermark`, `.lockFile`, `.noticeWording`, `.allowPrint` and `.allowCopy` were settings in versions before 0.3; they are no longer read) | Browser site-data controls |
-| `agentpoison.ledger` (legacy) | Pre-0.2 register. Copied once into `ledger2`, with each record marked `migrated`. The old list is kept until the user clears the register, so a faulty migration loses nothing | "Clear" in the register |
+| Where | Key | Contents | Cleared by |
+|---|---|---|---|
+| IndexedDB `agentpoison`, store `kv` | `ledger` | Register of issued copies: copy ID, time, mode, sender, recipient, file names, page count, SHA-256 of input and output, chain hashes (older entries may also hold certificate fingerprints) | "Clear list" in the register |
+| | `meta` | When the register was last backed up, and the chain head at that time | "Clear list" |
+| | `mirror` | Chrome and Edge only: the handle of the backup file the user chose. The browser asks again for permission to write it after a restart | "Clear list" or "Stop updating it" |
+| `localStorage` | `agentpoison.firm` | The optional name or firm | Browser site-data controls |
+| | `agentpoison.ledger2` | The register in versions 0.2 and 0.3. Moved to IndexedDB on first load of 0.4, and removed once the move is read back. Also the fallback if IndexedDB is unavailable | Moved automatically; "Clear list" |
+| | `agentpoison.ledger` (legacy) | Pre-0.2 register. Copied once into the chained register, with each record marked `migrated`, and kept until the user clears the register | "Clear list" |
+| | `agentpoison.certificates`, `.mode`, `.pages`, `.dpi`, `.watermark`, `.lockFile`, `.noticeWording`, `.allowPrint`, `.allowCopy` | Settings from versions before 0.3; no longer read | Browser site-data controls |
+| Cache Storage | `agentpoison-<hash>` | The installed app's own files (HTML, scripts, fonts, pdf.js assets), stored by the service worker. No documents | Replaced by the next version; browser site-data controls |
+
+On the first protect, the app asks the browser for persistent storage (`navigator.storage.persist()`), so the register is not removed automatically when the disk runs low. Nothing stops a user clearing it, and Safari removes the data of sites that are only visited in a browser tab and not used for seven days. That is why the page counts copies that are not in a backup and offers one; in Chrome and Edge the user can instead choose a backup file that is rewritten after every copy. A backup is restored only when its hash chain verifies and the list in the browser is empty or an earlier state of the same chain. Two lists that went separate ways are refused, not merged.
 
 Document contents are never stored. The register keeps hashes and names, not text.

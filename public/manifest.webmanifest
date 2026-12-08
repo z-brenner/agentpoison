@@ -1,0 +1,21 @@
+{
+  "name": "AgentPoison: protect a PDF before you send it",
+  "short_name": "AgentPoison",
+  "description": "Drop in a PDF, get a copy with an AI notice and a traceable copy ID. Runs entirely on your own computer.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf1ec",
+  "theme_color": "#2e5b4e",
+  "icons": [
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": { "application/pdf": [".pdf"] } }
+  ],
+  "launch_handler": { "client_mode": "focus-existing" }
+}

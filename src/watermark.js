@@ -3,7 +3,7 @@
 
 import { embedRGBA, detectRGBA, detectKnownGrid } from './watermark-core.js';
 
-export { MIN_SNR, LEDGER_RADIUS, ledgerFalseMatchBound, blindFalseMatchBound } from './watermark-core.js';
+export { MIN_SNR, LEDGER_MAX_BOUND, KNOWN_GRID_TRIALS, ledgerFalseMatchBound, blindFalseMatchBound } from './watermark-core.js';
 
 function pixels(canvas) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true });

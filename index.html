@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#2e5b4e" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
     <title>Protect a PDF before you send it</title>
   </head>
   <body>
@@ -29,9 +32,10 @@
               </label>
               <label class="field">
                 <span>Sending to</span>
-                <input id="recipient" type="text" autocomplete="off" placeholder="Smith &amp; Jones LLP" />
+                <input id="recipient" type="text" autocomplete="off" placeholder="Smith &amp; Jones LLP" aria-describedby="recipientHint" />
               </label>
-              <p class="fineprint">Both go into the notice and into your list of copies below. Leave them blank and the notice says “the sender”.</p>
+              <p class="fineprint" id="recipientHint">Sending to several people? Separate them with semicolons: each gets their own copy, with its own copy ID.</p>
+              <p class="fineprint">Both go into the notice and into your list of copies below. Leave them blank and the notice says “its author” and “its recipient”.</p>
             </div>
           </details>
         </div>
@@ -65,6 +69,10 @@
               </span>
             </span>
           </label>
+          <p class="sheet-alt">
+            <label class="textbutton" for="folder">Or choose a folder of PDFs</label>
+            <input id="folder" type="file" webkitdirectory multiple hidden />
+          </p>
           <p id="status" class="status" role="status" aria-live="polite"></p>
         </div>
       </section>
@@ -87,7 +95,12 @@
       <section class="register" aria-labelledby="registerTitle">
         <div class="register-head">
           <h2 id="registerTitle">Your copies</h2>
-          <p>Kept only in this browser. <span id="chainStatus"></span></p>
+          <p><span id="storageStatus">Kept only in this browser.</span> <span id="chainStatus"></span></p>
+        </div>
+
+        <div id="backupBanner" class="backup" hidden>
+          <p id="backupText"></p>
+          <button type="button" id="backupNow" class="button">Save a backup</button>
         </div>
 
         <label id="traceDrop" class="trace" for="traceFile">
@@ -95,7 +108,13 @@
           <strong>Found one of your copies somewhere?</strong>
           <span>Drop the PDF or a screenshot here to see which copy it is.</span>
         </label>
+        <form id="lookup" class="lookup" hidden>
+          <label for="lookupId">Or type a copy ID</label>
+          <input id="lookupId" type="text" autocomplete="off" spellcheck="false" placeholder="7F3A9C21E0-5" />
+          <button type="submit" class="button quiet">Look up</button>
+        </form>
         <p id="traceStatus" class="status" role="status" aria-live="polite"></p>
+        <p id="traceReport" class="trace-report"></p>
 
         <div class="tablewrap">
           <table id="ledger">
@@ -108,9 +127,14 @@
         <p id="ledgerEmpty" class="empty">Copies you protect will be listed here, so you can look one up later.</p>
         <div class="register-actions">
           <button type="button" id="exportCsv" class="button quiet">Save as spreadsheet</button>
-          <button type="button" id="exportJson" class="button quiet">Save full record (JSON)</button>
+          <button type="button" id="exportJson" class="button quiet">Save a backup (JSON)</button>
+          <label class="button quiet" for="restoreFile">Restore from a backup</label>
+          <input id="restoreFile" type="file" accept="application/json,.json" hidden />
+          <button type="button" id="mirrorButton" class="button quiet" hidden>Keep a backup file updated</button>
           <button type="button" id="clearLedger" class="textbutton">Clear list</button>
         </div>
+        <p id="mirrorStatus" class="fineprint register-note"></p>
+        <p id="registerMessage" class="status" role="status" aria-live="polite"></p>
       </section>
 
       <footer class="foot">
@@ -118,8 +142,9 @@
           <summary>What this does, and what it can't do</summary>
           <ul>
             <li>This is deterrence and provenance, not access control. Anyone who can open the file can read it, screenshot it, or upload it.</li>
-            <li>The notice sits in the file as invisible text and in its metadata. AI tools that read it may tell their user; many will ignore it.</li>
-            <li>The copy ID is hidden in the page colours. It survives screenshots, moderate JPEG compression and grayscale, and can be read from a crop of a few inches. Heavy compression, photos at an angle, or someone who knows the scheme can remove it.</li>
+            <li>The notice sits in the file as invisible text and in its metadata. It states that uploading the document to AI services is not authorized and asks that any summary mention it. AI tools that read it may tell their user; many will ignore it.</li>
+            <li>The copy ID is hidden in the page colours. It survives screenshots and moderate JPEG compression, often survives grayscale, and can be matched to your list from a crop of a few inches. Heavy compression, photos at an angle, or someone who knows the scheme can remove it.</li>
+            <li>Your list of copies is what turns a copy ID into a name. Keep a backup of it: a browser can lose its data.</li>
             <li>A copy ID match shows which copy a file or picture came from. It does not show that anyone uploaded it to an AI service, and nothing here reports back to you.</li>
             <li>Every copy is checked against the original, page by page, before it is saved. If a check fails, no copy is saved.</li>
             <li>For discovery productions, agree on the form of production first.</li>

@@ -34,7 +34,7 @@ test('copy IDs are 40 random bits in hex and the notice is filled', () => {
   assert.equal(ids.size, 200);
   for (const id of ids) assert.match(id, /^[0-9A-F]{10}$/);
   const n = fillNotice(DEFAULT_NOTICE, { firm: 'F', recipient: '', copyId: 'ABCDEF0123' });
-  assert.match(n, /Copy ABCDEF0123, issued to its recipient/);
+  assert.match(n, /copy ABCDEF0123-1 of this document was issued by F to its recipient/);
 });
 
 test('keep-text marking: every fixture stays readable, keeps its text and passes the output scan', { skip: !have('pdftotext', ['-v']) }, async () => {
@@ -50,7 +50,7 @@ test('keep-text marking: every fixture stays readable, keeps its text and passes
     assert.equal(after.tagged, facts.tagged, `${name}: tags kept`);
     assert.equal(after.tdmReservation, '1', name);
     const text = pdftotext(bytes);
-    assert.match(text, /Copy\s+1A2B3C4D5E/, name);
+    assert.match(text, /copy\s+1A2B3C4D5E-/, name);
     const before = pdftotext(src).split(/\s+/).filter((w) => w.length > 5);
     const missing = before.filter((w) => !text.includes(w));
     assert.ok(missing.length <= before.length * 0.01, `${name}: ${missing.length} of ${before.length} words lost`);
