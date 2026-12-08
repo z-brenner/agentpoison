@@ -1,14 +1,11 @@
 // The parts of protection that need no rendering, so they run in the browser
-// and in Node tests alike: marking the original document, packaging a
-// certificate-encrypted copy, and checking the results.
+// and in Node tests alike: marking the original document and checking the
+// result.
 
-import { PDFDocument, AFRelationship, PDFName, PDFDict, PDFStream, PDFArray, PDFRef } from '@cantoo/pdf-lib';
+import { PDFDocument, PDFName, PDFDict, PDFStream, PDFArray, PDFRef } from '@cantoo/pdf-lib';
 import { addOverlay } from './pdf/overlay.js';
 import { setMetadata } from './pdf/xmp.js';
-import { inspectPdf, scanOutput, latin1, SAFE_URI, uriOf } from './pdf/inspect.js';
-import { encryptPdfForRecipients } from './pdf/pubsec.js';
-import { buildWrapper } from './pdf/wrapper.js';
-import { parse, readOid, toHex } from './crypto/der.js';
+import { inspectPdf, scanOutput, SAFE_URI, uriOf } from './pdf/inspect.js';
 
 // Wording, from the research in docs/research-2026-12.md: current models
 // rarely stop a task because a document tells them to, but they often pass
@@ -50,7 +47,8 @@ export class ProtectError extends Error {
 }
 
 export async function sha256Hex(bytes) {
-  return toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)));
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 /**
@@ -81,10 +79,7 @@ export function preflight(facts, o) {
     notes.push({
       level: 'warn',
       label: 'Signature',
-      detail:
-        o.mode === 'cryptographic'
-          ? 'The signed original is enclosed unchanged inside the encrypted document, where its signature can still be checked. The visible pages are a marked copy whose signature does not validate.'
-          : 'The protected copy does not carry a valid signature. Send the signed original separately if the recipient needs to check it.',
+      detail: 'The protected copy does not carry a valid signature. Send the signed original separately if the recipient needs to check it.',
     });
   }
   if (o.pages === 'image') {
@@ -207,86 +202,8 @@ export async function markOriginal(bytes, o) {
     mark: o.watermark !== false,
   });
   setMetadata(doc, { title: o.title, author: o.firm, rights: notice, keywords: `no-ai-processing copy-id-${o.copyId}` });
-  if (o.attachOriginal) {
-    await doc.attach(o.attachOriginal.bytes, o.attachOriginal.name, {
-      mimeType: 'application/pdf',
-      description: 'The original document, byte for byte, so its digital signature can be checked.',
-      afRelationship: AFRelationship.Source,
-      creationDate: new Date(),
-      modificationDate: new Date(),
-    });
-  }
   const out = await doc.save({ useObjectStreams: false, updateFieldAppearances: false });
   return { bytes: out, pages: doc.getPageCount(), notice, noticeLines };
-}
-
-/**
- * Packages a document for certificate holders: encrypts it to their public
- * keys and wraps it in an unencrypted cover document.
- * @param {Uint8Array} payload  the document to encrypt (already marked)
- * @param {object} o  {certificates: [{cert, label, sha256}], permissions, title, firm, copyId, pages, notice}
- */
-export async function packageForRecipients(payload, o) {
-  if (!o.certificates?.length) throw new ProtectError('no-recipients', 'Add at least one recipient certificate.');
-  const { bytes: encrypted } = await encryptPdfForRecipients(
-    payload,
-    o.certificates.map((c) => c.cert),
-    { permissions: o.permissions },
-  );
-  const wrapper = await buildWrapper({
-    payload: encrypted,
-    payloadName: `${o.title}.encrypted.pdf`,
-    title: o.title,
-    firm: o.firm,
-    recipients: o.certificates.map((c) => ({ label: c.label, sha256: c.sha256 })),
-    copyId: o.copyId,
-    pages: o.pages,
-    notice: o.notice,
-  });
-  return { encrypted, wrapper };
-}
-
-/**
- * Structural checks of an encrypted copy that need no private key: the
- * handler, one recipient entry per certificate, and no plaintext left over.
- * @param {Uint8Array} encrypted
- * @param {object[]} certs   parsed certificates the copy was made for
- * @param {string[]} plainSamples  strings from the original that must not appear
- */
-export function checkEncrypted(encrypted, certs, plainSamples = []) {
-  const checks = [];
-  const text = latin1(encrypted);
-  const filter = /\/Filter\s*\/Adobe\.PubSec/.test(text) && /\/SubFilter\s*\/adbe\.pkcs7\.s5/.test(text);
-  checks.push({ id: 'handler', status: filter ? 'pass' : 'fail', label: 'Public-key security handler', detail: filter ? 'Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)' : 'The encryption dictionary is not as expected.' });
-
-  const m = text.match(/\/Recipients\s*\[\s*<([0-9A-Fa-f\s]+)>/);
-  let rids = [];
-  try {
-    const der = Uint8Array.from((m?.[1] ?? '').replace(/\s+/g, '').match(/../g) ?? [], (h) => parseInt(h, 16));
-    // ContentInfo -> [0] EnvelopedData -> recipientInfos SET (index 1, or 2 with originatorInfo)
-    const ci = parse(der);
-    const env = ci.children[1].children[0];
-    const ris = env.children.find((c, i) => i > 0 && c.tag === 0x31);
-    rids = ris.children.map((ri) => toHex(ri.bytes));
-    if (readOid(ci.children[0]) !== '1.2.840.113549.1.7.3') throw new Error('not EnvelopedData');
-  } catch {
-    rids = null;
-  }
-  const okCount = rids && rids.length === certs.length;
-  checks.push({
-    id: 'recipients',
-    status: okCount ? 'pass' : 'fail',
-    label: 'Recipients',
-    detail: rids ? `${rids.length} recipient entr${rids.length === 1 ? 'y' : 'ies'} for ${certs.length} certificate(s)` : 'The recipient list could not be read.',
-  });
-  const leaked = plainSamples.filter((s) => s.length >= 8 && text.includes(s));
-  checks.push({
-    id: 'plaintext',
-    status: leaked.length ? 'fail' : 'pass',
-    label: 'No readable text left in the encrypted file',
-    detail: leaked.length ? `${leaked.length} sample phrase(s) found unencrypted.` : `${plainSamples.length} sample phrase(s) checked.`,
-  });
-  return checks;
 }
 
 export { inspectPdf, scanOutput };

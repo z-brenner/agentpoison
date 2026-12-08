@@ -4,7 +4,7 @@ AgentPoison is a static web page. All document processing runs in the user's bro
 
 ## Flow of one document
 
-The app has one way of protecting a file: drop it in, get the protected copy. It always keeps the text and structure, adds the copy ID and the notice, and runs the full set of checks. The library (`src/protect.js`) still accepts other options, flattened pages and certificate encryption (steps 3b and 4 below); the app does not offer them, and they are kept for research and their tests.
+The app has one way of protecting a file: drop it in, get the protected copy. It always keeps the text and structure, adds the copy ID and the notice, and runs the full set of checks. `src/protect.js` still accepts flattened pages (the right-hand branch of step 3); the app does not offer it. Certificate encryption was removed in version 0.3; it is in the git history at commit 6d5fd43.
 
 ```
             drop PDF
@@ -19,7 +19,7 @@ The app has one way of protecting a file: drop it in, get the protected copy. It
                │
      ┌─────────▼──────────────────────────────────────────────┐
      │ 3. Mark the copy                                         │
-     │   keep text (the app)       │   flatten (library only)   │
+     │   keep text (the app)       │   flatten (not in the app)  │
      │   markOriginal:             │   flatten (src/protect.js):│
      │   strip scripts/actions/    │   render each page (pdf.js)│
      │   links/stray attachments,  │   embed copy ID in pixels  │
@@ -29,18 +29,14 @@ The app has one way of protecting a file: drop it in, get the protected copy. It
      │   XMP + Info rights (xmp.js), TDMRep reservation         │
      └─────────┬──────────────────────────────────────────────┘
                │
-     ┌─────────▼──────────┐   library only, not in the app:
-     │ 4. Encrypt + wrap  │   packageForRecipients → pubsec.js (CMS, AES-256)
-     └─────────┬──────────┘   → wrapper.js (cover page + encrypted payload)
-               │
-     ┌─────────▼──────────┐   verifyCopy / verifyWrapper (src/verify.js)
-     │ 5. Verify          │   safety scan, re-parse with pdf-lib and pdf.js,
+     ┌─────────▼──────────┐   verifyCopy (src/verify.js)
+     │ 4. Verify          │   safety scan, re-parse with pdf-lib and pdf.js,
      └─────────┬──────────┘   page count and size, notice, text kept, tags,
                │              copy ID read back, also after JPEG,
                │              as a screenshot and in grayscale;
                │              appearance comparison with the original
      ┌─────────▼──────────┐   buildReport / reportHtml / reportJson
-     │ 6. Report + ledger │   (src/report.js); appendRecord (src/ledger.js)
+     │ 5. Report + ledger │   (src/report.js); appendRecord (src/ledger.js)
      └─────────┬──────────┘   hash-chained, in localStorage
                │
             download
@@ -53,17 +49,14 @@ A failed check blocks the download. A "review" result allows it, with the warnin
 | Module | Role | Runs in |
 |---|---|---|
 | `src/main.js` | Interface: drop zone, optional names, results with previews, signed-file dialog, register (ledger), tracing. Calls `protect` with one fixed configuration | Browser |
-| `src/protect.js` | Orchestration, `traceFile`; also flattening, the legacy lock and encryption, which the app does not use | Browser (needs canvas) |
-| `src/protect-core.js` | Environment-neutral pipeline: preflight, active-content stripping, unreachable-object pruning, `markOriginal`, `packageForRecipients`, `checkEncrypted` | Browser and Node (tests) |
+| `src/protect.js` | Orchestration, `traceFile`; also flattening and the legacy lock, which the app does not use | Browser (needs canvas) |
+| `src/protect-core.js` | Environment-neutral pipeline: preflight, active-content stripping, unreachable-object pruning, `markOriginal` | Browser and Node (tests) |
 | `src/verify.js` | Post-processing checks | Browser |
 | `src/report.js` | Per-document report (HTML with its own CSP, and JSON), limitation texts, status labels | Both |
 | `src/ledger.js` | Hash-chained register of issued copies, CSV/JSON export | Both |
 | `src/pdf/inspect.js` | Facts about a PDF without rendering it; output safety scan | Both |
 | `src/pdf/overlay.js` | Vector copy-ID pattern and invisible notice over existing pages | Both |
 | `src/pdf/xmp.js` | XMP packet: Dublin Core rights, XMP Rights Management, W3C TDMRep | Both |
-| `src/pdf/pubsec.js` | ISO 32000-2 public-key security handler | Both |
-| `src/pdf/wrapper.js` | ISO 32000-2 §7.6.7 unencrypted wrapper | Both |
-| `src/crypto/der.js`, `x509.js`, `cms.js` | DER codec, certificate import and assessment, CMS EnvelopedData | Both (Web Crypto) |
 | `src/watermark-core.js` | Copy-ID watermark on RGBA buffers: embed, blind and ledger-assisted detection, known-grid pooling, false-match bounds | Both |
 | `src/watermark.js` | Canvas adapter | Browser |
 | `src/pdfjs.js` | pdf.js loader with eval and XFA disabled | Browser |

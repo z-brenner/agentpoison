@@ -8,7 +8,7 @@ import { PDFDocument, PDFName, degrees } from '@cantoo/pdf-lib';
 import { addOverlay } from '../src/pdf/overlay.js';
 import { inspectPdf } from '../src/pdf/inspect.js';
 import { detectKnownGrid, detectRGBA } from '../src/watermark-core.js';
-import { have } from './helpers/pki.mjs';
+import { have } from './helpers/tools.mjs';
 
 const fixture = (name) => new Uint8Array(readFileSync(new URL(`../bench/fixtures/pdf/${name}`, import.meta.url)));
 const canRender = (() => {

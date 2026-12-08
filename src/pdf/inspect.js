@@ -224,12 +224,9 @@ export async function inspectPdf(bytes) {
 /**
  * Active-content scan of a finished, unencrypted output file.
  * @param {Uint8Array} bytes
- * @param {{allowEmbeddedPayload?: boolean, allowSourceOriginal?: boolean}} [opts]
- *   allowEmbeddedPayload: the encrypted-document wrapper carries exactly one attachment, marked as an
- *   encrypted payload; allowSourceOriginal: an encrypted copy may carry the signed original (AFRelationship /Source)
  * @returns {Promise<{ok:boolean, problems:string[]}>}
  */
-export async function scanOutput(bytes, opts = {}) {
+export async function scanOutput(bytes) {
   const problems = [];
   let doc;
   try {
@@ -239,15 +236,7 @@ export async function scanOutput(bytes, opts = {}) {
   }
   const w = walk(doc);
   for (const f of w.findings) problems.push(f.detail);
-  const payloads = w.embeddedFiles.filter((f) => f.relationship === 'EncryptedPayload');
-  const sources = w.embeddedFiles.filter((f) => f.relationship === 'Source');
-  if (opts.allowEmbeddedPayload) {
-    if (w.embeddedFiles.length !== 1 || payloads.length !== 1) problems.push('the wrapper must carry exactly one encrypted payload');
-  } else if (opts.allowSourceOriginal) {
-    if (w.embeddedFiles.length > 1 || w.embeddedFiles.length !== sources.length) problems.push('only the signed original may be attached');
-  } else if (w.embeddedFiles.length) {
-    problems.push(`${w.embeddedFiles.length} embedded file(s)`);
-  }
+  if (w.embeddedFiles.length) problems.push(`${w.embeddedFiles.length} embedded file(s)`);
   // No object may point outside the file.
   const text = latin1(bytes);
   if (/\/(?:Launch|SubmitForm|GoToR|GoToE|ImportData)\b/.test(text)) problems.push('an action that opens or sends to an outside resource');

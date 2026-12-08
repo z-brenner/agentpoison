@@ -16,7 +16,7 @@ The copy is deterrence and provenance, not access control. It doesn't stop anyon
 
 Nothing here is called "secure" because some AI product failed to read it.
 
-Earlier versions offered three modes, including encryption to recipients' certificates. Encryption needs a certificate from every recipient and opens only in Adobe Acrobat or Reader, so it can't be a one-step tool. The app now does one thing. The encryption code is still in `src/crypto/` and `src/pdf/pubsec.js` with its tests, but the app doesn't use it; see [`docs/cryptographic-protection.md`](docs/cryptographic-protection.md).
+Earlier versions offered three modes, including encryption to recipients' certificates. Encryption needs a certificate from every recipient and opens only in Adobe Acrobat or Reader, so it can't be a one-step tool. The app now does one thing, and the encryption code was removed in version 0.3. It, its tests and its documentation are in the git history at commit 6d5fd43.
 
 ## What it does to a PDF
 
@@ -76,7 +76,7 @@ Serve the build; don't open `dist/index.html` from disk, because browsers block 
 ## Tests
 
 ```bash
-npm test           # unit and integration tests, checked against OpenSSL, pyHanko, qpdf, Poppler, PDFium, MuPDF
+npm test           # unit and integration tests, checked against qpdf, Poppler, PDFium, MuPDF
 ```
 
 ```bash
@@ -88,7 +88,6 @@ Tests that need an external tool skip if it is missing. CI (`.github/workflows/c
 ## Documentation
 
 - [Architecture](docs/architecture.md)
-- [Cryptographic protection](docs/cryptographic-protection.md)
 - [PDF compatibility](docs/pdf-compatibility.md)
 - [Security, privacy and legal model](docs/security-model.md)
 - [Research findings and verdicts per technique](docs/research-findings.md)

@@ -43,8 +43,8 @@ const store = {
 
 // One way of protecting, the same for everyone: keep the text and structure,
 // add the notice and the hidden copy ID, and check the copy against the
-// original before saving it. The library supports other options (flattened
-// pages, certificate encryption); the app deliberately does not offer them.
+// original before saving it. protect() also supports flattened pages and the
+// legacy lock; the app deliberately does not offer them.
 const SETTINGS = { mode: 'verified', pages: 'original', watermark: true, lock: false };
 
 firm.value = store.get('firm', '');
