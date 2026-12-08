@@ -21,26 +21,28 @@ The evidence for "verified" is in `docs/benchmark-results.md` and the automated 
 
 ## Summary
 
-| Technique | Verdict | Mode |
+Since version 0.3 the app has one way of protecting a file: it keeps the text, adds the vector copy-ID pattern, the notice and the rights metadata, and runs every check. The "In the app" column says which techniques that includes. The verdicts on the rest still describe the code and the measurements; they were left out of the app to keep it to one step, not because the verdicts changed.
+
+| Technique | Verdict | In the app |
 |---|---|---|
-| Recipient-certificate encryption (PDF public-key handler, AES-256) | **Implemented but requires additional testing**: encryption verified with pyHanko and OpenSSL; Acrobat opening not tested | Cryptographic |
-| Unencrypted wrapper with encrypted payload (ISO 32000-2 §7.6.7) | **Implemented and verified** (cover page and payload integrity); Acrobat's direct open of the payload not tested | Cryptographic |
-| Advisory permissions (print, copy) | **Implemented and verified**, labelled advisory | Cryptographic |
-| Invisible copy-ID watermark in page images (flattened pages) | **Implemented and verified**, with measured limits | Flatten option |
-| Vector copy-ID pattern over original pages | **Implemented and verified**, with measured limits | Default |
-| AI notice as invisible text (render mode 3) | **Implemented and verified** for text extractors; its effect on AI behaviour is **experimental** | All |
-| XMP rights metadata and W3C TDMRep reservation | **Implemented and verified** (well-formed, present); legal effect jurisdiction-dependent | All |
-| Hash-chained local register (chain of custody) | **Implemented and verified** | All |
-| Per-document verification report | **Implemented and verified** | Verified |
-| Active-content stripping and output safety scan | **Implemented and verified** | All |
-| Flattening to images to remove the text layer | **Implemented and verified**, but opt-in: OCR and vision models still read it, and it breaks accessibility | Option |
+| Recipient-certificate encryption (PDF public-key handler, AES-256) | **Implemented but requires additional testing**: encryption verified with pyHanko and OpenSSL; Acrobat opening not tested | No (library only) |
+| Unencrypted wrapper with encrypted payload (ISO 32000-2 §7.6.7) | **Implemented and verified** (cover page and payload integrity); Acrobat's direct open of the payload not tested | No (library only) |
+| Advisory permissions (print, copy) | **Implemented and verified**, labelled advisory | No (library only) |
+| Invisible copy-ID watermark in page images (flattened pages) | **Implemented and verified**, with measured limits | No (library only) |
+| Vector copy-ID pattern over original pages | **Implemented and verified**, with measured limits | Yes |
+| AI notice as invisible text (render mode 3) | **Implemented and verified** for text extractors; its effect on AI behaviour is **experimental** | Yes |
+| XMP rights metadata and W3C TDMRep reservation | **Implemented and verified** (well-formed, present); legal effect jurisdiction-dependent | Yes |
+| Hash-chained local register (chain of custody) | **Implemented and verified** | Yes |
+| Per-document verification report | **Implemented and verified** | Yes |
+| Active-content stripping and output safety scan | **Implemented and verified** | Yes |
+| Flattening to images to remove the text layer | **Implemented and verified**, but opt-in: OCR and vision models still read it, and it breaks accessibility | No (library only) |
 | Optional content groups (OCGs) to hide or alternate content | **Incompatible with project requirements** | — |
 | Standard-handler password encryption with an open password | **Incompatible with project requirements** for default use (recipient interaction; password must travel separately) | — |
-| Empty-password "owner" lock | Kept as an off-by-default legacy option; **not a protection** | Option |
+| Empty-password "owner" lock | Kept as an off-by-default legacy option; **not a protection** | No (library only) |
 | Selective encryption (attachments only, EFF crypt filter) | **Technically infeasible** for this purpose: readers refuse public-key files outright | — |
 | Digital signature / certification of the output | **Incompatible with project requirements** for now: needs a signing key in the browser | — |
 | PDF/A conformance for outputs | **Incompatible** with TDMRep and the encrypted modes; originals that are PDF/A are flagged | — |
-| PDF/UA preservation | **Implemented and verified** in keep-text mode; lost when flattening (warned) | Default |
+| PDF/UA preservation | **Implemented and verified** in keep-text mode; lost when flattening (warned) | Yes |
 | Adversarial perturbations against vision models | **Technically infeasible** to do reliably at a readable quality; not built | — |
 | Font remapping and glyph scrambling (text extracts as gibberish) | **Incompatible with project requirements** (breaks search, accessibility, copy; parser trick) | — |
 | Prompt-injection text aimed at AI models | **Incompatible with project requirements** beyond a truthful notice | — |

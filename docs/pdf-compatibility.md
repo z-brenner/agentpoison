@@ -1,10 +1,10 @@
 # PDF compatibility
 
-What each output opens in, what it keeps, and what was tested. "Tested" means measured in this repository by automated tests or `bench/evaluate.py`. "Documented" means from the vendor's documentation, not tested here. Numbers are in `docs/benchmark-results.md`.
+What each output opens in, what it keeps, and what was tested. The app produces one kind of output, the protected copy ("keep text"). The flattened and Cryptographic columns describe library options the app offered before version 0.3 and no longer does; they are kept because the measurements still describe that code. "Tested" means measured in this repository by automated tests or `bench/evaluate.py`. "Documented" means from the vendor's documentation, not tested here. Numbers are in `docs/benchmark-results.md`.
 
 ## Engines and readers
 
-| Engine (products using it) | Standard / Verified copy | Flattened copy | Cryptographic: wrapper | Cryptographic: encrypted document |
+| Engine (products using it) | Protected copy (the app) | Flattened copy (library only) | Cryptographic: wrapper (library only) | Cryptographic: encrypted document (library only) |
 |---|---|---|---|---|
 | PDFium (Chrome, Edge, many Android viewers) | Opens; text, tags, copy ID: **tested** | Opens: **tested** | Opens, cover page: **tested** | Refused ("Unsupported security scheme"): **tested** |
 | PDF.js (Firefox, many web viewers) | **Tested** | **Tested** | **Tested** | Refused ("unknown encryption method"): **tested** |
@@ -21,7 +21,7 @@ Chrome, Edge and Firefox were not run as complete products. Their PDF engines (P
 
 ## What each output keeps
 
-| Feature | Standard / Verified ("keep text", default) | Flattened (advanced) | Cryptographic (after decryption) |
+| Feature | Protected copy (the app) | Flattened (library only) | Cryptographic, after decryption (library only) |
 |---|---|---|---|
 | Page size, count, order, rotation, crop box | Kept (tested, including 90/180/270° rotation with a crop box) | Kept | Kept |
 | Appearance | Kept. The copy-ID cells lower white by 1–3 levels out of 255. PSNR against the original is reported per fixture | Re-rendered as JPEG; softer at high zoom | As Standard |
@@ -41,18 +41,18 @@ Chrome, Edge and Firefox were not run as complete products. Their PDF engines (P
 
 The app detects signature fields and certification signatures on input and stops to ask before marking such a file:
 
-- **Standard and Verified:** the copy is written from a re-saved document, so its signatures no longer validate (pyHanko: `intact: false`, measured on the signed fixture). The dialog and report say this. Keep and send the signed original separately if the signature matters.
-- **Cryptographic:** the untouched original is attached inside the encrypted payload (`AFRelationship /Source`). The recipient gets a byte-identical copy whose signature validates (measured).
+- **The app's protected copy:** the copy is written from a re-saved document, so its signatures no longer validate (pyHanko: `intact: false`, measured on the signed fixture). The dialog and report say this. Keep and send the signed original separately if the signature matters.
+- **Cryptographic (library only):** the untouched original is attached inside the encrypted payload (`AFRelationship /Source`). The recipient gets a byte-identical copy whose signature validates (measured).
 
 ## Encrypted inputs
 
-Password-protected inputs are refused in keep-text mode, because the app won't strip someone else's encryption. Encrypt-for-recipients inputs (PubSec) can't be opened by the app at all.
+Password-protected inputs are refused, because the app won't strip someone else's encryption. Encrypt-for-recipients inputs (PubSec) can't be opened by the app at all.
 
 ## Court filing and productions
 
-- **Do not file any AgentPoison output.** CM/ECF rejects encrypted PDFs and PDFs with attachments. Some local rules also reject any security setting, and some require text-searchable PDFs.
+- **Do not file any AgentPoison output.** File the original. (CM/ECF also rejects encrypted PDFs and PDFs with attachments, which only the library's Cryptographic option produced.)
 - **Flattened copies** fail text-searchability rules and are unsuitable for ESI productions under FRCP 34(b)(2)(E)(ii).
-- **Standard and Verified copies** are ordinary searchable PDFs, but they carry an invisible notice and a copy ID. File the original.
+- **The app's protected copies** are ordinary searchable PDFs, but they carry an invisible notice and a copy ID. File the original.
 
 Citations are in `docs/security-model.md`.
 

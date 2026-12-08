@@ -1,6 +1,8 @@
 # Cryptographic protection
 
-This is how the Cryptographic mode works, what it guarantees and what it doesn't, and what is still unverified.
+> **Status: not in the app.** From version 0.3 the app has one way of protecting a file, with no options, and doesn't offer encryption. Encryption to recipients' certificates needs a certificate from every recipient and opens only in Adobe Acrobat or Reader, so it can't be a one-step tool. The code (`src/crypto/`, `src/pdf/pubsec.js`, `src/pdf/wrapper.js`) and its tests are kept, and this document describes them as they were measured in version 0.2.
+
+This is how the Cryptographic mode worked, what it guarantees and what it doesn't, and what is still unverified.
 
 ## In one paragraph
 

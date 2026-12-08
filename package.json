@@ -1,8 +1,8 @@
 {
   "name": "agentpoison",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Browser tool that prepares PDFs for sending: an AI notice, a traceable copy ID, and optional encryption to recipients' certificates. Runs entirely on your own computer.",
+  "description": "Drop in a PDF, get a protected copy: an AI notice and a traceable copy ID, checked against the original. Runs entirely on your own computer.",
   "license": "MIT",
   "type": "module",
   "scripts": {

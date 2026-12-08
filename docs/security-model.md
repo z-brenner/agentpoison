@@ -2,13 +2,13 @@
 
 ## What AgentPoison is, in security terms
 
-| Mode | Security property | Not a property |
-|---|---|---|
-| Standard | Provenance (copy ID), notice, machine-readable rights reservation | Confidentiality. Anyone with the file can read it, and so can any AI it is uploaded to |
-| Compatibility Verified | The same as Standard, plus evidence that the copy opens, keeps its text and still carries a readable copy ID | Confidentiality |
-| Cryptographic | Confidentiality against anyone without a recipient's private key, including email systems, cloud storage and AI services the file is forwarded to | Control over what an authorised recipient does after opening it |
+The app has one way of protecting a file. Its output has these properties:
 
-The app never calls a mode "secure" because a particular AI product fails on it. A product that can't read a file today may read it tomorrow. The only confidentiality claim is the cryptographic one, and it rests on AES-256 and the recipient's key, not on any parser's behaviour.
+| Security property | Not a property |
+|---|---|
+| Provenance (copy ID), a notice to AI tools, a machine-readable rights reservation, and evidence from the checks that the copy opens, keeps its text and still carries a readable copy ID | Confidentiality. Anyone with the file can read it, and so can any AI it is uploaded to |
+
+The app never calls its output "secure" because a particular AI product fails on it. A product that can't read a file today may read it tomorrow. The app makes no confidentiality claim. Versions before 0.3 also offered certificate encryption, which does provide confidentiality against anyone without a recipient's private key; that code is kept as a library and described in `docs/cryptographic-protection.md`, and the sections below that mention Cryptographic mode apply to it, not to the app.
 
 ## Threat model
 
@@ -65,10 +65,9 @@ Any modification invalidates a digital signature's byte-range digest. The app:
 
 1. detects signature fields and certification (DocMDP) on input;
 2. stops and asks before marking a signed file, and explains that the copy's signatures will no longer validate;
-3. in Cryptographic mode, attaches the untouched signed original inside the encrypted payload. The bench confirms it is byte-identical and that pyHanko validates its signature as intact;
-4. records in the report that the copy's signatures are not valid.
+3. records in the report that the copy's signatures are not valid.
 
-It never silently re-saves a signed PDF.
+It never silently re-saves a signed PDF, and it never changes the user's original file. If the recipient needs a valid signature, send the signed original. (The version 0.2 Cryptographic mode enclosed the signed original, unchanged, inside the encrypted copy; the app no longer has that mode.)
 
 ## Dependencies
 
@@ -100,7 +99,7 @@ This section separates verified requirements, quoted from primary sources, from 
 ### Recommendations (judgement, not requirements)
 
 - Never file a protected copy with a court. File the original. The cover page, report and limitations panel say this.
-- Do not use flattened copies for discovery productions or for anything subject to accessibility obligations. The default mode keeps text and tags for this reason.
+- Do not use flattened copies for discovery productions or for anything subject to accessibility obligations. The app keeps text and tags for this reason and doesn't offer flattening.
 - Tell recipients that copies carry a notice and a copy ID. A suggested cover-letter sentence is in `docs/research-2026-12.md`. Disclosure strengthens deterrence and answers any concealment claim. The notice is invisible but not secret: select-all reveals it.
 - Agree on the format of electronic service, including certificate encryption, with opposing counsel in writing before relying on it (FRCP 5(b)(2)(E)). Consider a protective-order clause on AI use (examples in `docs/research-2026-12.md`).
 - Treat a watermark match as evidence that a recovered copy derives from a particular issued copy. Corroborate before alleging misconduct. False-match bounds are printed with each reading and measured in `docs/benchmark-results.md`.

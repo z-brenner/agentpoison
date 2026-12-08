@@ -6,7 +6,7 @@ import { openPdf, renderPage, release } from './pdfjs.js';
 import { reportHtml, reportJson, OVERALL_LABEL, STATUS_LABEL } from './report.js';
 import { appendRecord, verifyChain, migrateLegacy, toCsv, toJson, findCopy } from './ledger.js';
 
-const APP_VERSION = '0.2.0';
+const APP_VERSION = '0.3.0';
 const $ = (id) => document.getElementById(id);
 const firm = $('firm');
 const recipient = $('recipient');
