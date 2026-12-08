@@ -33,7 +33,7 @@ export const VECTOR_TINT = { r: 1, g: 1, b: 3 };
 // 'pairs' (3.5 x 2 in tile). The shorter 'cells' tile (2 x 1.75 in) is read
 // but not written: at this tint it failed the app's own blind read-back on
 // some pages, and at twice the tint it was still weaker than 'pairs' on a
-// half-size screenshot (docs/error-rates.md).
+// half-size screenshot (docs/error-rates.md, section 3).
 export const DEFAULT_LAYOUT = 'pairs';
 const INSET = 0.08; // fraction of the cell left untinted on each side
 const CHAMFER = 0.6; // points cut from each cell corner (see above)

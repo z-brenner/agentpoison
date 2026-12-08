@@ -225,6 +225,10 @@ test('candidate choice: register matches decide, two issued IDs matching give no
   assert.equal(pick([c('CAFEBABE00', 'ledger', 3, 1e-15), c('0123456789', 'ledger', 3, 1e-12)], 56, 2, known, 6160), null);
   // Without a register, two exact blind reads of different IDs are ambiguous.
   assert.equal(pick([c('1234567890', 'blind', 21), c('CAFEBABE00', 'blind', 18)], 112, 0, null), null);
+  // A rival blind read at least half as strong as the best gives no answer;
+  // a much weaker one does not block it.
+  assert.equal(pick([c('1234567890', 'blind', 10), c('CAFEBABE01', 'blind', 5.3)], 56, 0, null), null);
+  assert.equal(pick([c('1234567890', 'blind', 12), c('CAFEBABE01', 'blind', 3)], 56, 0, null).id, '1234567890');
   // A blind read is reported when no register match was found.
   assert.equal(pick([c('1234567890', 'blind', 21)], 56, 2, known).id, '1234567890');
   // Weak blind reads are ignored; an unregistered one needs more signal.
