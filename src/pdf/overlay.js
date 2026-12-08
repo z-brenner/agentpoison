@@ -30,10 +30,10 @@ import { printable, wrap } from './text.js';
 // after the benchmark: the colour signal had been a third weaker than the
 // image watermark's, with visibility to spare (docs/benchmark-results.md).
 export const VECTOR_TINT = { r: 1, g: 1, b: 3 };
-// 'pairs' (3.5 x 2 in tile). The shorter 'cells' tile (2 x 1.75 in) is read
-// but not written: at this tint it failed the app's own blind read-back on
-// some pages, and at twice the tint it was still weaker than 'pairs' on a
-// half-size screenshot (docs/error-rates.md, section 3).
+// 'pairs' (3.5 x 2 in tile). The shorter 'cells' tile (2 x 1.75 in) is
+// neither written nor read by default; it is kept for the benchmark, where it
+// read worse than 'pairs' and its blind readings returned wrong IDs
+// (docs/error-rates.md, section 3).
 export const DEFAULT_LAYOUT = 'pairs';
 const INSET = 0.08; // fraction of the cell left untinted on each side
 const CHAMFER = 0.6; // points cut from each cell corner (see above)
@@ -42,8 +42,8 @@ const n = (x) => (Math.round(x * 1000) / 1000).toString();
 
 /**
  * Tinted cells for one page, as rectangles in the page's visual space (points
- * from top left). layout: 'cells' (version 0.4 default) or 'pairs' (earlier
- * copies); see watermark-core.js.
+ * from top left). layout: 'pairs' (what the app writes) or 'cells' (tested
+ * for 0.4, not shipped); see watermark-core.js.
  */
 export function tintedCells(copyId, width, height, layout = DEFAULT_LAYOUT) {
   const { tinted, cols, rows } = tilePattern(copyId, layout);
