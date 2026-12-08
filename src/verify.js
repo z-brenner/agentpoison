@@ -87,7 +87,7 @@ export async function verifyCopy(p) {
   const outFacts = await inspectPdf(p.output);
 
   // Structure and safety
-  const scan = await scanOutput(p.output, { allowSourceOriginal: p.allowSourceOriginal });
+  const scan = await scanOutput(p.output);
   checks.push(
     check('safety', 'active-content', 'No scripts, automatic actions or stray attachments', scan.ok ? 'pass' : 'fail', scan.ok ? `Checked every object in the file.${outFacts.links ? ` ${outFacts.links} web link(s) kept; they open only when clicked.` : ''}` : scan.problems.join('; ')),
   );
@@ -213,36 +213,5 @@ export async function verifyCopy(p) {
     if (orig) await orig.task.destroy();
   }
   checks.push(check('info', 'time', 'Checks took', 'info', `${((performance.now() - t0) / 1000).toFixed(1)} s in this browser.`));
-  return checks;
-}
-
-/**
- * Checks of a certificate-encrypted copy's wrapper in this browser: it opens,
- * shows the cover page, and carries the encrypted document unchanged.
- */
-export async function verifyWrapper(wrapper, encrypted) {
-  const checks = [];
-  const scan = await scanOutput(wrapper, { allowEmbeddedPayload: true });
-  checks.push(check('safety', 'wrapper-active', 'Cover document carries no scripts, actions or links', scan.ok ? 'pass' : 'fail', scan.ok ? 'One attachment: the encrypted document.' : scan.problems.join('; ')));
-  let opened;
-  try {
-    opened = await openPdf(wrapper);
-  } catch (err) {
-    checks.push(check('structure', 'wrapper-open', 'Cover page opens in pdf.js', 'fail', err.message));
-    return checks;
-  }
-  try {
-    const text = await pageText(await opened.doc.getPage(1));
-    checks.push(check('structure', 'wrapper-open', 'Cover page opens in pdf.js', /Encrypted document/i.test(text) ? 'pass' : 'fail', 'Readers that cannot decrypt show the cover page and its instructions.'));
-    const atts = await opened.doc.getAttachments();
-    let same = false;
-    for (const [id] of atts ?? []) {
-      const bytes = await opened.doc.getAttachmentContent?.(id);
-      if (bytes && bytes.length === encrypted.length && bytes.every((v, i) => v === encrypted[i])) same = true;
-    }
-    checks.push(check('structure', 'wrapper-payload', 'Encrypted document is attached unchanged', same ? 'pass' : 'fail', same ? `${(encrypted.length / 1024).toFixed(0)} KB.` : 'The attachment does not match.'));
-  } finally {
-    await opened.task.destroy();
-  }
   return checks;
 }

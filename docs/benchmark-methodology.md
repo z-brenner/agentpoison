@@ -24,19 +24,12 @@ The bench measures what the app produces, with tools that are independent of the
 
 The production build (`dist/`) is served on 127.0.0.1 and driven in Playwright's Chromium, exactly as a user would use it:
 
-1. Fill in sender and recipient.
-2. Pick the mode and the pages option.
-3. For Cryptographic mode, import a test RSA certificate.
-4. Drop each fixture and save the download, the app's JSON report and, for Cryptographic mode, the encrypted document by itself.
+1. Open "Add your name and the recipient" and fill in both.
+2. Drop each fixture and save the download and the app's JSON report.
 
-There are four configurations:
+The app has one way of protecting a file, so there is one configuration (`app`). Versions before 0.3 had four (Standard, Verified, Verified flattened, Cryptographic); their results are in the git history, at commit 6d5fd43.
 
-- Standard, keep text
-- Verified, keep text
-- Verified, flattened
-- Cryptographic, keep text
-
-That gives 48 runs. Each run records the wall time from drop to finished result, minus any time a dialog waited for a click. Every network request the page makes is recorded. The results go to `bench/results/app-runs.json`. Outputs go to `bench/out/`, which is not committed because it is regenerated on every run.
+That gives 12 runs. Each run records the wall time from drop to finished result, minus any time a dialog waited for a click. Every network request the page makes is recorded. The results go to `bench/results/app-runs.json`. Outputs go to `bench/out/`, which is not committed because it is regenerated on every run.
 
 ## Step 2: evaluate independently (`bench/evaluate.py`)
 
@@ -78,12 +71,7 @@ Each extraction yields:
 
 The same two reads on the unmarked originals count false positives.
 
-**Cryptographic mode:**
-
-- What the eight extractors and OCR get from the wrapper, which is the file actually sent.
-- Whether each engine refuses the encrypted document, with its error message.
-- Decryption with pyHanko and the recipient's private key, followed by the full extraction and fidelity suite on the decrypted file (the recipient's view).
-- For the signed fixture: whether the signed original inside is byte-identical, and pyHanko's validation of its signature.
+**Signed input:** pyHanko's validation of the copy's signatures. They are expected to fail: the copy is a changed document, and the app says so before making it.
 
 The results go to `bench/results/evaluation.json`, and `bench/summarize.py` prints the tables used in `docs/benchmark-results.md`.
 
@@ -116,10 +104,10 @@ The results go to `bench/results/watermark.json`.
 
 ## How to read the numbers
 
-- **Recovery is exposure, not protection.** Standard and Verified copies keep the text on purpose, so near-100% recovery is the intended result. Only the encrypted document's figures speak to confidentiality.
+- **Recovery is exposure, not protection.** The app's copies keep the text on purpose, so near-100% recovery is the intended result. Nothing in this bench speaks to confidentiality, because the app claims none.
 - **"Read" for the copy ID means the correct ID, not just any ID.** A wrong ID is reported as such. Earlier runs found some; they and the fixes are described in `docs/benchmark-results.md`.
 - **A blind false-match bound is computed for every reading:** the number of trials divided by 2^16. A register-assisted bound is the number of trials × the number of IDs in the register × V(56,3) / 2^56, where V(56,3) = 29,317 is the number of 56-bit words within Hamming distance 3. Observing 0 false positives in n trials gives a 95% upper bound of about 3/n on the per-trial rate (the rule of three). It does not prove the rate is zero.
-- **PSNR above about 40 dB** is generally invisible on text pages. The flattened copies' 21–28 dB comes mostly from re-rasterising text: anti-aliasing and JPEG ringing at glyph edges. It is visible as softness at high zoom, not at reading size. The app's own appearance check flags it.
+- **PSNR above about 40 dB** is generally invisible on text pages.
 - **Timing** is from one machine (a 4-core cloud container) and is indicative only.
 
 ## What is not measured
@@ -141,7 +129,7 @@ npm ci && npm run build
 ```
 
 ```bash
-node bench/run-app.mjs          # step 1: 48 runs, about 2 minutes
+node bench/run-app.mjs          # step 1: 12 runs, under a minute
 ```
 
 ```bash

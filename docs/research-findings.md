@@ -21,26 +21,28 @@ The evidence for "verified" is in `docs/benchmark-results.md` and the automated 
 
 ## Summary
 
-| Technique | Verdict | Mode |
+Since version 0.3 the app has one way of protecting a file: it keeps the text, adds the vector copy-ID pattern, the notice and the rights metadata, and runs every check. The "In the app" column says which techniques that includes. Certificate encryption, the wrapper and the advisory permissions were removed from the code in 0.3, to keep the app to one step, not because their verdicts changed; the code and measurements are in the git history at commit 6d5fd43. Flattening and the legacy lock are still in `src/protect.js` but not offered.
+
+| Technique | Verdict | In the app |
 |---|---|---|
-| Recipient-certificate encryption (PDF public-key handler, AES-256) | **Implemented but requires additional testing**: encryption verified with pyHanko and OpenSSL; Acrobat opening not tested | Cryptographic |
-| Unencrypted wrapper with encrypted payload (ISO 32000-2 §7.6.7) | **Implemented and verified** (cover page and payload integrity); Acrobat's direct open of the payload not tested | Cryptographic |
-| Advisory permissions (print, copy) | **Implemented and verified**, labelled advisory | Cryptographic |
-| Invisible copy-ID watermark in page images (flattened pages) | **Implemented and verified**, with measured limits | Flatten option |
-| Vector copy-ID pattern over original pages | **Implemented and verified**, with measured limits | Default |
-| AI notice as invisible text (render mode 3) | **Implemented and verified** for text extractors; its effect on AI behaviour is **experimental** | All |
-| XMP rights metadata and W3C TDMRep reservation | **Implemented and verified** (well-formed, present); legal effect jurisdiction-dependent | All |
-| Hash-chained local register (chain of custody) | **Implemented and verified** | All |
-| Per-document verification report | **Implemented and verified** | Verified |
-| Active-content stripping and output safety scan | **Implemented and verified** | All |
-| Flattening to images to remove the text layer | **Implemented and verified**, but opt-in: OCR and vision models still read it, and it breaks accessibility | Option |
+| Recipient-certificate encryption (PDF public-key handler, AES-256) | **Implemented but requires additional testing**: encryption verified with pyHanko and OpenSSL; Acrobat opening not tested | Removed in 0.3 |
+| Unencrypted wrapper with encrypted payload (ISO 32000-2 §7.6.7) | **Implemented and verified** (cover page and payload integrity); Acrobat's direct open of the payload not tested | Removed in 0.3 |
+| Advisory permissions (print, copy) | **Implemented and verified**, labelled advisory | Removed in 0.3 |
+| Invisible copy-ID watermark in page images (flattened pages) | **Implemented and verified**, with measured limits | No |
+| Vector copy-ID pattern over original pages | **Implemented and verified**, with measured limits | Yes |
+| AI notice as invisible text (render mode 3) | **Implemented and verified** for text extractors; its effect on AI behaviour is **experimental** | Yes |
+| XMP rights metadata and W3C TDMRep reservation | **Implemented and verified** (well-formed, present); legal effect jurisdiction-dependent | Yes |
+| Hash-chained local register (chain of custody) | **Implemented and verified** | Yes |
+| Per-document verification report | **Implemented and verified** | Yes |
+| Active-content stripping and output safety scan | **Implemented and verified** | Yes |
+| Flattening to images to remove the text layer | **Implemented and verified**, but opt-in: OCR and vision models still read it, and it breaks accessibility | No |
 | Optional content groups (OCGs) to hide or alternate content | **Incompatible with project requirements** | — |
 | Standard-handler password encryption with an open password | **Incompatible with project requirements** for default use (recipient interaction; password must travel separately) | — |
-| Empty-password "owner" lock | Kept as an off-by-default legacy option; **not a protection** | Option |
+| Empty-password "owner" lock | Kept as an off-by-default legacy option; **not a protection** | No |
 | Selective encryption (attachments only, EFF crypt filter) | **Technically infeasible** for this purpose: readers refuse public-key files outright | — |
 | Digital signature / certification of the output | **Incompatible with project requirements** for now: needs a signing key in the browser | — |
 | PDF/A conformance for outputs | **Incompatible** with TDMRep and the encrypted modes; originals that are PDF/A are flagged | — |
-| PDF/UA preservation | **Implemented and verified** in keep-text mode; lost when flattening (warned) | Default |
+| PDF/UA preservation | **Implemented and verified** in keep-text mode; lost when flattening (warned) | Yes |
 | Adversarial perturbations against vision models | **Technically infeasible** to do reliably at a readable quality; not built | — |
 | Font remapping and glyph scrambling (text extracts as gibberish) | **Incompatible with project requirements** (breaks search, accessibility, copy; parser trick) | — |
 | Prompt-injection text aimed at AI models | **Incompatible with project requirements** beyond a truthful notice | — |
@@ -49,7 +51,7 @@ The evidence for "verified" is in `docs/benchmark-results.md` and the automated 
 
 ## Detail
 
-### Recipient-certificate encryption
+### Recipient-certificate encryption (removed in 0.3)
 
 1. **Effect on AI**: strong against anyone without a recipient's private key. AES-256 with a key sealed to the recipient's public key: no AI service can read what it cannot decrypt. None against the recipient: once they open it, they hold a plaintext PDF.
 2. **Readers**: Acrobat and Acrobat Reader, and per vendor documentation Foxit and PDF-XChange. Not browsers, Preview, Poppler, MuPDF or phones. Measured: PDFium, PDF.js, Poppler, MuPDF, qpdf and pypdf refuse it.
@@ -58,9 +60,9 @@ The evidence for "verified" is in `docs/benchmark-results.md` and the automated 
 5. **Bypass**: needs the private key. Permissions are advisory once opened.
 6. **Standards and ethics**: ISO 32000-2 §7.6.5, RFC 5652. Clean.
 
-Sources: ISO 32000-2:2020 §7.6.5; Adobe, *Acrobat Document Security algorithm support*; PDFlib KB on certificate security; PDFium `cpdf_parser.cpp`, PDF.js `crypto.js`, Poppler `SecurityHandler.cc`. More in `docs/cryptographic-protection.md`.
+Sources: ISO 32000-2:2020 §7.6.5; Adobe, *Acrobat Document Security algorithm support*; PDFlib KB on certificate security; PDFium `cpdf_parser.cpp`, PDF.js `crypto.js`, Poppler `SecurityHandler.cc`. More in `docs/cryptographic-protection.md` at commit 6d5fd43.
 
-### Unencrypted wrapper (§7.6.7)
+### Unencrypted wrapper (§7.6.7) (removed in 0.3)
 
 1. **Effect on AI**: an AI given the file sees one cover page. The bench measures what each extractor recovers from the wrapper.
 2. **Readers**: every reader opens the wrapper. Whether Acrobat opens the payload directly is not tested.

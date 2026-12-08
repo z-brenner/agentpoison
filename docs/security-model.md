@@ -2,13 +2,13 @@
 
 ## What AgentPoison is, in security terms
 
-| Mode | Security property | Not a property |
-|---|---|---|
-| Standard | Provenance (copy ID), notice, machine-readable rights reservation | Confidentiality. Anyone with the file can read it, and so can any AI it is uploaded to |
-| Compatibility Verified | The same as Standard, plus evidence that the copy opens, keeps its text and still carries a readable copy ID | Confidentiality |
-| Cryptographic | Confidentiality against anyone without a recipient's private key, including email systems, cloud storage and AI services the file is forwarded to | Control over what an authorised recipient does after opening it |
+The app has one way of protecting a file. Its output has these properties:
 
-The app never calls a mode "secure" because a particular AI product fails on it. A product that can't read a file today may read it tomorrow. The only confidentiality claim is the cryptographic one, and it rests on AES-256 and the recipient's key, not on any parser's behaviour.
+| Security property | Not a property |
+|---|---|
+| Provenance (copy ID), a notice to AI tools, a machine-readable rights reservation, and evidence from the checks that the copy opens, keeps its text and still carries a readable copy ID | Confidentiality. Anyone with the file can read it, and so can any AI it is uploaded to |
+
+The app never calls its output "secure" because a particular AI product fails on it. A product that can't read a file today may read it tomorrow. The app makes no confidentiality claim. Version 0.2 also offered certificate encryption, which does provide confidentiality against anyone without a recipient's private key. It was removed in version 0.3 because it couldn't be made a one-step tool; the code and its documentation are in the git history at commit 6d5fd43.
 
 ## Threat model
 
@@ -39,11 +39,9 @@ The app never calls a mode "secure" because a particular AI product fails on it.
 
 ## Keys and randomness
 
-- **Copy IDs, AES file keys, seeds, CMS content-encryption keys, IVs and ephemeral EC keys** all come from `crypto.getRandomValues` or Web Crypto key generation. `Math.random` is not used for anything security-relevant. pdf-lib uses it only to suffix resource names, and as an IV fallback in environments without Web Crypto, which no supported browser lacks.
-- **No private keys are collected.** Certificate import refuses PKCS#12, PEM private keys and encrypted S/MIME messages, and says why. No code path in the app reads a private key.
-- **Keys are not stored in documents.** The Cryptographic output contains only per-recipient envelopes. The file key exists in memory during encryption only.
-- **RSA PKCS#1 v1.5 encryption** uses only the public key, so Bleichenbacher-type padding-oracle attacks, which target decryption, do not apply to this side. The BigInt modular exponentiation is not constant-time. That is acceptable here, because it runs once, locally, on a value nobody else can time.
-- **The legacy "lock" option** (an empty-password AES lock) is off by default and is labelled as a request to software, not protection.
+- **Copy IDs** come from `crypto.getRandomValues`. `Math.random` is not used for anything security-relevant. pdf-lib uses it only to suffix resource names, and as an IV fallback in environments without Web Crypto, which no supported browser lacks.
+- **No keys or certificates are handled.** The app asks for none and stores none.
+- **The legacy "lock"** (an empty-password AES lock) remains in `src/protect.js` but the app doesn't use it. It was always labelled as a request to software, not protection.
 
 ## Document safety
 
@@ -57,7 +55,7 @@ The app never calls a mode "secure" because a particular AI product fails on it.
 - **The input's active content is stripped.** Scripts, automatic actions, non-web links, media and attachments are removed from the marked copy, and unreachable objects are pruned so nothing lingers in the file.
 - **No parser tricks.** The app does not rely on, or deliberately create, differences between PDF parsers. The vector copy ID is a set of ordinary filled paths in an `/Artifact` marked-content sequence. The notice is ordinary text in rendering mode 3, the same mechanism OCR software uses for its invisible text layer. When the bench found that MuPDF read the copy-ID rectangles as highlighter marks and split words for pymupdf4llm, the shapes were changed to remove the effect, not kept as an "advantage".
 - **pdf.js runs with `isEvalSupported: false` and XFA disabled.** Its QuickJS engine for in-PDF JavaScript is not shipped.
-- **Input is untrusted.** It is parsed by pdf-lib and pdf.js inside the browser sandbox. The certificate parser is a bounded DER reader (depth- and length-checked) written for this app. Malformed certificates raise import errors and never execute anything.
+- **Input is untrusted.** It is parsed by pdf-lib and pdf.js inside the browser sandbox.
 
 ## Signed PDFs
 
@@ -65,10 +63,9 @@ Any modification invalidates a digital signature's byte-range digest. The app:
 
 1. detects signature fields and certification (DocMDP) on input;
 2. stops and asks before marking a signed file, and explains that the copy's signatures will no longer validate;
-3. in Cryptographic mode, attaches the untouched signed original inside the encrypted payload. The bench confirms it is byte-identical and that pyHanko validates its signature as intact;
-4. records in the report that the copy's signatures are not valid.
+3. records in the report that the copy's signatures are not valid.
 
-It never silently re-saves a signed PDF.
+It never silently re-saves a signed PDF, and it never changes the user's original file. If the recipient needs a valid signature, send the signed original. (The version 0.2 Cryptographic mode enclosed the signed original, unchanged, inside the encrypted copy; that mode was removed in 0.3.)
 
 ## Dependencies
 
@@ -100,7 +97,7 @@ This section separates verified requirements, quoted from primary sources, from 
 ### Recommendations (judgement, not requirements)
 
 - Never file a protected copy with a court. File the original. The cover page, report and limitations panel say this.
-- Do not use flattened copies for discovery productions or for anything subject to accessibility obligations. The default mode keeps text and tags for this reason.
+- Do not use flattened copies for discovery productions or for anything subject to accessibility obligations. The app keeps text and tags for this reason and doesn't offer flattening.
 - Tell recipients that copies carry a notice and a copy ID. A suggested cover-letter sentence is in `docs/research-2026-12.md`. Disclosure strengthens deterrence and answers any concealment claim. The notice is invisible but not secret: select-all reveals it.
 - Agree on the format of electronic service, including certificate encryption, with opposing counsel in writing before relying on it (FRCP 5(b)(2)(E)). Consider a protective-order clause on AI use (examples in `docs/research-2026-12.md`).
 - Treat a watermark match as evidence that a recovered copy derives from a particular issued copy. Corroborate before alleging misconduct. False-match bounds are printed with each reading and measured in `docs/benchmark-results.md`.

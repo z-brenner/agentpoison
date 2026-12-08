@@ -1,14 +1,7 @@
-// Protects a PDF in one of three modes. Everything runs in this browser;
-// nothing is uploaded.
-//
-//   Standard                 copy ID, AI notice and rights metadata, with a
-//                            short check of the result. Deterrence and
-//                            provenance, no recipient steps.
-//   Compatibility Verified   the same copy, plus the extended checks in
-//                            verify.js and a per-document report.
-//   Cryptographic            the marked copy encrypted to recipients'
-//                            certificates (PDF public-key security, AES-256)
-//                            inside an unencrypted cover document.
+// Protects a PDF. Everything runs in this browser; nothing is uploaded.
+// The app always uses mode 'verified' with pages 'original': copy ID, AI
+// notice and rights metadata, then the extended checks in verify.js and a
+// per-document report. Mode 'standard' runs only the short checks.
 //
 // Pages are handled one of two ways:
 //   original  "Keep text and structure": the copy ID is drawn over the
@@ -20,7 +13,7 @@
 //             extraction then returns only the notice, but anyone with OCR
 //             or a vision model can still read the pictures.
 
-import { PDFDocument, StandardFonts, setTextRenderingMode, TextRenderingMode, AFRelationship } from '@cantoo/pdf-lib';
+import { PDFDocument, StandardFonts, setTextRenderingMode, TextRenderingMode } from '@cantoo/pdf-lib';
 import { openPdf, renderPage, pageText, release } from './pdfjs.js';
 import { embedWatermark, detectWatermark, detectWatermarkPages } from './watermark.js';
 import { printable, wrap } from './pdf/text.js';
@@ -32,14 +25,12 @@ import {
   fillNotice,
   preflight,
   markOriginal,
-  packageForRecipients,
-  checkEncrypted,
   inspectPdf,
   scanOutput,
   sha256Hex,
   ProtectError,
 } from './protect-core.js';
-import { verifyCopy, verifyWrapper } from './verify.js';
+import { verifyCopy } from './verify.js';
 import { buildReport } from './report.js';
 
 export { DEFAULT_NOTICE, fillNotice, newCopyId, ProtectError, inspectPdf };
@@ -106,13 +97,6 @@ async function flatten(bytes, o) {
     await task.destroy();
   }
   setMetadata(out, { title: o.title, author: o.firm, rights: notice, keywords: `no-ai-processing copy-id-${o.copyId}` });
-  if (o.attachOriginal) {
-    await out.attach(o.attachOriginal.bytes, o.attachOriginal.name, {
-      mimeType: 'application/pdf',
-      description: 'The original document, byte for byte, so its digital signature can be checked.',
-      afRelationship: AFRelationship.Source,
-    });
-  }
   return { bytes: await out.save({ useObjectStreams: false }), pages: out.getPageCount(), notice, noticeLines };
 }
 
@@ -134,7 +118,7 @@ const baseName = (name) => name.replace(/\.pdf$/i, '');
 /**
  * @param {Uint8Array} bytes   the original PDF
  * @param {object} o
- * @param {'standard'|'verified'|'cryptographic'} o.mode
+ * @param {'standard'|'verified'} o.mode
  * @param {'original'|'image'} o.pages
  * @param {string} o.fileName
  * @param {string} o.firm
@@ -142,10 +126,8 @@ const baseName = (name) => name.replace(/\.pdf$/i, '');
  * @param {string} [o.noticeTemplate]
  * @param {number} [o.dpi]                     for flattened pages, default 200
  * @param {boolean} [o.watermark]              default true
- * @param {boolean} [o.lock]                   standard/verified only
+ * @param {boolean} [o.lock]
  * @param {boolean} [o.acknowledgeSignature]   the user accepts that signatures will not validate on the copy
- * @param {{cert, label, sha256, warnings}[]} [o.certificates]   cryptographic only
- * @param {object} [o.permissions]             cryptographic only: {print, copy}
  * @param {(done:number,total:number)=>void} [o.onProgress]
  * @param {(stage:string)=>void} [o.onStage]
  */
@@ -158,8 +140,7 @@ export async function protect(bytes, o) {
   const notes = preflight(facts, { mode, pages, acknowledgeSignature: o.acknowledgeSignature });
   const copyId = newCopyId();
   const title = baseName(o.fileName ?? 'document');
-  const attachOriginal = mode === 'cryptographic' && facts.signatures > 0 ? { bytes, name: `${title} (signed original).pdf` } : undefined;
-  const common = { copyId, firm: o.firm, recipient: o.recipient, title, noticeTemplate: o.noticeTemplate, watermark: o.watermark, attachOriginal };
+  const common = { copyId, firm: o.firm, recipient: o.recipient, title, noticeTemplate: o.noticeTemplate, watermark: o.watermark };
 
   stage(pages === 'image' ? 'Drawing pages' : 'Marking pages');
   const marked =
@@ -177,52 +158,17 @@ export async function protect(bytes, o) {
     noticeLinesFirst: marked.noticeLines[0],
     extended: mode !== 'standard',
     inputFacts: facts,
-    allowSourceOriginal: !!attachOriginal,
     onStage: stage,
   });
 
   let deliverable = marked.bytes;
-  let encryptedOnly = null;
-  let certificates = [];
-  let suffix = 'protected';
-  if (mode === 'cryptographic') {
-    stage('Encrypting for the recipients');
-    const pkg = await packageForRecipients(marked.bytes, {
-      certificates: o.certificates,
-      permissions: o.permissions,
-      title,
-      firm: o.firm,
-      copyId,
-      pages: marked.pages,
-      notice: marked.notice,
-    });
-    // Phrases from the copy that must not appear in the encrypted file.
-    const samples = [];
-    try {
-      const { task, doc } = await openPdf(marked.bytes);
-      for (let i = 1; i <= Math.min(doc.numPages, 3); i++) {
-        const t = await pageText(await doc.getPage(i));
-        samples.push(...t.split(/(?<=[.;:])\s+/).filter((s) => s.length >= 24).slice(0, 4).map((s) => s.slice(0, 40)));
-      }
-      await task.destroy();
-    } catch {
-      /* the copy was checked above */
-    }
-    for (const c of checkEncrypted(pkg.encrypted, o.certificates.map((x) => x.cert), samples)) {
-      checks.push({ group: 'encryption', ...c });
-    }
-    checks.push(...(await verifyWrapper(pkg.wrapper, pkg.encrypted)));
-    deliverable = pkg.wrapper;
-    encryptedOnly = { bytes: pkg.encrypted, sha256: await sha256Hex(pkg.encrypted), size: pkg.encrypted.length, name: `${title}.encrypted.pdf` };
-    certificates = o.certificates.map((c) => ({ label: c.label, sha256: c.sha256, warnings: c.warnings ?? [] }));
-    suffix = 'encrypted';
-  } else if (o.lock) {
+  if (o.lock) {
     stage('Locking');
     deliverable = await lock(marked.bytes);
     checks.push({ group: 'function', id: 'lock', label: 'Copy and edit restrictions', status: 'info', detail: 'Set, with no password needed to open. Some programs ignore these restrictions.' });
   }
 
-  const outName = `${title}.${suffix}.pdf`;
+  const outName = `${title}.protected.pdf`;
   const report = buildReport({
     appVersion: o.appVersion,
     mode,
@@ -232,12 +178,10 @@ export async function protect(bytes, o) {
     recipient: o.recipient,
     input: { name: o.fileName, size: bytes.length, sha256: await sha256Hex(bytes), pages: facts.pages, signed: facts.signatures > 0, tagged: facts.tagged },
     output: { name: outName, size: deliverable.length, sha256: await sha256Hex(deliverable) },
-    encryptedOnly: encryptedOnly && { name: encryptedOnly.name, size: encryptedOnly.size, sha256: encryptedOnly.sha256 },
-    certificates,
     notes,
     checks,
   });
-  return { copyId, bytes: deliverable, name: outName, encryptedOnly, pages: marked.pages, notice: marked.notice, facts, report };
+  return { copyId, bytes: deliverable, name: outName, pages: marked.pages, notice: marked.notice, facts, report };
 }
 
 /**

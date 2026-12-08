@@ -22,17 +22,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Independent oracles (Poppler, qpdf, OpenSSL, pyHanko, PDFium, MuPDF)
+      - name: Independent oracles (Poppler, qpdf, PDFium, MuPDF)
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends poppler-utils qpdf openssl
-          pip install pyhanko pypdfium2 pillow pymupdf
+          sudo apt-get install -y --no-install-recommends poppler-utils qpdf
+          pip install pypdfium2 pillow pymupdf
       - name: Oracles are present (tests that need them would otherwise skip)
         run: |
           pdftotext -v
           qpdf --version
-          openssl version
-          python -c "import pyhanko, pypdfium2, PIL, pymupdf"
+          python -c "import pypdfium2, PIL, pymupdf"
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=moderate
       - run: npm test
@@ -56,8 +55,8 @@ jobs:
           python-version: '3.12'
       - run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends poppler-utils qpdf openssl
-          pip install pyhanko pypdfium2 pillow
+          sudo apt-get install -y --no-install-recommends poppler-utils qpdf
+          pip install pypdfium2 pillow
       - run: npm ci
       - name: Playwright (test-only, not a project dependency)
         run: |

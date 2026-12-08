@@ -6,8 +6,7 @@
 
 export const MODE_LABEL = {
   standard: 'Standard',
-  verified: 'Compatibility Verified',
-  cryptographic: 'Cryptographic',
+  verified: 'Protected copy, checked against the original',
 };
 
 const COMMON = [
@@ -20,20 +19,11 @@ const COMMON = [
 
 const BY_MODE = {
   standard: [
-    'This mode is deterrence and provenance, not access control.',
+    'This copy is deterrence and provenance, not access control.',
   ],
   verified: [
-    'This mode is deterrence and provenance, not access control.',
+    'This copy is deterrence and provenance, not access control.',
     'The checks ran in this browser with pdf.js. They do not show how Adobe Acrobat, Apple Preview, Microsoft Edge, Chrome or phone apps display or print the copy; the benchmark results list what was tested in the lab.',
-  ],
-  cryptographic: [
-    'Only holders of the private keys that match the recipient certificates can open the enclosed document, in Adobe Acrobat or Acrobat Reader (version 9 or later; certificates with EC keys need version XI or later) or another reader that supports certificate security. Browsers, Apple Preview and most phone apps show only the cover page.',
-    'A recipient who opens it can still print it, take screenshots, and upload what they see. Encryption protects the file in transit and at rest, not what an authorized recipient does with it.',
-    'Printing and copying permissions are enforced by the reader program, not by the encryption.',
-    'Whether it opens without a password prompt depends on where the recipient keeps their private key. With a .p12 or .pfx file, Acrobat asks for that file’s password.',
-    'Some e-mail security gateways hold or flag encrypted attachments.',
-    'Check each certificate’s fingerprint with its owner by another channel, such as a phone call, before relying on it.',
-    'Never file an encrypted copy with a court: CM/ECF rejects encrypted PDFs and PDFs with attachments.',
   ],
 };
 
@@ -82,8 +72,6 @@ export function buildReport(r) {
     recipient: r.recipient || null,
     input: r.input,
     output: r.output,
-    encryptedOnly: r.encryptedOnly ?? null,
-    certificates: r.certificates ?? [],
     notes: r.notes ?? [],
     checks: r.checks,
     overall: overallStatus(r.checks),
@@ -103,9 +91,6 @@ export function reportHtml(rep) {
     .map((c) => `<tr class="${esc(c.status)}"><td>${esc(STATUS_LABEL[c.status] ?? c.status)}</td><td>${esc(c.label)}</td><td>${esc(c.detail)}</td></tr>`)
     .join('\n');
   const notes = rep.notes.map((n) => `<li><b>${esc(n.label)}.</b> ${esc(n.detail)}</li>`).join('\n');
-  const certs = rep.certificates
-    .map((c) => `<li>${esc(c.label)}<br><code>SHA-256 ${esc(c.sha256)}</code>${c.warnings?.length ? `<br><small>${esc(c.warnings.join(' '))}</small>` : ''}</li>`)
-    .join('\n');
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
@@ -120,7 +105,7 @@ tr.warn td:first-child{color:#8a5a00;font-weight:600}tr.info td:first-child,tr.n
 .overall{padding:.6rem .8rem;border-radius:6px;background:#eef5ef}.overall.failed{background:#fbeaea}.overall.review{background:#fdf5e4}
 </style></head><body>
 <h1>Protection report</h1>
-<p class="overall ${esc(rep.overall)}"><b>${esc(OVERALL_LABEL[rep.overall])}.</b> Mode: ${esc(rep.modeLabel)}.</p>
+<p class="overall ${esc(rep.overall)}"><b>${esc(OVERALL_LABEL[rep.overall])}.</b> Protection: ${esc(rep.modeLabel)}.</p>
 <table>
 ${row('Copy ID', rep.copyId)}
 ${row('Sender', rep.sender)}
@@ -130,11 +115,9 @@ ${row('Original', `${rep.input?.name ?? ''} · ${kb(rep.input?.size)}`)}
 ${row('Original SHA-256', rep.input?.sha256)}
 ${row('Protected copy', `${rep.output?.name ?? ''} · ${kb(rep.output?.size)}`)}
 ${row('Protected copy SHA-256', rep.output?.sha256)}
-${rep.encryptedOnly ? row('Encrypted document SHA-256', rep.encryptedOnly.sha256) : ''}
 ${row('Made', rep.created)}
 ${row('Made with', `${rep.app.name} ${rep.app.version}, in ${rep.environment.userAgent}`)}
 </table>
-${certs ? `<h2>Encrypted for</h2><ul>${certs}</ul>` : ''}
 ${notes ? `<h2>About this document</h2><ul>${notes}</ul>` : ''}
 <h2>Checks run in this browser</h2>
 <table><thead><tr><th style="width:6rem">Result</th><th>Check</th><th>Detail</th></tr></thead><tbody>

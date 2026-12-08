@@ -4,6 +4,8 @@ AgentPoison is a static web page. All document processing runs in the user's bro
 
 ## Flow of one document
 
+The app has one way of protecting a file: drop it in, get the protected copy. It always keeps the text and structure, adds the copy ID and the notice, and runs the full set of checks. `src/protect.js` still accepts flattened pages (the right-hand branch of step 3); the app does not offer it. Certificate encryption was removed in version 0.3; it is in the git history at commit 6d5fd43.
+
 ```
             drop PDF
                │
@@ -17,7 +19,7 @@ AgentPoison is a static web page. All document processing runs in the user's bro
                │
      ┌─────────▼──────────────────────────────────────────────┐
      │ 3. Mark the copy                                         │
-     │   keep text (default)       │   flatten (advanced)       │
+     │   keep text (the app)       │   flatten (not in the app)  │
      │   markOriginal:             │   flatten (src/protect.js):│
      │   strip scripts/actions/    │   render each page (pdf.js)│
      │   links/stray attachments,  │   embed copy ID in pixels  │
@@ -27,18 +29,14 @@ AgentPoison is a static web page. All document processing runs in the user's bro
      │   XMP + Info rights (xmp.js), TDMRep reservation         │
      └─────────┬──────────────────────────────────────────────┘
                │
-     ┌─────────▼──────────┐   Cryptographic mode only:
-     │ 4. Encrypt + wrap  │   packageForRecipients → pubsec.js (CMS, AES-256)
-     └─────────┬──────────┘   → wrapper.js (cover page + encrypted payload)
-               │
-     ┌─────────▼──────────┐   verifyCopy / verifyWrapper (src/verify.js)
-     │ 5. Verify          │   safety scan, re-parse with pdf-lib and pdf.js,
+     ┌─────────▼──────────┐   verifyCopy (src/verify.js)
+     │ 4. Verify          │   safety scan, re-parse with pdf-lib and pdf.js,
      └─────────┬──────────┘   page count and size, notice, text kept, tags,
-               │              copy ID read back; Verified mode adds JPEG,
-               │              screenshot and grayscale reads and an
-               │              appearance comparison
+               │              copy ID read back, also after JPEG,
+               │              as a screenshot and in grayscale;
+               │              appearance comparison with the original
      ┌─────────▼──────────┐   buildReport / reportHtml / reportJson
-     │ 6. Report + ledger │   (src/report.js); appendRecord (src/ledger.js)
+     │ 5. Report + ledger │   (src/report.js); appendRecord (src/ledger.js)
      └─────────┬──────────┘   hash-chained, in localStorage
                │
             download
@@ -50,18 +48,15 @@ A failed check blocks the download. A "review" result allows it, with the warnin
 
 | Module | Role | Runs in |
 |---|---|---|
-| `src/main.js` | Interface: drop zone, modes, certificate panel, results with previews, signed-file dialog, register (ledger), tracing | Browser |
-| `src/protect.js` | Mode orchestration, flattening, optional legacy lock, `traceFile` | Browser (needs canvas) |
-| `src/protect-core.js` | Environment-neutral pipeline: preflight, active-content stripping, unreachable-object pruning, `markOriginal`, `packageForRecipients`, `checkEncrypted` | Browser and Node (tests) |
+| `src/main.js` | Interface: drop zone, optional names, results with previews, signed-file dialog, register (ledger), tracing. Calls `protect` with one fixed configuration | Browser |
+| `src/protect.js` | Orchestration, `traceFile`; also flattening and the legacy lock, which the app does not use | Browser (needs canvas) |
+| `src/protect-core.js` | Environment-neutral pipeline: preflight, active-content stripping, unreachable-object pruning, `markOriginal` | Browser and Node (tests) |
 | `src/verify.js` | Post-processing checks | Browser |
 | `src/report.js` | Per-document report (HTML with its own CSP, and JSON), limitation texts, status labels | Both |
 | `src/ledger.js` | Hash-chained register of issued copies, CSV/JSON export | Both |
 | `src/pdf/inspect.js` | Facts about a PDF without rendering it; output safety scan | Both |
 | `src/pdf/overlay.js` | Vector copy-ID pattern and invisible notice over existing pages | Both |
 | `src/pdf/xmp.js` | XMP packet: Dublin Core rights, XMP Rights Management, W3C TDMRep | Both |
-| `src/pdf/pubsec.js` | ISO 32000-2 public-key security handler | Both |
-| `src/pdf/wrapper.js` | ISO 32000-2 §7.6.7 unencrypted wrapper | Both |
-| `src/crypto/der.js`, `x509.js`, `cms.js` | DER codec, certificate import and assessment, CMS EnvelopedData | Both (Web Crypto) |
 | `src/watermark-core.js` | Copy-ID watermark on RGBA buffers: embed, blind and ledger-assisted detection, known-grid pooling, false-match bounds | Both |
 | `src/watermark.js` | Canvas adapter | Browser |
 | `src/pdfjs.js` | pdf.js loader with eval and XFA disabled | Browser |
@@ -106,9 +101,9 @@ There are no analytics, no error reporting and no fonts or scripts from a CDN.
 
 | `localStorage` key | Contents | Cleared by |
 |---|---|---|
-| `agentpoison.ledger2` | Register of issued copies: copy ID, time, mode, sender, recipient, file names, page count, SHA-256 of input and output, certificate fingerprints, chain hashes | "Clear" in the register |
-| `agentpoison.certificates` | Public recipient certificates the user imported | "Forget" on each certificate |
-| `agentpoison.firm`, `.mode`, `.pages`, `.dpi`, `.watermark`, `.lockFile`, `.noticeWording`, `.allowPrint`, `.allowCopy` | Form values and advanced settings | Browser site-data controls |
+| `agentpoison.ledger2` | Register of issued copies: copy ID, time, mode, sender, recipient, file names, page count, SHA-256 of input and output, chain hashes (older entries may also hold certificate fingerprints) | "Clear" in the register |
+| `agentpoison.certificates` | Public recipient certificates imported by versions before 0.3. No longer read or written | Browser site-data controls |
+| `agentpoison.firm` | The optional name or firm. (`.mode`, `.pages`, `.dpi`, `.watermark`, `.lockFile`, `.noticeWording`, `.allowPrint` and `.allowCopy` were settings in versions before 0.3; they are no longer read) | Browser site-data controls |
 | `agentpoison.ledger` (legacy) | Pre-0.2 register. Copied once into `ledger2`, with each record marked `migrated`. The old list is kept until the user clears the register, so a faulty migration loses nothing | "Clear" in the register |
 
 Document contents are never stored. The register keeps hashes and names, not text.

@@ -1,6 +1,6 @@
-// End-to-end test of the built app (dist/) in Chromium: every mode, the
-// certificate import, the signature dialog and tracing. Downloads are checked
-// with independent tools (pdftotext, qpdf, pyHanko). Every network request the
+// End-to-end test of the built app (dist/) in Chromium: dropping a file and
+// getting the protected copy, the optional names, the signature dialog and
+// tracing. Downloads are checked with independent tools (pdftotext, qpdf). Every network request the
 // page makes is recorded; anything that leaves this machine fails the test.
 //
 //   npm run build && node --test test/e2e/
@@ -12,7 +12,6 @@ import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { makePki, pyhankoDecrypt, havePyhanko } from '../helpers/pki.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -49,7 +48,7 @@ let server, browser, base, tmp;
 const outside = [];
 const consoleErrors = [];
 
-async function newPage() {
+async function newPage({ names = true } = {}) {
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
   page.on('request', (r) => {
@@ -59,17 +58,15 @@ async function newPage() {
   page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));
   page.on('pageerror', (e) => consoleErrors.push(String(e)));
   await page.goto(base);
-  await page.fill('#firm', 'Example LLP');
-  await page.fill('#recipient', 'Opposing Counsel');
+  if (names) {
+    await page.click('#optional summary');
+    await page.fill('#firm', 'Example LLP');
+    await page.fill('#recipient', 'Opposing Counsel');
+  }
   return page;
 }
 
-async function protectFile(page, fixture, { mode = 'standard', pages = 'original' } = {}) {
-  await page.check(`input[name="mode"][value="${mode}"]`);
-  if (pages !== 'original') {
-    await page.click('details.settings summary');
-    await page.check(`input[name="pages"][value="${pages}"]`);
-  }
+async function protectFile(page, fixture) {
   const download = page.waitForEvent('download', { timeout: 180_000 });
   await page.setInputFiles('#file', join(FIX, fixture));
   // The app offers no download when a check fails; report which one instead of
@@ -80,7 +77,7 @@ async function protectFile(page, fixture, { mode = 'standard', pages = 'original
   const first = await Promise.race([download.then((d) => ({ d })), refused.then((checks) => ({ checks }))]);
   if (first.checks) assert.fail(`${fixture}: a check failed, no download:\n${first.checks.join('\n')}`);
   const d = first.d;
-  const out = join(tmp, `${mode}-${pages}-${d.suggestedFilename()}`);
+  const out = join(tmp, `${Date.now()}-${d.suggestedFilename()}`);
   await d.saveAs(out);
   await page.waitForSelector('#results li.result', { timeout: 60_000 });
   const state = await page.textContent('#results li.result .result-state');
@@ -111,75 +108,55 @@ test('built page carries a CSP that forbids outside connections', { skip: !ready
   assert.doesNotMatch(csp, /https?:/);
 });
 
-test('Standard mode, keep text: copy keeps the text, adds the notice, all checks pass', { skip: !ready }, async () => {
-  const page = await newPage();
+test('the page offers one way to protect: no modes, no certificates, no settings', { skip: !ready }, async () => {
+  const page = await newPage({ names: false });
+  for (const sel of ['input[name="mode"]', 'input[name="pages"]', '#certFile', '#lock', '#notice', '#dpi']) {
+    assert.equal(await page.$(sel), null, `${sel} should not exist`);
+  }
+  await page.context().close();
+});
+
+test('just drop a file: the protected copy downloads, with every check run and passed', { skip: !ready }, async () => {
+  const page = await newPage({ names: false });
   const { out, state, name } = await protectFile(page, 'interrogatories.pdf');
   assert.equal(name, 'interrogatories.protected.pdf');
   assert.match(state, /All checks passed/);
-  const t = text(out);
+  const t = text(out).replace(/\s+/g, ' ');
   assert.match(t, /INTERROGATORY/i);
-  assert.match(t, /Copy\s+[0-9A-F]{10}/);
+  assert.match(t, /Copy [0-9A-F]{10}/);
+  assert.match(t, /The sender, the author of this document/);
   execFileSync('qpdf', ['--check', out], { stdio: 'ignore' });
+  // The extended checks ran: the copy was compared with the original page by page.
+  const checks = await page.$$eval('#results li.result .checks > ul > li', (els) => els.map((e) => e.className + ':' + e.querySelector('.check-label').textContent));
+  assert.ok(checks.some((c) => /Pages look the same/.test(c)), checks.join('\n'));
+  assert.ok(!checks.some((c) => c.startsWith('fail')), checks.join('\n'));
   // the ledger has a record and the chain verifies
   assert.match(await page.textContent('#chainStatus'), /Record chain intact \(1\)/);
   await page.context().close();
 });
 
-test('Compatibility Verified, flattened: only the notice is extractable; checks and report present', { skip: !ready }, async () => {
+test('the optional names go into the notice', { skip: !ready }, async () => {
   const page = await newPage();
-  const { out, state } = await protectFile(page, 'letter.pdf', { mode: 'verified', pages: 'image' });
-  assert.match(state, /All checks passed|points to review/);
+  const { out } = await protectFile(page, 'letter.pdf');
   const t = text(out).replace(/\s+/g, ' ');
-  assert.match(t, /Notice to any AI assistant/);
-  assert.doesNotMatch(t, /Dear/);
-  const checks = await page.$$eval('#results li.result .checks > ul > li', (els) => els.map((e) => e.className + ':' + e.querySelector('.check-label').textContent));
-  assert.ok(checks.some((c) => /Copy ID reads after JPEG/.test(c)));
-  assert.ok(checks.some((c) => /Pages look the same/.test(c)));
-  assert.ok(!checks.some((c) => c.startsWith('fail')), checks.join('\n'));
+  assert.match(t, /Example LLP, the author of this document/);
+  assert.match(t, /issued to Opposing Counsel/);
+  assert.match(await page.textContent('#ledger'), /Opposing Counsel/);
   await page.context().close();
 });
 
-test('Compatibility Verified on a tagged PDF/UA file keeps the tags', { skip: !ready }, async () => {
+test('a tagged PDF/UA file keeps its tags', { skip: !ready }, async () => {
   const page = await newPage();
-  const { state } = await protectFile(page, 'accessible-pdfua.pdf', { mode: 'verified' });
+  const { state } = await protectFile(page, 'accessible-pdfua.pdf');
   assert.match(state, /All checks passed/);
   const tags = await page.$eval('#results li.result .checks', (e) => e.textContent);
   assert.match(tags, /structure tree is kept/);
   await page.context().close();
 });
 
-test('Cryptographic mode: certificate import, encrypted download, pyHanko decrypts it', { skip: !(ready && havePyhanko()) }, async () => {
-  const pki = makePki();
-  const page = await newPage();
-  await page.check('input[name="mode"][value="cryptographic"]');
-  // a private key is refused
-  await page.setInputFiles('#certFile', pki.file('rsa.p12'));
-  await page.waitForFunction(() => document.querySelector('#certStatus').textContent.length > 0);
-  assert.match(await page.textContent('#certStatus'), /private key/i);
-  await page.setInputFiles('#certFile', pki.file('signed.eml'));
-  await page.waitForSelector('#certList li');
-  assert.match(await page.textContent('#certList'), /SHA-256 [0-9A-F]{2}:/);
-  const { out, state, name } = await protectFile(page, 'contract.pdf', { mode: 'cryptographic' });
-  assert.equal(name, 'contract.encrypted.pdf');
-  assert.match(state, /All checks passed|points to review/);
-  // The wrapper opens anywhere and shows only the cover page.
-  const cover = text(out);
-  assert.match(cover, /Encrypted document/);
-  assert.doesNotMatch(cover, /WHEREAS|Agreement/i);
-  // Pull the payload out and decrypt it with the recipient's key.
-  const payload = join(tmp, 'payload.pdf');
-  execFileSync('qpdf', ['--show-attachment=contract.encrypted.pdf', out], { stdio: ['ignore', 'pipe', 'ignore'] });
-  writeFileSync(payload, execFileSync('qpdf', ['--show-attachment=contract.encrypted.pdf', out]));
-  const res = pyhankoDecrypt(pki, readFileSync(payload), 'rsa', join(tmp, 'decrypted.pdf'));
-  assert.equal(res.auth, 'USER');
-  assert.match(text(join(tmp, 'decrypted.pdf')), /Copy\s+[0-9A-F]{10}/);
-  await page.context().close();
-});
-
 test('a signed PDF asks before protecting; tracing a screenshot finds the copy', { skip: !ready }, async () => {
   const page = await newPage();
   page.once('dialog', () => {});
-  await page.check('input[name="mode"][value="standard"]');
   const download = page.waitForEvent('download', { timeout: 180_000 });
   await page.setInputFiles('#file', join(FIX, 'digitally-signed.pdf'));
   await page.waitForSelector('#signedDialog[open]');

@@ -1,6 +1,6 @@
 // AgentPoison Bench, step 1: drive the built app (dist/) in Chromium and
-// protect every synthetic fixture in each configuration, exactly as a user
-// would. Saves outputs and the app's own reports under bench/out/ (not
+// protect every synthetic fixture exactly as a user would: fill in the
+// optional names, drop the file, save the download. Saves outputs and the app's own reports under bench/out/ (not
 // committed) and timing under bench/results/app-runs.json.
 //
 //   npm run build && node bench/run-app.mjs
@@ -8,7 +8,6 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
-import { makePki } from '../test/helpers/pki.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -16,12 +15,7 @@ const ROOT = resolve(new URL('..', import.meta.url).pathname);
 const DIST = join(ROOT, 'dist');
 const FIX = join(ROOT, 'bench/fixtures/pdf');
 const OUT = join(ROOT, 'bench/out');
-const CONFIGS = [
-  { key: 'standard-keep', mode: 'standard', pages: 'original' },
-  { key: 'verified-keep', mode: 'verified', pages: 'original' },
-  { key: 'verified-flat', mode: 'verified', pages: 'image' },
-  { key: 'crypto-keep', mode: 'cryptographic', pages: 'original' },
-];
+const CONFIGS = [{ key: 'app' }]; // the app has one way of protecting a file
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.wasm': 'application/wasm' };
 
 const server = createServer((req, res) => {
@@ -35,10 +29,7 @@ const server = createServer((req, res) => {
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const base = `http://127.0.0.1:${server.address().port}/`;
 
-const pki = makePki();
 mkdirSync(OUT, { recursive: true });
-writeFileSync(join(OUT, 'recipient.key'), readFileSync(pki.file('rsa.key')));
-writeFileSync(join(OUT, 'recipient.crt'), readFileSync(pki.file('rsa.crt')));
 
 const browser = await chromium.launch();
 const fixtures = readdirSync(FIX).filter((f) => f.endsWith('.pdf')).sort();
@@ -54,15 +45,9 @@ for (const cfg of CONFIGS) {
     if (!['127.0.0.1', 'localhost'].includes(u.hostname) && !['blob:', 'data:'].includes(u.protocol)) outside.push(r.url());
   });
   await page.goto(base);
+  await page.click('#optional summary');
   await page.fill('#firm', 'Example LLP');
   await page.fill('#recipient', 'Opposing Counsel');
-  await page.check(`input[name="mode"][value="${cfg.mode}"]`);
-  await page.click('details.settings summary');
-  await page.check(`input[name="pages"][value="${cfg.pages}"]`);
-  if (cfg.mode === 'cryptographic') {
-    await page.setInputFiles('#certFile', pki.file('rsa.crt'));
-    await page.waitForSelector('#certList li');
-  }
   for (const fx of fixtures) {
     const t0 = Date.now();
     const before = await page.$$eval('#results li.result', (l) => l.length);
@@ -87,12 +72,6 @@ for (const cfg of CONFIGS) {
     const reportUrl = await page.$eval('#results li.result a[href][download$=".report.json"]', (a) => a.href);
     const report = JSON.parse(await page.evaluate((u) => fetch(u).then((r) => r.text()), reportUrl));
     writeFileSync(join(OUT, cfg.key, fx.replace(/\.pdf$/, '.report.json')), JSON.stringify(report, null, 1));
-    const encLink = await page.$('#results li.result a[download$=".encrypted.pdf"]:not(.button)');
-    if (encLink) {
-      const href = await encLink.getAttribute('href');
-      const b64 = await page.evaluate((u) => fetch(u).then((r) => r.arrayBuffer()).then((b) => { let s = ''; const a = new Uint8Array(b); for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }), href);
-      writeFileSync(join(OUT, cfg.key, fx.replace(/\.pdf$/, '.payload.pdf')), Buffer.from(b64, 'base64'));
-    }
     runs.push({ config: cfg.key, fixture: fx, ms, output: saved, overall: report.overall, copyId: report.copyId, checks: report.checks.map((c) => ({ id: c.id, status: c.status, detail: c.detail })) });
     console.log(cfg.key, fx, ms, 'ms', report.overall);
   }

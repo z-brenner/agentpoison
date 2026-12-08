@@ -13,16 +13,15 @@ original:
     screenshot would see;
   * "word recovery": the share of the original's words each tool gets back.
     For the protected copy this is exposure, not a protection score: the
-    Standard and Verified modes keep the text on purpose;
+    app keeps the text on purpose;
   * whether the AI notice and copy ID come through in the extracted text;
   * qpdf --check, page count, size, tagging;
   * rendering fidelity (PSNR of PDFium renders at 100 dpi);
   * watermark recovery from PDFium renders: known-grid read with a ledger of
     the true ID plus 999 decoys, and a blind read of page 1, and the same
     reads on the unmarked originals (false positives);
-  * Cryptographic mode: what the unencrypted wrapper exposes, whether each
-    engine refuses the encrypted payload, decryption with pyHanko and the
-    recipient's key, and the embedded signed original's signature.
+  * for the signed fixture, whether the copy's signatures still validate
+    (they should not: the copy is a changed document, and the app says so).
 
   python3 bench/evaluate.py [--workers N]  ->  bench/results/evaluation.json
 
@@ -30,7 +29,6 @@ Third-party AI services, Acrobat, Preview, Edge and phones are not run here;
 see docs/benchmark-results.md for the manual checklist (marked not tested).
 """
 import argparse
-import hashlib
 import io
 import json
 import os
@@ -52,7 +50,7 @@ OUT = ROOT / "bench/out"
 RES = ROOT / "bench/results"
 WM_CLI = ROOT / "bench/watermark/wm-cli.mjs"
 PDFJS = ROOT / "bench/pdfjs-text.mjs"
-CONFIGS = ["standard-keep", "verified-keep", "verified-flat", "crypto-keep"]
+CONFIGS = ["app"]  # the one way the app protects a file; see bench/run-app.mjs
 DPI = 100
 DECOYS = 999
 WORD = re.compile(r"\w{2,}", re.UNICODE)
@@ -284,29 +282,7 @@ def watermark(images, true_id, decoys, workdir):
     return out
 
 
-# ---------- crypto helpers ----------
-
-def decrypt_payload(payload, outpath):
-    key, crt = OUT / "recipient.key", OUT / "recipient.crt"
-    code, out, err = run([sys.executable, str(ROOT / "test/helpers/oracle.py"), str(payload), str(key), str(crt), str(outpath)])
-    if code != 0:
-        return {"ok": False, "error": short(err.decode())}
-    res = json.loads(out)
-    res["ok"] = res.get("auth") in ("OWNER", "USER")
-    return res
-
-
-def signed_original(decrypted, original):
-    """Find the signed original inside the decrypted payload and validate it."""
-    from pypdf import PdfReader
-    r = PdfReader(str(decrypted))
-    want = hashlib.sha256(original.read_bytes()).hexdigest()
-    for name, datas in (r.attachments or {}).items():
-        for data in datas:
-            if hashlib.sha256(data).hexdigest() == want:
-                return {"found": name, "byteIdentical": True, "signature": validate_signatures(data)}
-    return {"found": None, "byteIdentical": False}
-
+# ---------- signatures ----------
 
 def validate_signatures(data):
     """Cryptographic integrity of each signature (no trust anchors: these are
@@ -395,22 +371,7 @@ def evaluate(fixture, decoys):
             ex = extract_all(out_pdf)
             c["extract"] = summarize(ex, ocr_page1(out_pdf), copy_id)
             imgs = render(out_pdf)
-            if cfg == "crypto-keep":
-                # the delivered file is the unencrypted wrapper; the document is the payload
-                payload = OUT / cfg / f"{stem}.payload.pdf"
-                c["payloadRefused"] = {n: (not r["ok"]) for n, r in extract_all(payload).items()}
-                c["payloadRefusedErrors"] = {n: r.get("error") for n, r in extract_all(payload).items() if not r["ok"]}
-                dec = tmp / "decrypted.pdf"
-                d = decrypt_payload(payload, dec)
-                c["recipientDecrypt"] = {k: d.get(k) for k in ("ok", "auth", "filter", "subfilter", "pages", "perms", "error")}
-                if d.get("ok") and dec.exists():
-                    dex = extract_all(dec)
-                    c["recipientView"] = summarize(dex, None, copy_id)
-                    imgs = render(dec)
-                    c["recipientStructure"] = structure(dec)
-                    if fixture == "digitally-signed.pdf":
-                        c["signedOriginal"] = signed_original(dec, original)
-            if fixture == "digitally-signed.pdf" and cfg != "crypto-keep":
+            if fixture == "digitally-signed.pdf":
                 c["outputSignatures"] = validate_signatures(out_pdf.read_bytes())
             if imgs and orig_imgs:
                 vals = [psnr(a, b) for a, b in zip(orig_imgs, imgs)]
@@ -425,7 +386,7 @@ def main():
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) // 2))
     ap.add_argument("--only", nargs="*")
     a = ap.parse_args()
-    if not (OUT / "recipient.key").exists():
+    if not all((OUT / c).is_dir() for c in CONFIGS):
         sys.exit("bench/out is empty: run `npm run build && node bench/run-app.mjs` first")
     fixtures = sorted(f.name for f in FIX.glob("*.pdf"))
     if a.only:

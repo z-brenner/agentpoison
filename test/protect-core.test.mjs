@@ -4,13 +4,10 @@ import { readFileSync, readdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { PDFDocument, PDFName, PDFString, StandardFonts } from '@cantoo/pdf-lib';
 import {
   markOriginal,
   preflight,
-  packageForRecipients,
-  checkEncrypted,
   inspectPdf,
   scanOutput,
   ProtectError,
@@ -19,8 +16,7 @@ import {
   DEFAULT_NOTICE,
 } from '../src/protect-core.js';
 import { latin1 } from '../src/pdf/inspect.js';
-import { importCertificates } from '../src/crypto/x509.js';
-import { have, havePyhanko, makePki, pyhankoDecrypt } from './helpers/pki.mjs';
+import { have } from './helpers/tools.mjs';
 
 const FIX = new URL('../bench/fixtures/pdf/', import.meta.url);
 const fixture = (name) => new Uint8Array(readFileSync(new URL(name, FIX)));
@@ -61,23 +57,14 @@ test('keep-text marking: every fixture stays readable, keeps its text and passes
   }
 });
 
-test('signed input: refused until acknowledged, and the signed original can ride along unchanged', async () => {
+test('signed input: refused until acknowledged, then marked with a note that the signature will not validate', async () => {
   const src = fixture('digitally-signed.pdf');
   const facts = await inspectPdf(src);
-  assert.throws(() => preflight(facts, { mode: 'standard', pages: 'original' }), (e) => e instanceof ProtectError && e.code === 'signed');
-  const notes = preflight(facts, { mode: 'cryptographic', pages: 'original', acknowledgeSignature: true });
-  assert.ok(notes.some((n) => n.label === 'Signature'));
-
-  const { bytes } = await markOriginal(src, opts({ attachOriginal: { bytes: src, name: 'original-signed.pdf' } }));
-  const doc = await PDFDocument.load(bytes);
-  const { PDFDict, PDFArray } = await import('@cantoo/pdf-lib');
-  const ef = doc.catalog.lookup(PDFName.of('Names'), PDFDict).lookup(PDFName.of('EmbeddedFiles'), PDFDict).lookup(PDFName.of('Names'), PDFArray);
-  const spec = ef.lookup(1, PDFDict);
-  assert.equal(spec.get(PDFName.of('AFRelationship')).toString(), '/Source');
-  const stream = spec.lookup(PDFName.of('EF'), PDFDict).lookup(PDFName.of('F'));
-  const { decodePDFRawStream } = await import('@cantoo/pdf-lib');
-  const inner = decodePDFRawStream(stream).decode();
-  assert.equal(createHash('sha256').update(inner).digest('hex'), createHash('sha256').update(src).digest('hex'));
+  assert.throws(() => preflight(facts, { mode: 'verified', pages: 'original' }), (e) => e instanceof ProtectError && e.code === 'signed');
+  const notes = preflight(facts, { mode: 'verified', pages: 'original', acknowledgeSignature: true });
+  assert.ok(notes.some((n) => n.label === 'Signature' && /does not carry a valid signature/.test(n.detail)));
+  const { bytes } = await markOriginal(src, opts());
+  assert.ok((await scanOutput(bytes)).ok, 'nothing attached to the copy');
 });
 
 test('flattening a tagged file warns about accessibility; encrypted input is refused for keep-text', async () => {
@@ -110,38 +97,3 @@ test('scripts, open actions, non-web links and attachments are stripped; web lin
   if (have('pdftotext', ['-v'])) assert.match(pdftotext(bytes), /Body text that must survive/);
 });
 
-test('cryptographic packaging: wrapper is clean, payload decrypts with pyHanko, signed original inside is byte-identical', { skip: !(have('openssl', ['version']) && havePyhanko()) }, async () => {
-  const pki = makePki();
-  const [rsa] = await importCertificates(pki.read('rsa.crt'));
-  const [ec] = await importCertificates(pki.read('ec256.crt'));
-  const src = fixture('digitally-signed.pdf');
-  const marked = await markOriginal(src, opts({ attachOriginal: { bytes: src, name: 'original-signed.pdf' } }));
-  const certificates = [rsa, ec].map((c) => ({ cert: c, label: c.commonName ?? 'x', sha256: c.sha256 }));
-  const { encrypted, wrapper } = await packageForRecipients(marked.bytes, {
-    certificates,
-    permissions: { print: true },
-    title: 'Signed agreement',
-    firm: 'Example LLP',
-    copyId: '1A2B3C4D5E',
-    pages: marked.pages,
-    notice: marked.notice,
-  });
-  assert.deepEqual((await scanOutput(wrapper, { allowEmbeddedPayload: true })).problems, []);
-  const checks = checkEncrypted(encrypted, [rsa, ec], ['digitally signed', 'Example LLP']);
-  assert.ok(checks.every((c) => c.status === 'pass'), JSON.stringify(checks));
-
-  for (const who of ['rsa', 'ec256']) {
-    const res = pyhankoDecrypt(pki, encrypted, who);
-    assert.equal(res.pages, marked.pages);
-    const original = res.embedded.find((e) => e.name.includes('original-signed'));
-    assert.equal(original.sha256, createHash('sha256').update(src).digest('hex'), who);
-  }
-});
-
-test('checkEncrypted catches a count mismatch and leftover plaintext', async () => {
-  const fake = new TextEncoder().encode('%PDF-2.0\n/Filter /Adobe.PubSec /SubFilter /adbe.pkcs7.s5 secret phrase here');
-  const checks = checkEncrypted(fake, [{}], ['secret phrase here']);
-  assert.equal(checks.find((c) => c.id === 'handler').status, 'pass');
-  assert.equal(checks.find((c) => c.id === 'recipients').status, 'fail');
-  assert.equal(checks.find((c) => c.id === 'plaintext').status, 'fail');
-});
