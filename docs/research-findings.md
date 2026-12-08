@@ -74,7 +74,7 @@ Sources: ISO 32000-2:2020 §7.6.7 and §14.13; ABCpdf `EncryptedPayloadElement` 
 ### Copy-ID watermarks (image and vector)
 
 1. **Effect on AI**: none on reading. Provenance only: a copy, screenshot or page image found later can be tied to the issued copy.
-2. **Readers**: invisible in normal viewing (mean ΔE00 below 1; see benchmark), and prints normally.
+2. **Readers**: not noticeable in normal viewing, and prints normally. Measured mean colour difference on the changed pixels: ΔE00 0.70–0.73 for the image marks and 1.03–1.07 for the vector mark, which is faintly visible on close inspection at high zoom. Keep-text copies score 46–47 dB PSNR against the original in PDFium.
 3. **Recipient steps**: none.
 4. **Legitimate use**: the vector pattern keeps text, tags and links. It is an `/Artifact`, which screen readers skip.
 5. **Bypass**: a public scheme. Someone who knows it can blur or repaint the cells, and heavy JPEG, grayscale (v1), small crops and some print-scan paths destroy it. The measured limits are in the benchmark.

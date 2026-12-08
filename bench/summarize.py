@@ -104,6 +104,7 @@ for x in c:
     for k, v in x["payloadRefusedErrors"].items():
         errs.setdefault(k, v)
 for k, v in errs.items():
+    v = v.replace(str(R.parent.parent) + "/", "")
     print(f"  - {k}: `{v}`")
 print(f"- Decrypted by pyHanko with the recipient key: {sum(1 for x in c if x['recipientDecrypt']['ok'])}/{len(c)}; "
       f"handler {c[0]['recipientDecrypt']['filter']} {c[0]['recipientDecrypt']['subfilter']}.")
