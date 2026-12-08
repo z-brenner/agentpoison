@@ -6,7 +6,7 @@
 
 export const MODE_LABEL = {
   standard: 'Standard',
-  verified: 'Compatibility Verified',
+  verified: 'Protected copy, checked against the original',
   cryptographic: 'Cryptographic',
 };
 
@@ -120,7 +120,7 @@ tr.warn td:first-child{color:#8a5a00;font-weight:600}tr.info td:first-child,tr.n
 .overall{padding:.6rem .8rem;border-radius:6px;background:#eef5ef}.overall.failed{background:#fbeaea}.overall.review{background:#fdf5e4}
 </style></head><body>
 <h1>Protection report</h1>
-<p class="overall ${esc(rep.overall)}"><b>${esc(OVERALL_LABEL[rep.overall])}.</b> Mode: ${esc(rep.modeLabel)}.</p>
+<p class="overall ${esc(rep.overall)}"><b>${esc(OVERALL_LABEL[rep.overall])}.</b> Protection: ${esc(rep.modeLabel)}.</p>
 <table>
 ${row('Copy ID', rep.copyId)}
 ${row('Sender', rep.sender)}

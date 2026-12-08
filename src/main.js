@@ -1,27 +1,15 @@
 import '@fontsource/libre-caslon-display/400.css';
 import '@fontsource-variable/schibsted-grotesk/index.css';
 import './style.css';
-import { protect, traceFile, DEFAULT_NOTICE, ProtectError } from './protect.js';
+import { protect, traceFile, ProtectError } from './protect.js';
 import { openPdf, renderPage, release } from './pdfjs.js';
 import { reportHtml, reportJson, OVERALL_LABEL, STATUS_LABEL } from './report.js';
-import {
-  importCertificates,
-  assessCertificate,
-  certificateLabel,
-  serializeCertificate,
-  deserializeCertificate,
-  CertificateImportError,
-} from './crypto/x509.js';
 import { appendRecord, verifyChain, migrateLegacy, toCsv, toJson, findCopy } from './ledger.js';
 
 const APP_VERSION = '0.2.0';
 const $ = (id) => document.getElementById(id);
 const firm = $('firm');
 const recipient = $('recipient');
-const dpi = $('dpi');
-const notice = $('notice');
-const watermark = $('watermark');
-const lock = $('lock');
 const sheet = $('drop');
 const fileInput = $('file');
 const status = $('status');
@@ -53,44 +41,15 @@ const store = {
   },
 };
 
-const radios = (name) => [...document.querySelectorAll(`input[name="${name}"]`)];
-const chosen = (name) => radios(name).find((r) => r.checked)?.value;
-const choose = (name, value) => radios(name).forEach((r) => (r.checked = r.value === value));
+// One way of protecting, the same for everyone: keep the text and structure,
+// add the notice and the hidden copy ID, and check the copy against the
+// original before saving it. The library supports other options (flattened
+// pages, certificate encryption); the app deliberately does not offer them.
+const SETTINGS = { mode: 'verified', pages: 'original', watermark: true, lock: false };
 
 firm.value = store.get('firm', '');
-notice.value = store.get('noticeWording', DEFAULT_NOTICE);
-watermark.checked = store.get('watermark', true);
-lock.checked = store.get('lockFile', false);
-dpi.value = store.get('dpi', '200');
-choose('mode', store.get('mode', 'standard'));
-choose('pages', store.get('pages', 'original'));
-$('allowPrint').checked = store.get('allowPrint', true);
-$('allowCopy').checked = store.get('allowCopy', false);
-
 firm.addEventListener('change', () => store.set('firm', firm.value.trim()));
-notice.addEventListener('change', () => store.set('noticeWording', notice.value));
-watermark.addEventListener('change', () => store.set('watermark', watermark.checked));
-lock.addEventListener('change', () => store.set('lockFile', lock.checked));
-dpi.addEventListener('change', () => store.set('dpi', dpi.value));
-$('allowPrint').addEventListener('change', (e) => store.set('allowPrint', e.target.checked));
-$('allowCopy').addEventListener('change', (e) => store.set('allowCopy', e.target.checked));
-$('resetNotice').addEventListener('click', () => {
-  notice.value = DEFAULT_NOTICE;
-  store.set('noticeWording', DEFAULT_NOTICE);
-});
-
-function syncMode() {
-  const mode = chosen('mode');
-  const pages = chosen('pages');
-  $('cryptoPanel').hidden = mode !== 'cryptographic';
-  $('lockField').hidden = mode === 'cryptographic';
-  $('dpiField').hidden = pages !== 'image';
-  store.set('mode', mode);
-  store.set('pages', pages);
-}
-radios('mode').forEach((r) => r.addEventListener('change', syncMode));
-radios('pages').forEach((r) => r.addEventListener('change', syncMode));
-syncMode();
+if (firm.value) $('optional').open = true;
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -113,80 +72,6 @@ function download(bytes, name, type) {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
-// ---- recipient certificates (public certificates only, this browser) -------
-let certs = []; // {cert, label, sha256, assessment}
-
-async function loadCerts() {
-  const saved = store.get('certificates', []);
-  for (const s of saved) {
-    try {
-      const cert = await deserializeCertificate(s);
-      certs.push({ cert, label: certificateLabel(cert), sha256: cert.sha256, assessment: assessCertificate(cert) });
-    } catch {
-      /* unreadable entry: skip it */
-    }
-  }
-  renderCerts();
-}
-
-function saveCerts() {
-  store.set('certificates', certs.map((c) => serializeCertificate(c.cert)));
-}
-
-function renderCerts() {
-  const list = $('certList');
-  list.replaceChildren(
-    ...certs.map((c, i) => {
-      const li = el('li', c.assessment.usable ? '' : 'unusable');
-      const head = el('div', 'cert-head');
-      head.append(el('strong', '', c.label));
-      const remove = el('button', 'textbutton', 'Forget');
-      remove.type = 'button';
-      remove.addEventListener('click', () => {
-        certs.splice(i, 1);
-        saveCerts();
-        renderCerts();
-      });
-      head.append(remove);
-      li.append(head);
-      const issuer = c.cert.issuer ? `Issued by ${c.cert.issuer}` : '';
-      const until = c.cert.notAfter ? ` · valid until ${new Date(c.cert.notAfter).toLocaleDateString()}` : '';
-      li.append(el('span', 'cert-meta', `${issuer}${until} · ${c.cert.key.type === 'ec' ? `EC ${c.cert.key.curve}` : `RSA ${c.cert.key.bits}`}`));
-      const fp = el('code', 'fingerprint', `SHA-256 ${c.sha256}`);
-      li.append(fp);
-      for (const p of c.assessment.problems) li.append(el('span', 'result-warn', `Cannot be used: ${p}`));
-      for (const w of c.assessment.warnings) li.append(el('span', 'cert-warn', w));
-      return li;
-    }),
-  );
-}
-
-async function addCertFiles(files) {
-  const cs = $('certStatus');
-  cs.className = 'status';
-  const messages = [];
-  for (const file of files) {
-    try {
-      const found = await importCertificates(new Uint8Array(await file.arrayBuffer()));
-      // The end-entity certificates; CA certificates bundled with them are not recipients.
-      const people = found.filter((c) => !c.isCA || c.selfIssued);
-      for (const cert of people) {
-        if (certs.some((c) => c.sha256 === cert.sha256)) continue;
-        certs.push({ cert, label: certificateLabel(cert), sha256: cert.sha256, assessment: assessCertificate(cert) });
-        messages.push(`Added ${certificateLabel(cert)}.`);
-      }
-      if (!people.length) messages.push(`${file.name} holds only certificate-authority certificates, not a person's.`);
-    } catch (err) {
-      messages.push(err instanceof CertificateImportError ? `${file.name}: ${err.message}` : `${file.name} could not be read.`);
-    }
-  }
-  saveCerts();
-  renderCerts();
-  cs.textContent = messages.join(' ');
-  $('certFile').value = '';
-}
-$('certFile').addEventListener('change', () => addCertFiles([...$('certFile').files]));
-
 // ---- the ledger ----------------------------------------------------------------
 let ledger = [];
 
@@ -205,7 +90,6 @@ async function loadLedger() {
 
 async function renderLedger(highlight) {
   const body = document.querySelector('#ledger tbody');
-  const mode = { standard: 'Standard', verified: 'Verified', cryptographic: 'Encrypted' };
   body.replaceChildren(
     ...ledger
       .slice()
@@ -213,7 +97,7 @@ async function renderLedger(highlight) {
       .map((row) => {
         const tr = el('tr', row.copyId === highlight ? 'hit' : '');
         const date = row.time ? new Date(row.time).toLocaleDateString('en-CA') : '';
-        for (const value of [row.copyId, date, mode[row.mode] ?? '', row.recipient ?? '', row.file ?? '']) tr.append(el('td', '', value));
+        for (const value of [row.copyId, date, row.recipient ?? '', row.file ?? '']) tr.append(el('td', '', value));
         return tr;
       }),
   );
@@ -287,7 +171,6 @@ async function thumbnail(bytes, width = 360) {
 function stamp(previewUrl, result, to) {
   $('preview').src = previewUrl;
   $('preview').alt = `First page of the protected copy, copy ID ${result.copyId}`;
-  $('stampTitle').textContent = result.report.mode === 'cryptographic' ? 'Encrypted' : 'Protected';
   $('stampId').textContent = `Copy ${result.copyId}`;
   $('stampTo').textContent = to ? `for ${to}` : '';
   setSheet('done');
@@ -309,7 +192,7 @@ function addResult(result, before, after) {
   const text = el('div');
   text.append(
     el('span', 'result-name', result.name),
-    el('span', 'result-meta', `${rep.modeLabel} · ${result.pages} page${result.pages === 1 ? '' : 's'} · copy ${result.copyId}`),
+    el('span', 'result-meta', `${result.pages} page${result.pages === 1 ? '' : 's'} · copy ${result.copyId}`),
     el('span', `result-state ${rep.overall}`, OVERALL_LABEL[rep.overall]),
   );
   const actions = el('div', 'result-actions');
@@ -319,7 +202,7 @@ function addResult(result, before, after) {
 
   if (before || after) {
     const pv = el('div', 'previews');
-    for (const [label, src] of [['Original', before], [rep.mode === 'cryptographic' ? 'What other readers show' : 'Protected copy', after]]) {
+    for (const [label, src] of [['Original', before], ['Protected copy', after]]) {
       if (!src) continue;
       const fig = el('figure');
       const img = el('img');
@@ -332,9 +215,6 @@ function addResult(result, before, after) {
   }
 
   const more = el('div', 'result-actions secondary');
-  if (result.encryptedOnly) {
-    more.append(link('Encrypted file without cover page', blobUrl(result.encryptedOnly.bytes, 'application/pdf'), result.encryptedOnly.name, 'textbutton'));
-  }
   const base = result.name.replace(/\.pdf$/i, '');
   more.append(
     link('Report (HTML)', blobUrl(reportHtml(rep), 'text/html'), `${base}.report.html`, 'textbutton'),
@@ -377,36 +257,12 @@ async function handle(files) {
   const list = Array.from(files);
   if (list.length === 0) return;
 
-  if (!firm.value.trim()) {
-    say('Add your name or firm first. It goes in the notice.', 'error');
-    firm.focus();
-    return;
-  }
-  if (!notice.value.includes('{copy_id}')) {
-    say('The notice in Advanced settings needs {copy_id} in it.', 'error');
-    return;
-  }
-  const mode = chosen('mode');
-  const usable = certs.filter((c) => c.assessment.usable);
-  if (mode === 'cryptographic' && !usable.length) {
-    say('Add at least one usable recipient certificate for Cryptographic protection.', 'error');
-    $('certDrop').focus();
-    return;
-  }
-
   // Read the form once, so edits made while files are processing cannot
   // change what gets written or logged for this batch.
   const job = {
-    mode,
-    pages: chosen('pages'),
+    ...SETTINGS,
     firm: firm.value.trim(),
     recipient: recipient.value.trim(),
-    noticeTemplate: notice.value,
-    dpi: Number(dpi.value),
-    watermark: watermark.checked,
-    lock: lock.checked && mode !== 'cryptographic',
-    certificates: usable.map((c) => ({ cert: c.cert, label: c.label, sha256: c.sha256, warnings: c.assessment.warnings })),
-    permissions: { print: $('allowPrint').checked, copy: $('allowCopy').checked },
     appVersion: APP_VERSION,
   };
 
@@ -449,7 +305,7 @@ async function handle(files) {
 
       if (result.report.overall === 'failed') {
         // Keep the report, offer no download.
-        addResult({ ...result, bytes: new Uint8Array(), encryptedOnly: null }, '', '');
+        addResult({ ...result, bytes: new Uint8Array() }, '', '');
         results.firstChild.querySelector('.result-actions a.button')?.remove();
         failed.push(`${file.name}: a check failed, so no copy was saved. See its report.`);
         continue;
@@ -462,14 +318,13 @@ async function handle(files) {
       ledger = await appendRecord(ledger, {
         copyId: result.copyId,
         mode: job.mode,
-        sender: job.firm,
+        sender: job.firm || null,
         recipient: job.recipient || null,
         file: file.name,
         output: result.name,
         pages: result.pages,
         inputSha256: result.report.input.sha256,
         outputSha256: result.report.output.sha256,
-        certificates: job.mode === 'cryptographic' ? job.certificates.map((c) => c.sha256) : null,
       });
       store.set('ledger2', ledger);
       await renderLedger();
@@ -536,14 +391,12 @@ async function trace(file) {
 traceInput.addEventListener('change', () => trace(traceInput.files[0]));
 
 // Files can be dropped anywhere on the page. A drop on the tracing box is
-// read for its copy ID, on the certificate box imported as certificates,
-// anywhere else protected.
+// read for its copy ID; anywhere else it is protected.
 let dragDepth = 0;
-const zone = (e) => (e.target instanceof Element ? (e.target.closest('#traceDrop') ? 'trace' : e.target.closest('#certDrop') ? 'cert' : 'sheet') : 'sheet');
+const zone = (e) => (e.target instanceof Element && e.target.closest('#traceDrop') ? 'trace' : 'sheet');
 const clearDrag = () => {
   sheet.classList.remove('over');
   traceDrop.classList.remove('over');
-  $('certDrop').classList.remove('over');
 };
 window.addEventListener('dragenter', (e) => {
   e.preventDefault();
@@ -553,7 +406,6 @@ window.addEventListener('dragover', (e) => {
   e.preventDefault();
   const z = zone(e);
   traceDrop.classList.toggle('over', z === 'trace');
-  $('certDrop').classList.toggle('over', z === 'cert');
   sheet.classList.toggle('over', z === 'sheet');
 });
 window.addEventListener('dragleave', () => {
@@ -568,9 +420,7 @@ window.addEventListener('drop', (e) => {
   const files = e.dataTransfer?.files;
   if (!files?.length) return;
   if (z === 'trace') trace(files[0]);
-  else if (z === 'cert') addCertFiles([...files]);
   else handle(files);
 });
 
-loadCerts();
 loadLedger();
