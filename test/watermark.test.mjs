@@ -10,6 +10,7 @@ import {
   idToBits,
   bitsToId,
   BITS,
+  MAX_SEARCH_TRIALS,
   BIT_AT,
   ledgerFalseMatchBound,
   blindFalseMatchBound,
@@ -262,4 +263,17 @@ test('a page turned a quarter turn whose upright read has a chance CRC match giv
     const reg = detectRGBA(rotate90RGBA(img, q), { knownIds: ['9142E4AF78'] });
     assert.equal(reg?.id, '9142E4AF78');
   }
+});
+
+test('only the layouts the app writes are searched unless asked, and the bound counts each one searched', () => {
+  const img = page(150, 11);
+  embedRGBA(img, 'C0FFEE1234', 150 / 72, { version: 3 }); // 'cells', never written by the app
+  assert.equal(detectRGBA(img, { rotations: false }), null);
+  const both = detectRGBA(img, { rotations: false, layouts: ['pairs', 'cells'] });
+  assert.equal(both?.id, 'C0FFEE1234');
+  assert.equal(both.layout, 'cells');
+  const reg = detectRGBA(img, { rotations: false, layouts: ['pairs', 'cells'], knownIds: ['C0FFEE1234', 'ABCDEF0123'] });
+  assert.equal(reg?.id, 'C0FFEE1234');
+  assert.equal(reg.trials, 2 * MAX_SEARCH_TRIALS);
+  assert.throws(() => detectRGBA(img, { layouts: ['nonsense'] }), /unknown layout/);
 });
