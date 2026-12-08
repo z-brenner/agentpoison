@@ -18,7 +18,7 @@ for (const job of jobs) {
       writeFileSync(job.out, img.data);
       result = { ok: true };
     } else if (job.op === 'detect') {
-      const got = detectRGBA(load(job.in, job.w, job.h), { knownIds: job.knownIds, rotations: job.rotations !== false, diagnostics: true });
+      const got = detectRGBA(load(job.in, job.w, job.h), { knownIds: job.knownIds, rotations: job.rotations !== false, diagnostics: true, layouts: job.layouts });
       result = got.id ? { id: got.id, method: got.method, distance: got.distance, snr: got.snr, feature: got.feature, rotation: got.rotation, layout: got.layout, bound: got.falseMatchBound, maxSnr: got.maxSnr } : { id: null, maxSnr: got.maxSnr, trials: got.trials };
     } else if (job.op === 'overlayPdf') {
       // the "keep text and structure" path: vector copy ID over the original pages
@@ -28,7 +28,7 @@ for (const job of jobs) {
       result = { ok: true };
     } else if (job.op === 'detectKnown') {
       const pages = job.pages.map((p) => load(p.in, p.w, p.h));
-      const got = detectKnownGrid(pages, job.pxPerPt, { knownIds: job.knownIds });
+      const got = detectKnownGrid(pages, job.pxPerPt, { knownIds: job.knownIds, layouts: job.layouts });
       result = got ? { id: got.id, method: got.method, distance: got.distance, snr: got.snr, feature: got.feature, layout: got.layout, bound: got.falseMatchBound } : { id: null };
     }
   } catch (err) {

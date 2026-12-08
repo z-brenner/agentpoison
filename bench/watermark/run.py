@@ -44,6 +44,10 @@ VECTOR_MARKS = {  # name: overlay options
     "vector-cells-l2": {"layout": "cells", "tint": {"r": 2, "g": 2, "b": 3}},  # the same at twice the tint
 }
 RNG = random.Random(4242)
+# Marks in the "cells" layout are read the way a reader would have to if that
+# layout were ever written: searching both layouts. The shipped reader searches
+# only "pairs" (src/watermark-core.js READ_LAYOUTS), and so do the false-positive runs.
+CELLS_MARKS = {"v3", "vector-cells", "vector-cells-l2"}
 
 PAGES = [  # (fixture, page index): a sparse, a dense, a coloured, a tabular, a scanned page
     ("interrogatories.pdf", 0),
@@ -253,8 +257,9 @@ def main():
             cid = ids[(name, version)]
             known = ledger_noise[:]
             known.insert(RNG.randrange(len(known) + 1), cid)
-            detect_jobs.append({"key": f"blind|{name}|{tag}|{an}", "op": "detect", **meta})
-            detect_jobs.append({"key": f"ledger|{name}|{tag}|{an}", "op": "detect", **meta, "knownIds": known})
+            lay = {"layouts": ["pairs", "cells"]} if tag in CELLS_MARKS else {}
+            detect_jobs.append({"key": f"blind|{name}|{tag}|{an}", "op": "detect", **meta, **lay})
+            detect_jobs.append({"key": f"ledger|{name}|{tag}|{an}", "op": "detect", **meta, "knownIds": known, **lay})
     fp_sources = []
     for pdf in sorted(FIX.glob("*.pdf")):
         n = len(pdfium.PdfDocument(str(pdf)))
@@ -293,7 +298,7 @@ def main():
         for i in range(len(doc)):
             img = render(FIX / fx, i, DPI)
             meta = write_raw(img, tmp / f"kg.{fx}.{i}.rgba")
-            run_cli([{"key": "e", "op": "embed", **meta, "out": meta["in"], "id": cid, "pxPerPt": DPI / 72, "version": 3}], 1)
+            run_cli([{"key": "e", "op": "embed", **meta, "out": meta["in"], "id": cid, "pxPerPt": DPI / 72, "version": 2}], 1)
             m = Image.frombytes("RGBA", (meta["w"], meta["h"]), pathlib.Path(meta["in"]).read_bytes()).convert("RGB")
             m = m.resize((round(m.width * 108 / DPI), round(m.height * 108 / DPI)), Image.LANCZOS)
             pages_meta.append(write_raw(m, tmp / f"kg.{fx}.{i}.small.rgba"))
@@ -313,7 +318,7 @@ def main():
                 r = res[f"{mode}|{name}|{version}|{an}"]
                 outcome = "read" if r.get("id") == cid else ("WRONG" if r.get("id") else "not read")
                 robustness.setdefault(f"{version}|{mode}", {}).setdefault(an, {})[name] = {
-                    "outcome": outcome, "snr": round(r.get("snr", 0), 2) if r.get("id") else None,
+                    "outcome": outcome, "got": r.get("id"), "method": r.get("method"), "snr": round(r.get("snr", 0), 2) if r.get("id") else None,
                     "feature": r.get("feature"), "distance": r.get("distance"), "layout": r.get("layout"),
                     "bound": r.get("bound"), "ms": r["ms"]}
     fp = {"trials": 0, "blind_false": 0, "ledger_false": 0, "details": []}

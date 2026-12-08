@@ -784,7 +784,18 @@ function searchGrids(unitDiff, W, H, delta, partial, L) {
 // grids for each colour channel and layout in five views (upright, the three
 // turns and straightened). Register bounds use this, not the number tried before the
 // search stopped, so stopping early cannot make a bound look better.
-export const MAX_SEARCH_TRIALS = 11 * 2 * 5 * 2 * BITS; // grids, channels, views, layouts, alignments
+export const MAX_SEARCH_TRIALS = 11 * 2 * 5 * BITS; // grids, channels, views, alignments (per layout searched)
+
+// The layouts searched unless a caller asks for others: those the app has
+// written. Searching a layout no copy uses only adds chances for a false
+// match, and its readings can compete with the real one (the 0.4 benchmark
+// found both: a chance CRC match in the 'cells' layout on an unmarked crop,
+// and a whole-document read blocked by a rival 'cells' reading).
+export const READ_LAYOUTS = ['pairs'];
+const layoutsOf = (names) => (names ?? READ_LAYOUTS).map((n) => {
+  if (!LAYOUTS[n]) throw new Error(`unknown layout ${n}`);
+  return LAYOUTS[n];
+});
 
 function pick(found, trials, idCount, known, regTrials = trials) {
   // With a register, a register match decides. Its bound counts every
@@ -818,6 +829,7 @@ function pick(found, trials, idCount, known, regTrials = trials) {
  * @param {number} [opts.maxSide]      working resolution (default 1200)
  * @param {boolean} [opts.diagnostics] on no reading, return {id:null, maxSnr, trials} instead of null
  * @param {number} [opts.priorTrials]  alignments an earlier reader already tried on this item
+ * @param {string[]} [opts.layouts]    tile layouts to search (default READ_LAYOUTS)
  * @returns {null | {id, method:'blind'|'ledger', distance, snr, feature, rotation, trials, falseMatchBound, p?}}
  */
 export function detectRGBA(input, opts = {}) {
@@ -832,12 +844,13 @@ export function detectRGBA(input, opts = {}) {
   // opts.priorTrials: alignments already tried on the same item by an earlier
   // reader (traceFile reads a PDF with known geometry first), so the bound
   // covers both.
-  const regTrials = MAX_SEARCH_TRIALS + (opts.priorTrials ?? 0);
+  const layouts = layoutsOf(opts.layouts);
+  const regTrials = MAX_SEARCH_TRIALS * layouts.length + (opts.priorTrials ?? 0);
 
   const gather = (pic, rotation, feature, found) => {
     const delta = FEATURES[feature].delta;
     const ints = integrals(pic, feature);
-    for (const L of Object.values(LAYOUTS)) {
+    for (const L of layouts) {
       const unitDiff = makeUnitDiff(ints, L);
       for (const grid of searchGrids(unitDiff, pic.width, pic.height, delta, !!knownBits, L)) {
         trials += BITS;
@@ -894,9 +907,9 @@ export function detectRGBA(input, opts = {}) {
  * PDF drawn at `pxPerPt`), adding the evidence of every page together.
  * @param {{width,height,data}[]} pages
  * @param {number} pxPerPt
- * @param {{knownIds?:string[]}} [opts]
+ * @param {{knownIds?:string[], layouts?:string[]}} [opts]
  */
-export const KNOWN_GRID_TRIALS = 2 * 2 * BITS; // colour channels, layouts, alignments
+export const KNOWN_GRID_TRIALS = 2 * BITS; // colour channels, alignments (per layout searched)
 
 export function detectKnownGrid(pages, pxPerPt, opts = {}) {
   const knownBits = opts.knownIds?.length
@@ -904,10 +917,11 @@ export function detectKnownGrid(pages, pxPerPt, opts = {}) {
     : null;
   const known = knownBits ? new Set(knownBits.map(([k]) => k)) : null;
   const cell = CELL_PT * pxPerPt;
+  const layouts = layoutsOf(opts.layouts);
   for (const feature of ['chroma', 'luma']) {
     const delta = FEATURES[feature].delta;
     const found = [];
-    for (const L of Object.values(LAYOUTS)) {
+    for (const L of layouts) {
       let acc = null;
       for (const page of pages) {
         acc = collect(makeUnitDiff(integrals(page, feature), L), page.width, page.height, { cell, ox: 0, oy: 0 }, delta, acc, L);
@@ -915,7 +929,7 @@ export function detectKnownGrid(pages, pxPerPt, opts = {}) {
       if (!acc) return null;
       found.push(...readings(acc, knownBits, delta).out.map((r) => ({ ...r, feature, rotation: 0, cell, layout: L.name })));
     }
-    const got = pick(found, 2 * BITS, knownBits?.length ?? 0, known, KNOWN_GRID_TRIALS);
+    const got = pick(found, BITS * layouts.length, knownBits?.length ?? 0, known, KNOWN_GRID_TRIALS * layouts.length);
     if (got) return got;
   }
   return null;
