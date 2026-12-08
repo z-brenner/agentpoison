@@ -1,15 +1,15 @@
 {
- "when": "2026-12-08T17:51:26.130Z",
+ "when": "2026-12-08T22:45:42.256Z",
  "chromium": "playwright bundled",
  "outsideRequests": [],
  "runs": [
   {
    "config": "app",
    "fixture": "accessible-pdfua.pdf",
-   "ms": 3837,
+   "ms": 3230,
    "output": "app/accessible-pdfua.pdf",
    "overall": "ready",
-   "copyId": "E27263562E",
+   "copyId": "245199B06A",
    "checks": [
     {
      "id": "active-content",
@@ -64,17 +64,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.7."
+     "detail": "Signal-to-noise 12.2."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 8.0."
+     "detail": "Signal-to-noise 5.4."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 6.3."
+     "detail": "Signal-to-noise 6.6."
     },
     {
      "id": "appearance",
@@ -84,17 +84,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "3.5 s in this browser."
+     "detail": "2.8 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "contract.pdf",
-   "ms": 3692,
+   "ms": 2711,
    "output": "app/contract.pdf",
    "overall": "review",
-   "copyId": "01BB0BE83E",
+   "copyId": "F5CD738E91",
    "checks": [
     {
      "id": "active-content",
@@ -149,12 +149,12 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.9."
+     "detail": "Signal-to-noise 9.7."
     },
     {
      "id": "mark-screen",
-     "status": "warn",
-     "detail": "Not read from page 1 after this change."
+     "status": "pass",
+     "detail": "Signal-to-noise 8.1."
     },
     {
      "id": "mark-gray",
@@ -169,17 +169,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "3.5 s in this browser."
+     "detail": "2.4 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "dense-exhibit.pdf",
-   "ms": 4053,
+   "ms": 3801,
    "output": "app/dense-exhibit.pdf",
    "overall": "review",
-   "copyId": "80BC1CBA60",
+   "copyId": "6E94D308FA",
    "checks": [
     {
      "id": "active-content",
@@ -234,12 +234,12 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.8."
+     "detail": "Signal-to-noise 10.6."
     },
     {
      "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 6.0."
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
     },
     {
      "id": "mark-gray",
@@ -254,17 +254,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "3.4 s in this browser."
+     "detail": "3.1 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "digitally-signed.pdf",
-   "ms": 4395,
+   "ms": 2934,
    "output": "app/digitally-signed.pdf",
    "overall": "ready",
-   "copyId": "9CD92210E9",
+   "copyId": "D3848F4B08",
    "checks": [
     {
      "id": "active-content",
@@ -309,22 +309,22 @@
     {
      "id": "mark-known",
      "status": "pass",
-     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.1."
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.2."
     },
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 28.7."
+     "detail": "Signal-to-noise 28.9."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.3."
+     "detail": "Signal-to-noise 10.9."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 7.0."
+     "detail": "Signal-to-noise 8.8."
     },
     {
      "id": "mark-gray",
@@ -339,17 +339,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "4.1 s in this browser."
+     "detail": "2.6 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "financial-tables.pdf",
-   "ms": 3313,
+   "ms": 2492,
    "output": "app/financial-tables.pdf",
    "overall": "review",
-   "copyId": "234A4F13CF",
+   "copyId": "DDFB13F9C7",
    "checks": [
     {
      "id": "active-content",
@@ -399,17 +399,17 @@
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 29.2."
+     "detail": "Signal-to-noise 29.1."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.2."
+     "detail": "Signal-to-noise 10.8."
     },
     {
      "id": "mark-screen",
-     "status": "warn",
-     "detail": "Not read from page 1 after this change."
+     "status": "pass",
+     "detail": "Signal-to-noise 7.6."
     },
     {
      "id": "mark-gray",
@@ -424,17 +424,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "3.0 s in this browser."
+     "detail": "2.1 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "interrogatories.pdf",
-   "ms": 4523,
+   "ms": 2949,
    "output": "app/interrogatories.pdf",
    "overall": "ready",
-   "copyId": "7030390EF6",
+   "copyId": "FE97D44F90",
    "checks": [
     {
      "id": "active-content",
@@ -489,17 +489,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 11.3."
+     "detail": "Signal-to-noise 11.5."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 7.3."
+     "detail": "Signal-to-noise 5.3."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 7.0."
+     "detail": "Signal-to-noise 8.1."
     },
     {
      "id": "appearance",
@@ -509,17 +509,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "4.2 s in this browser."
+     "detail": "2.7 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "letter.pdf",
-   "ms": 3483,
+   "ms": 2567,
    "output": "app/letter.pdf",
-   "overall": "ready",
-   "copyId": "D3E6DE2055",
+   "overall": "review",
+   "copyId": "03CE4413E5",
    "checks": [
     {
      "id": "active-content",
@@ -574,17 +574,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 10.6."
+     "detail": "Signal-to-noise 10.9."
     },
     {
      "id": "mark-screen",
-     "status": "pass",
-     "detail": "Signal-to-noise 3.5."
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 4.4."
+     "detail": "Signal-to-noise 4.8."
     },
     {
      "id": "appearance",
@@ -594,17 +594,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "3.2 s in this browser."
+     "detail": "2.3 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "multilingual.pdf",
-   "ms": 3606,
+   "ms": 2788,
    "output": "app/multilingual.pdf",
    "overall": "ready",
-   "copyId": "3B047A75D0",
+   "copyId": "720A425886",
    "checks": [
     {
      "id": "active-content",
@@ -659,17 +659,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 12.1."
+     "detail": "Signal-to-noise 11.0."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 8.4."
+     "detail": "Signal-to-noise 7.3."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 8.9."
+     "detail": "Signal-to-noise 9.3."
     },
     {
      "id": "appearance",
@@ -679,17 +679,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "3.3 s in this browser."
+     "detail": "2.5 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "requests-for-admission.pdf",
-   "ms": 3364,
+   "ms": 2380,
    "output": "app/requests-for-admission.pdf",
    "overall": "ready",
-   "copyId": "8BA240EA1F",
+   "copyId": "1D43D42F59",
    "checks": [
     {
      "id": "active-content",
@@ -749,12 +749,12 @@
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 4.2."
+     "detail": "Signal-to-noise 6.8."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 5.3."
+     "detail": "Signal-to-noise 6.0."
     },
     {
      "id": "appearance",
@@ -764,17 +764,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "3.1 s in this browser."
+     "detail": "2.1 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "requests-for-production.pdf",
-   "ms": 3301,
+   "ms": 2490,
    "output": "app/requests-for-production.pdf",
    "overall": "ready",
-   "copyId": "E464EB0F5D",
+   "copyId": "90DF5EA2E0",
    "checks": [
     {
      "id": "active-content",
@@ -829,17 +829,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 11.4."
+     "detail": "Signal-to-noise 10.5."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 8.8."
+     "detail": "Signal-to-noise 8.9."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 5.6."
+     "detail": "Signal-to-noise 6.5."
     },
     {
      "id": "appearance",
@@ -849,17 +849,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "3.1 s in this browser."
+     "detail": "2.2 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "scanned.pdf",
-   "ms": 3885,
+   "ms": 3202,
    "output": "app/scanned.pdf",
    "overall": "ready",
-   "copyId": "86F2125175",
+   "copyId": "BF7BE86366",
    "checks": [
     {
      "id": "active-content",
@@ -914,17 +914,17 @@
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 12.0."
+     "detail": "Signal-to-noise 10.3."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 6.4."
+     "detail": "Signal-to-noise 6.1."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 8.0."
+     "detail": "Signal-to-noise 7.9."
     },
     {
      "id": "appearance",
@@ -934,17 +934,17 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "3.6 s in this browser."
+     "detail": "2.9 s in this browser."
     }
    ]
   },
   {
    "config": "app",
    "fixture": "signature-image.pdf",
-   "ms": 3987,
+   "ms": 2852,
    "output": "app/signature-image.pdf",
    "overall": "ready",
-   "copyId": "C431937EE6",
+   "copyId": "1A8C2D5817",
    "checks": [
     {
      "id": "active-content",
@@ -994,22 +994,22 @@
     {
      "id": "mark-blind",
      "status": "pass",
-     "detail": "Signal-to-noise 28.9."
+     "detail": "Signal-to-noise 28.7."
     },
     {
      "id": "mark-jpeg",
      "status": "pass",
-     "detail": "Signal-to-noise 11.1."
+     "detail": "Signal-to-noise 11.7."
     },
     {
      "id": "mark-screen",
      "status": "pass",
-     "detail": "Signal-to-noise 7.0."
+     "detail": "Signal-to-noise 6.8."
     },
     {
      "id": "mark-gray",
      "status": "pass",
-     "detail": "Signal-to-noise 9.3."
+     "detail": "Signal-to-noise 8.8."
     },
     {
      "id": "appearance",
@@ -1019,7 +1019,7 @@
     {
      "id": "time",
      "status": "info",
-     "detail": "3.8 s in this browser."
+     "detail": "2.5 s in this browser."
     }
    ]
   }
