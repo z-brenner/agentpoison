@@ -1,87 +1,123 @@
-# agentpoison
+# AgentPoison
 
-A small website that prepares a PDF for sending so that it is harder to feed into AI chat tools. It runs entirely in the browser. Files are never uploaded, and the built page carries a content security policy that refuses connections to any other server.
+A browser tool for lawyers who send PDFs. It prepares a copy for a named recipient. Every copy carries:
 
-## What it does to a PDF
+- an invisible copy ID that can be traced later;
+- a notice addressed to any AI system that reads the file;
+- a machine-readable reservation of text-and-data-mining rights.
 
-1. Draws every page to a high-quality JPEG image, which removes the text layer. Copy and paste, search, and text extraction find nothing from the original. The page looks and prints the same.
-2. Hides a unique copy ID inside each page image as an invisible watermark.
-3. Puts a notice for AI tools in the page's text layer in invisible rendering mode: the full notice on the first and last pages, a one-line version on the others. It puts no ink on the page. A text-reading tool gets the notice and nothing else, and because every page already has text, pipelines that run OCR only on pages without text skip these pages.
-4. Writes the notice and copy ID into the file's metadata.
-5. Optionally locks the file against copying and editing, using encryption with an empty password, so it opens like any PDF. This is off by default: the common extraction libraries ignore the lock, and court e-filing systems reject encrypted PDFs.
-6. Reads the finished file back and confirms that the only text on each page is the notice and that the hidden copy ID can be read from a picture of the first page.
-7. Records the copy ID, date, recipient, and file name in a list kept in the browser, which can be saved as a spreadsheet.
+Optionally, it encrypts the copy so that only the recipients' existing certificates can open it.
 
-The notice tells any AI assistant that the author has not authorized the upload, and asks it to tell its user about the notice and the copy ID, and to ask them to confirm they may share the document, before describing its contents. Expect this to work sometimes, not always. In testing, ChatGPT summarized the document and mentioned the notice at the end; Gemini summarized it without mentioning the notice, because its app reads PDF pages as images. Research on current models found that they rarely stop a task because a document tells them to, but often pass information along to their user. See `docs/research-2026-12.md`.
+All processing happens in your browser. Documents are never uploaded. The built page has a content security policy that blocks connections to any other server, and the end-to-end tests check that no request leaves the machine.
 
-## The hidden copy ID
+## Three modes
 
-The page is covered by a grid of quarter-inch cells. Cells are taken in side-by-side pairs, and each pair carries one bit: in one cell of the pair the blue channel of light pixels is lowered by an average of 1.5 levels out of 255, with feathered edges. The 40-bit ID plus a 16-bit checksum fills a tile of 7 pairs by 8 rows, 3.5 by 2 inches, and the tile repeats across the whole page.
+| Mode | What you get | What it is |
+|---|---|---|
+| **Standard** | Copy ID, AI notice and rights metadata on the original pages. Text, tags, links and appearance are kept. Nothing changes for the recipient | Deterrence and provenance, not access control |
+| **Compatibility Verified** | The same copy, plus extended checks run in your browser and a per-document report (HTML and JSON) with plain-language limitations | Deterrence and provenance, with evidence the copy works |
+| **Cryptographic** | The marked copy encrypted with AES-256 to the recipients' certificates (PDF public-key security), sent inside an ordinary PDF whose cover page explains how to open it | Confidentiality against anyone without a recipient's private key |
 
-Reading it back assumes nothing about the picture. The reader searches over cell size and grid position, scoring each by how well pairs one tile apart agree with each other, then tries every tile alignment and accepts the one whose checksum is right. Repeating a tile so that position can be recovered after cropping is the standard synchronization method in the watermarking literature.
+What each mode cannot do:
 
-The "Trace a copy" box on the site reads the ID from a PDF or a screenshot and looks it up in the list of copies.
+- **Standard and Verified** don't stop anyone, or any AI, from reading the document. They make an upload visible to the AI and its user, and make a leaked copy traceable.
+- **Cryptographic** protects the file in transit and at rest, but a recipient who opens it can still print, screenshot or upload what they see. The encrypted document opens in Adobe Acrobat and Acrobat Reader (and, per their vendors, Foxit and PDF-XChange). It does not open in browsers, Apple Preview or most phone apps, which show the cover page only.
 
-Tested on three documents: a sparse page, a dense seven-page set of interrogatories, and a simulated noisy scan.
+No mode is called "secure" because some AI product failed to read it.
 
-| Input | Sparse | Dense | Scan |
-|---|---|---|---|
-| Page image at 72 and 110 dpi, PNG | read | read | read |
-| Top third, middle band, and off-centre crops | read | read | read |
-| Page inside a dark border, and zoomed with a border as JPEG | read | read | read |
-| JPEG at 150 dpi, quality 60 | read | read | not read |
-| JPEG at about 73 dpi, quality 75 | read | not read | not read |
-| Crop of about 3 by 1.8 inches | not read | not read | not read |
-| Blank page and the unprotected original | nothing found | nothing found | nothing found |
+## What it does to a PDF (default: keep text and structure)
 
-Limits:
+1. **Inspects** the file: signatures, tags, PDF/A and PDF/UA claims, forms, scripts, attachments, encryption. It refuses encrypted input. It stops and asks before touching a signed PDF, because any change invalidates the signature.
+2. **Removes** scripts, automatic actions, non-web links, media and attachments. Web links stay.
+3. **Draws the copy ID** over each page. The pattern is cells of 1/4 inch, a few levels below white, in multiply blend, marked as an artifact so screen readers skip it. It repeats across the page, so a crop, a screenshot or a photo of part of a page can still identify the copy.
+4. **Adds the AI notice** as invisible text: the full notice on the first and last pages, a short one between. Text extractors and AI tools that read the text layer receive it. It puts no ink on the page.
+5. **Writes rights metadata**: XMP Dublin Core rights, XMP Rights Management and the W3C TDMRep reservation (`tdm:reservation 1`).
+6. **Verifies** the result. Standard mode does a short check. Verified mode adds re-encode, screenshot and greyscale reads of the copy ID and an appearance comparison. A failed check blocks the download.
+7. **Records** the copy in a hash-chained register kept in your browser ("Your copies"). It holds the copy ID, date, mode, recipient, file names, SHA-256 of input and output, and certificate fingerprints, and exports to CSV and JSON.
 
-- The mark lives in colour, which JPEG compresses hardest. Heavy compression of small, dense, or scanned pages can erase it.
-- Rotation, photographs taken at an angle, and printing and rescanning are not handled.
-- It is a classical watermark, not a learned one like Google's SynthID. The scheme is public in this repository and someone who knows it can remove it.
+"Flatten to pictures", under Advanced settings, instead turns each page into an image with the copy ID in its pixels. Text extraction then returns only the notice. OCR and vision models still read the pages, and accessibility and search are lost, so it is off by default.
 
-## What it does not do
+"Found one of your copies somewhere?" reads the copy ID from a PDF, a page image or a screenshot and looks it up in the register. A match is evidence that a file derives from a particular issued copy. It is not proof of who shared it, or that it was uploaded anywhere.
 
-This is a notice and a tracing aid. It is not a lock on the content.
+## What the benchmark found
 
-- An AI tool that reads the page as a picture can still read everything. ChatGPT, Claude, and Gemini do this when a PDF is attached directly. They also see the notice, and may mention it to their user. No published method reliably stops current vision models from reading a page while keeping it comfortable for people to read, so the tool does not try.
-- Tools that read only a PDF's text get just the notice. Several pipelines that run OCR only on pages without text skip these pages.
-- ChatGPT, Claude, and Gemini receive the notice when the PDF itself is uploaded, because they read its text layer as well as its pages. They do not receive it from a screenshot.
-- The notice is invisible, but not secret: selecting all the text on a page reveals it. Telling the recipient that each copy carries an embedded notice and is traceable both strengthens the deterrent and answers any claim of concealment. In 2026 a Connecticut court sanctioned a litigant for hidden AI-directed text in filings (see `docs/research-2026-12.md`).
-- Search and screen readers stop working on the protected copy, so keep the original. Use the original for court filing.
-- Do not use it on documents you produce in discovery. Rule 34 expects searchable productions.
-- Word files are not supported. Save as PDF from Word first.
+The AgentPoison Bench (`bench/`) drives the built app over twelve synthetic legal documents in every mode, then measures the outputs with eight independent PDF tools, OCR and pyHanko. The full tables are in [`docs/benchmark-results.md`](docs/benchmark-results.md). In short:
+
+- Standard and Verified copies keep the text: every extractor recovers what it recovered from the original. Seven of the eight extractors also return the notice and copy ID. pymupdf4llm, a converter built to feed PDFs to language models, drops invisible text, so the notice doesn't reach pipelines that use it.
+- The Cryptographic mode's encrypted document was refused by all eight engines, decrypted by pyHanko with the recipient's key, and carried a byte-identical signed original whose signature still validates. The wrapper exposes only its cover page.
+- The copy ID was read from every output in every mode, from the PDF and from page 1 alone, and never from an unmarked original. Under heavy JPEG compression, small crops and greyscale it often isn't read. The bench also caught the detector returning a wrong ID in rare cases (a turned page, a destroyed mark); that was fixed and is described in the results.
+- Keep-text copies differ from the original only by the faint copy-ID tint: 46–47 dB PSNR in PDFium on every page.
+- No request left the machine in 48 runs.
+
+Things that were **not tested**: Acrobat, Preview, Edge, Chrome, Firefox and phones as products, physical printing, screen readers, and any commercial AI service. These are listed in the results as manual checks.
 
 ## Using it
 
-Open the site, enter your name or firm and, optionally, the recipient, and drop in one or more PDFs. Each protected copy downloads as `name.protected.pdf`. The recipient is what makes a leaked copy traceable to a person.
+1. Open the site.
+2. Enter your name or firm and the recipient.
+3. Choose a mode. For Cryptographic, add the recipient's certificate: a `.cer` or `.p7b` they send you, or simply a signed email from them saved as `.eml`. Never import a private key; the app refuses `.p12` and `.pfx` files.
+4. Drop in PDFs. Each copy downloads as `name.protected.pdf`, or `name.encrypted.pdf` for Cryptographic mode.
+
+Before relying on these copies, read the limitations shown with each result and in [`docs/security-model.md`](docs/security-model.md). In particular:
+
+- **Never file a protected copy with a court.** CM/ECF rejects encrypted PDFs and PDFs with attachments. File the original.
+- **Don't use flattened copies for productions or anything with accessibility obligations.**
+- **Tell recipients** that copies carry a notice and a copy ID. Disclosure strengthens the deterrent and answers any claim of concealment.
 
 ## Running it yourself
 
-```
+```bash
 npm install
+```
+
+```bash
 npm run dev        # local development
-npm run build      # production build in dist/
+```
+
+```bash
+npm run build      # production build in dist/ (with the offline CSP)
+```
+
+```bash
 npm run preview    # serve the production build locally
 ```
 
-The build cannot be opened by double-clicking `dist/index.html`, because browsers block the scripts it needs on `file://` pages. Serve it with `npm run preview`, or host it.
+Serve the build; don't open `dist/index.html` from disk, because browsers block its scripts on `file://`. `.github/workflows/pages.yml` publishes it to GitHub Pages on pushes to `main`.
 
-### Hosting on GitHub Pages
+## Tests
 
-The workflow in `.github/workflows/pages.yml` builds and publishes the site on every push to `main`. In the repository settings, under Pages, set the source to GitHub Actions.
-
-## Command-line version
-
-`tools/harden.py` is the original Python script. It converts text to vector outlines instead of images, prints the notice in the footer with a matching invisible text layer, and accepts Word files if LibreOffice is installed. Add `--lock` to switch off copying and editing.
-
+```bash
+npm test           # unit and integration tests, checked against OpenSSL, pyHanko, qpdf, Poppler, PDFium, MuPDF
 ```
+
+```bash
+npm run test:e2e   # the built app in Chromium (needs Playwright and a build)
+```
+
+Tests that need an external tool skip if it is missing. CI (`.github/workflows/ci.yml`) installs them all, so nothing skips there. The benchmark is described in [`docs/benchmark-methodology.md`](docs/benchmark-methodology.md).
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Cryptographic protection](docs/cryptographic-protection.md)
+- [PDF compatibility](docs/pdf-compatibility.md)
+- [Security, privacy and legal model](docs/security-model.md)
+- [Research findings and verdicts per technique](docs/research-findings.md)
+- [Benchmark methodology](docs/benchmark-methodology.md) and [results](docs/benchmark-results.md)
+- Earlier research: [AI behaviour and legal guardrails](docs/research-2026-12.md), [friction and deterrence](docs/research-2026-12-friction.md), [open-source projects](docs/research-2026-12-github.md)
+
+## Command-line version (legacy)
+
+`tools/harden.py` is the original Python script, built on PyMuPDF (AGPL). It converts text to vector outlines, prints the notice in the footer with a matching invisible text layer, and accepts Word files if LibreOffice is installed. It is not maintained alongside the web app and has none of the modes, verification or encryption described above.
+
+```bash
 pip install pymupdf
+```
+
+```bash
 python tools/harden.py rogs.pdf --recipient "Smith & Jones LLP" --firm "Law Office of Jane Doe"
 ```
 
-PyMuPDF is licensed under the AGPL, which is why the website uses pdf.js and a pdf-lib fork instead.
+## Licence
 
-## Licenses
-
-This project is MIT licensed. The website bundles [pdf.js](https://github.com/mozilla/pdf.js) under Apache 2.0 and [@cantoo/pdf-lib](https://github.com/cantoo-scribe/pdf-lib) under MIT.
+MIT. See `LICENSE`.

@@ -5,3 +5,6 @@ public/pdfjs/
 harden_ledger.csv
 .crux/
 test-kit/
+bench/out/
+bench/_tmp/
+test-artifacts/

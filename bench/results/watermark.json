@@ -1,0 +1,5471 @@
+{
+ "dpi": 200,
+ "pages": [
+  "interrogatories.pdf#1",
+  "dense-exhibit.pdf#1",
+  "letter.pdf#1",
+  "financial-tables.pdf#1",
+  "contract.pdf#1",
+  "scanned.pdf#1"
+ ],
+ "attacks": [
+  "png-200dpi",
+  "screenshot-110dpi",
+  "screenshot-72dpi",
+  "jpeg-q90-150dpi",
+  "jpeg-q75-150dpi",
+  "jpeg-q60-150dpi",
+  "jpeg-q50-150dpi",
+  "jpeg-q40-150dpi",
+  "jpeg-q75-100dpi",
+  "crop-top-third",
+  "crop-4x3in",
+  "crop-3x2in",
+  "crop-2.5x1.5in",
+  "grayscale-150dpi",
+  "grayscale-jpeg-q75",
+  "rotate-90",
+  "rotate-180",
+  "skew-1.5deg",
+  "skew-3deg-jpeg75",
+  "print-scan-sim"
+ ],
+ "visibility_ciede2000": {
+  "interrogatories-p1|v1": {
+   "changed_fraction": 0.3431,
+   "mean": 0.72,
+   "p99": 1.062,
+   "max": 1.111
+  },
+  "interrogatories-p1|v2": {
+   "changed_fraction": 0.3641,
+   "mean": 0.707,
+   "p99": 1.087,
+   "max": 1.144
+  },
+  "dense-exhibit-p1|v1": {
+   "changed_fraction": 0.3314,
+   "mean": 0.718,
+   "p99": 1.064,
+   "max": 1.111
+  },
+  "dense-exhibit-p1|v2": {
+   "changed_fraction": 0.3523,
+   "mean": 0.705,
+   "p99": 1.087,
+   "max": 1.147
+  },
+  "letter-p1|v1": {
+   "changed_fraction": 0.3356,
+   "mean": 0.719,
+   "p99": 1.062,
+   "max": 1.111
+  },
+  "letter-p1|v2": {
+   "changed_fraction": 0.3562,
+   "mean": 0.705,
+   "p99": 1.087,
+   "max": 1.147
+  },
+  "financial-tables-p1|v1": {
+   "changed_fraction": 0.3358,
+   "mean": 0.718,
+   "p99": 1.062,
+   "max": 1.111
+  },
+  "financial-tables-p1|v2": {
+   "changed_fraction": 0.3537,
+   "mean": 0.704,
+   "p99": 1.087,
+   "max": 1.146
+  },
+  "contract-p1|v1": {
+   "changed_fraction": 0.328,
+   "mean": 0.718,
+   "p99": 1.065,
+   "max": 1.111
+  },
+  "contract-p1|v2": {
+   "changed_fraction": 0.348,
+   "mean": 0.705,
+   "p99": 1.087,
+   "max": 1.147
+  },
+  "scanned-p1|v1": {
+   "changed_fraction": 0.3411,
+   "mean": 0.729,
+   "p99": 1.079,
+   "max": 1.111
+  },
+  "scanned-p1|v2": {
+   "changed_fraction": 0.3615,
+   "mean": 0.718,
+   "p99": 1.104,
+   "max": 1.147
+  },
+  "interrogatories-p1|vector": {
+   "changed_fraction": 0.3522,
+   "mean": 1.063,
+   "p99": 1.098,
+   "max": 29.115
+  },
+  "dense-exhibit-p1|vector": {
+   "changed_fraction": 0.3542,
+   "mean": 1.045,
+   "p99": 1.147,
+   "max": 1.349
+  },
+  "letter-p1|vector": {
+   "changed_fraction": 0.3522,
+   "mean": 1.048,
+   "p99": 1.12,
+   "max": 1.366
+  },
+  "financial-tables-p1|vector": {
+   "changed_fraction": 0.3528,
+   "mean": 1.047,
+   "p99": 1.133,
+   "max": 1.364
+  },
+  "contract-p1|vector": {
+   "changed_fraction": 0.3538,
+   "mean": 1.032,
+   "p99": 1.142,
+   "max": 1.366
+  },
+  "scanned-p1|vector": {
+   "changed_fraction": 0.3549,
+   "mean": 1.072,
+   "p99": 1.13,
+   "max": 1.19
+  }
+ },
+ "robustness": {
+  "v1|blind": {
+   "png-200dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.77,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1206
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 18.71,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 920
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 18.75,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 801
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 18.8,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 768
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 18.77,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 861
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 23.58,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 995
+    }
+   },
+   "screenshot-110dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.25,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 923
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 11.08,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 791
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 15.85,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 760
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.61,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 834
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.46,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 766
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.52,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 952
+    }
+   },
+   "screenshot-72dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 17.02,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 605
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 9.71,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 500
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 14.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 524
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 12.83,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 526
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 14.05,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 429
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 20.94,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 489
+    }
+   },
+   "jpeg-q90-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 20.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 793
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 8.2,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 886
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 884
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 16.61,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 802
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.44,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 786
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 27.69,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 832
+    }
+   },
+   "jpeg-q75-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 16.28,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1044
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 7.7,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 923
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 13.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 874
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 12.53,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 899
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 12.39,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 950
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 22.59,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 765
+    }
+   },
+   "jpeg-q60-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 8.21,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 892
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 4.81,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 897
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 6.43,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 891
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 4.89,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 991
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 4.49,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 876
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 10.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 890
+    }
+   },
+   "jpeg-q50-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2992
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 1778
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2544
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2490
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2727
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3104
+    }
+   },
+   "jpeg-q40-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2017
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2227
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2552
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2528
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2636
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3128
+    }
+   },
+   "jpeg-q75-100dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 7.93,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 837
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 5.28,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 760
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 8.08,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 778
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 6.1,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 744
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 6.14,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 720
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 10.03,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 739
+    }
+   },
+   "crop-top-third": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 6.52,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 397
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 5.18,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 396
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 6.43,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 403
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 6.03,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 377
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 5.87,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 362
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 7.02,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 415
+    }
+   },
+   "crop-4x3in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 845
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 687
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 660
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 700
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 667
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 1121
+    }
+   },
+   "crop-3x2in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 626
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 384
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 383
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 405
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 367
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 602
+    }
+   },
+   "crop-2.5x1.5in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 259
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 244
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 285
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 282
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 234
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 368
+    }
+   },
+   "grayscale-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2462
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2279
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2610
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2246
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2797
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3280
+    }
+   },
+   "grayscale-jpeg-q75": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2662
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2235
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2485
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2183
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2773
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3476
+    }
+   },
+   "rotate-90": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.29,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 2355
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 11.54,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1578
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.42,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1631
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 16.01,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1477
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.65,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1673
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 22.21,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1869
+    }
+   },
+   "rotate-180": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.46,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 840
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 11.76,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 841
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.44,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 817
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.94,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 848
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.64,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 833
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 22.23,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 872
+    }
+   },
+   "skew-1.5deg": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 4.39,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 917
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 3.59,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1486
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 5.24,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 841
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 3.29,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1467
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 3.95,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1979
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 5.45,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 859
+    }
+   },
+   "skew-3deg-jpeg75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.09,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4640
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 6.64,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 3852
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 13.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4096
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 11.5,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 3686
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 12.54,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 5268
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 22.38,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4958
+    }
+   },
+   "print-scan-sim": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.57,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 957
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 13.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 890
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.22,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 877
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 16.9,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 796
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 17.23,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 851
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 19.61,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1004
+    }
+   }
+  },
+  "v1|ledger": {
+   "png-200dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.77,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1088
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 18.71,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 847
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 18.75,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 847
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 18.8,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 922
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 18.77,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 906
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 23.58,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 950
+    }
+   },
+   "screenshot-110dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.25,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 938
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 11.08,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 841
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 15.85,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 853
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.61,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 909
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.46,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 913
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.52,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 917
+    }
+   },
+   "screenshot-72dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 17.02,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 532
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 9.71,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 557
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 14.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 552
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 12.83,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 563
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 14.05,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 563
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 20.94,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 539
+    }
+   },
+   "jpeg-q90-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 20.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 986
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 8.2,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 944
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 959
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 16.61,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 969
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.44,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 881
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 27.69,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 911
+    }
+   },
+   "jpeg-q75-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 16.28,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 962
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 7.7,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 851
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 13.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 934
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 12.53,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1007
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 12.39,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 810
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 22.59,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 918
+    }
+   },
+   "jpeg-q60-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 8.21,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1001
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 4.81,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 964
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 6.43,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 981
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 4.89,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1073
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 4.49,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 978
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 10.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 966
+    }
+   },
+   "jpeg-q50-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2498
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2396
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2882
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2697
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2949
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3541
+    }
+   },
+   "jpeg-q40-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2468
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2365
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2692
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2601
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3091
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3756
+    }
+   },
+   "jpeg-q75-100dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 7.93,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 913
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 5.28,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 780
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 8.08,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 752
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 6.1,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 754
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 6.14,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 859
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 10.03,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 896
+    }
+   },
+   "crop-top-third": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 6.52,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 486
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 5.18,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 478
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 6.43,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 447
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 6.03,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 450
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 5.87,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 475
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 7.02,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 507
+    }
+   },
+   "crop-4x3in": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 2.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 742
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 1.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 422
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 1.99,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 412
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 1.95,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 389
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 1.92,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 447
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 2.23,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 556
+    }
+   },
+   "crop-3x2in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 707
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 564
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 652
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 510
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 504
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 1047
+    }
+   },
+   "crop-2.5x1.5in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 387
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 386
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 459
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 447
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 419
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 748
+    }
+   },
+   "grayscale-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2535
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2385
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2706
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2424
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3020
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3705
+    }
+   },
+   "grayscale-jpeg-q75": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2761
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2483
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2598
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2363
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3009
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3737
+    }
+   },
+   "rotate-90": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.29,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 2485
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 11.54,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1783
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.42,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 2000
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 16.01,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1673
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.65,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1877
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 22.21,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 2129
+    }
+   },
+   "rotate-180": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.46,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 943
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 11.76,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 864
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.44,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 950
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.94,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 946
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.64,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 969
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 22.23,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 906
+    }
+   },
+   "skew-1.5deg": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 4.39,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1166
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 3.59,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1582
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 5.24,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1063
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 3.29,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1652
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 3.95,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1842
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 5.45,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1022
+    }
+   },
+   "skew-3deg-jpeg75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.09,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4417
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 6.64,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4178
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 13.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4262
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 11.5,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4168
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 12.54,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 5600
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 22.38,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 5576
+    }
+   },
+   "print-scan-sim": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.57,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1097
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 13.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1053
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.22,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 991
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 16.9,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 885
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 17.23,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 943
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 19.61,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 910
+    }
+   }
+  },
+  "v2|blind": {
+   "png-200dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.31,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 995
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 18.21,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 801
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 18.2,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 843
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 18.19,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 829
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 18.33,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 873
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.92,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1039
+    }
+   },
+   "screenshot-110dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 17.89,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 968
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 11.16,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 951
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 15.67,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 846
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 14.69,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 849
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.41,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 880
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.29,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 888
+    }
+   },
+   "screenshot-72dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 15.99,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 411
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 10.11,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 468
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 13.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 497
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 12.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 494
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 13.62,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 484
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 19.23,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 495
+    }
+   },
+   "jpeg-q90-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 19.42,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 883
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 8.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 905
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 15.69,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 831
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 16.59,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 986
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.61,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 956
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 27.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 863
+    }
+   },
+   "jpeg-q75-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 16.2,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 794
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 7.58,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 818
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 12.64,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 831
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 12.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 951
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 12.43,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 831
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.74,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 840
+    }
+   },
+   "jpeg-q60-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 8.31,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 888
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 4.78,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 801
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 6.39,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 881
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2799
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 4.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 862
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 10.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 906
+    }
+   },
+   "jpeg-q50-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 5.83,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1761
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2365
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 3.92,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 2626
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2273
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3030
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3306
+    }
+   },
+   "jpeg-q40-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2066
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2296
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2530
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2307
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2908
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3277
+    }
+   },
+   "jpeg-q75-100dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 7.26,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 799
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 4.97,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 720
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 7.19,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 779
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 5.79,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 796
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 6.28,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 745
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 9.21,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 742
+    }
+   },
+   "crop-top-third": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 7.16,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 388
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 5.49,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 373
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 7.0,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 463
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 6.29,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 316
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 6.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 385
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 7.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 387
+    }
+   },
+   "crop-4x3in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 717
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 731
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 606
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 547
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 770
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 1017
+    }
+   },
+   "crop-3x2in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 366
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 354
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 376
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 328
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 388
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 649
+    }
+   },
+   "crop-2.5x1.5in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 258
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 257
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 248
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 201
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 258
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 432
+    }
+   },
+   "grayscale-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 5.84,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1660
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2732
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2636
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2153
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3016
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 3.86,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 2241
+    }
+   },
+   "grayscale-jpeg-q75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 4.45,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1671
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2415
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2864
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2206
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2886
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 6.94,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1713
+    }
+   },
+   "rotate-90": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.53,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1663
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 12.01,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1785
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.27,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1970
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.54,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1391
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.76,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1502
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.67,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1481
+    }
+   },
+   "rotate-180": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.62,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 826
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 12.11,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 856
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.31,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 785
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.57,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 914
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.86,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 797
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.7,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 835
+    }
+   },
+   "skew-1.5deg": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 4.84,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 885
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 3.1,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1708
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 4.7,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 813
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 3.26,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1522
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 2.69,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1754
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 5.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 835
+    }
+   },
+   "skew-3deg-jpeg75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 17.06,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 3589
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 6.25,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4005
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 12.11,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4054
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 9.61,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 3884
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 10.76,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 5451
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 20.38,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 3899
+    }
+   },
+   "print-scan-sim": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 19.31,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 921
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 16.81,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 902
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.46,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 880
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 18.7,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 894
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 17.46,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 934
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 19.65,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 866
+    }
+   }
+  },
+  "v2|ledger": {
+   "png-200dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.31,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 981
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 18.21,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 938
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 18.2,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 937
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 18.19,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 816
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 18.33,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 940
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.92,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 866
+    }
+   },
+   "screenshot-110dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 17.89,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 959
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 11.16,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 881
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 15.67,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 989
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 14.69,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 839
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.41,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1016
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.29,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 880
+    }
+   },
+   "screenshot-72dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 15.99,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 493
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 10.11,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 528
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 13.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 635
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 12.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 589
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 13.62,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 653
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 19.23,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 558
+    }
+   },
+   "jpeg-q90-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 19.42,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 823
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 8.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 977
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 15.69,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 996
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 16.59,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1028
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.61,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 967
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 27.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 889
+    }
+   },
+   "jpeg-q75-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 16.2,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 859
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 7.58,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 902
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 12.64,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 946
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 12.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 959
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 12.43,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 953
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.74,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 827
+    }
+   },
+   "jpeg-q60-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 8.31,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 866
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 4.78,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 944
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 6.39,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 972
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 4.54,
+     "feature": "chroma",
+     "distance": 1,
+     "ms": 932
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 4.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 997
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 10.12,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 978
+    }
+   },
+   "jpeg-q50-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 5.83,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1891
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2698
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 3.92,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 3023
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2584
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3099
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3808
+    }
+   },
+   "jpeg-q40-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2358
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2485
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2682
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2531
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3222
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3580
+    }
+   },
+   "jpeg-q75-100dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 7.26,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 811
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 4.97,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 708
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 7.19,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 756
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 5.79,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 812
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 6.28,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 946
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 9.21,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 801
+    }
+   },
+   "crop-top-third": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 7.16,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 468
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 5.49,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 453
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 7.0,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 420
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 6.29,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 483
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 6.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 620
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 7.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 455
+    }
+   },
+   "crop-4x3in": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 2.3,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 516
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 1.83,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 475
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 2.13,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 470
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 2.07,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 477
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 2.07,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 522
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 2.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 528
+    }
+   },
+   "crop-3x2in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 541
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 596
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 588
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 625
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 663
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 860
+    }
+   },
+   "crop-2.5x1.5in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 471
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 386
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 419
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 425
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 461
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 718
+    }
+   },
+   "grayscale-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 5.84,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1615
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2634
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 2.65,
+     "feature": "luma",
+     "distance": 1,
+     "ms": 2954
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2362
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3267
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 3.86,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 2330
+    }
+   },
+   "grayscale-jpeg-q75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 4.45,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1794
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2619
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 2.37,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 3049
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2530
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3067
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 6.94,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1849
+    }
+   },
+   "rotate-90": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.53,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1850
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 12.01,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1931
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.27,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 2170
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.54,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1584
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.76,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1797
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.67,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1792
+    }
+   },
+   "rotate-180": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 18.62,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 913
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 12.11,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 799
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.31,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 969
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.57,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 962
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 15.86,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 887
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 21.7,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 898
+    }
+   },
+   "skew-1.5deg": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 4.84,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 898
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 3.1,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1572
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 4.7,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 903
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 3.26,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1667
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 2.69,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1813
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 5.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 970
+    }
+   },
+   "skew-3deg-jpeg75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 17.06,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4346
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 6.25,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4339
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 12.11,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4500
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 9.61,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4339
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 10.76,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 5767
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 20.38,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4413
+    }
+   },
+   "print-scan-sim": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 19.31,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 945
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 16.81,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 941
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 16.46,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1005
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 18.7,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 959
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 17.46,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 984
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 19.65,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 977
+    }
+   }
+  },
+  "vector|blind": {
+   "png-200dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 29.47,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 865
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 29.42,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 842
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 29.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 790
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 29.34,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 893
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 29.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 864
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 29.49,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 992
+    }
+   },
+   "screenshot-110dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 23.82,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 880
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 13.24,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 872
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 20.18,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 889
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 19.15,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 845
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 19.58,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 815
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 29.48,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 936
+    }
+   },
+   "screenshot-72dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 22.09,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 519
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 11.7,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 500
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 17.83,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 480
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.21,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 495
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 17.91,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 478
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 28.5,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 647
+    }
+   },
+   "jpeg-q90-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 27.16,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 821
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 19.87,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 860
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 23.78,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 909
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 23.01,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 861
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 25.15,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 879
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 29.11,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 896
+    }
+   },
+   "jpeg-q75-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 21.92,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 977
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 15.34,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 859
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 20.22,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 873
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 17.93,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 925
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 20.75,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 904
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 24.51,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 920
+    }
+   },
+   "jpeg-q60-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 10.73,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 832
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 5.64,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 875
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 7.34,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1017
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 6.1,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 885
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 5.83,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 906
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 15.69,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 899
+    }
+   },
+   "jpeg-q50-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 5.72,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1793
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2446
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 4.13,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1776
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2201
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2633
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 8.34,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1882
+    }
+   },
+   "jpeg-q40-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 9.86,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1859
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 3.21,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 2615
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 6.37,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1906
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2490
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3135
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 3.21,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 2222
+    }
+   },
+   "jpeg-q75-100dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 8.77,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 726
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 6.53,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 711
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 9.23,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 876
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 7.36,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 757
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 7.72,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 816
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 11.66,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 719
+    }
+   },
+   "crop-top-third": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 9.05,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 374
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 6.82,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 382
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 8.85,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 404
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 8.17,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 389
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 8.0,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 441
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 9.14,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 418
+    }
+   },
+   "crop-4x3in": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 2.89,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 355
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 728
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 2.79,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 348
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 2.66,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 341
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 2.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 377
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 3.02,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 384
+    }
+   },
+   "crop-3x2in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 519
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 424
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 372
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 392
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 473
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 667
+    }
+   },
+   "crop-2.5x1.5in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 390
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 283
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 379
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 313
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 305
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 456
+    }
+   },
+   "grayscale-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 8.22,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1695
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2525
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 4.93,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1860
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2213
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3096
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 9.56,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1876
+    }
+   },
+   "grayscale-jpeg-q75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 6.21,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1816
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2443
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 4.6,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1806
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2427
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3039
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 8.98,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1967
+    }
+   },
+   "rotate-90": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 24.66,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1716
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 13.87,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1810
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 21.36,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1848
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 19.82,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1455
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 20.33,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1822
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 29.5,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1834
+    }
+   },
+   "rotate-180": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 24.5,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 794
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 14.13,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 848
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 21.31,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 827
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 19.8,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 857
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 20.59,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 854
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 29.49,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 910
+    }
+   },
+   "skew-1.5deg": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 5.37,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 874
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 4.54,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 894
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 5.99,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 873
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 5.37,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 861
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 4.24,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 821
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 5.9,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 931
+    }
+   },
+   "skew-3deg-jpeg75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 21.93,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 3739
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 13.3,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 3906
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 17.81,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4156
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.91,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4011
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 16.88,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 5447
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 23.37,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4215
+    }
+   },
+   "print-scan-sim": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 21.92,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 898
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 21.97,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 852
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 21.27,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 913
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 20.18,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 913
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 22.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 911
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 22.92,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 864
+    }
+   }
+  },
+  "vector|ledger": {
+   "png-200dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 29.47,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 906
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 29.42,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 932
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 29.35,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 960
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 29.34,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 903
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 29.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 992
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 29.49,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 921
+    }
+   },
+   "screenshot-110dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 23.82,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 879
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 13.24,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 961
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 20.18,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 900
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 19.15,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 897
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 19.58,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 869
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 29.48,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 942
+    }
+   },
+   "screenshot-72dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 22.09,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 528
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 11.7,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 557
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 17.83,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 668
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.21,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 542
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 17.91,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 542
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 28.5,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 539
+    }
+   },
+   "jpeg-q90-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 27.16,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 980
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 19.87,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 964
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 23.78,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 925
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 23.01,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 878
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 25.15,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 928
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 29.11,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1037
+    }
+   },
+   "jpeg-q75-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 21.92,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 907
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 15.34,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 874
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 20.22,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 956
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 17.93,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 888
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 20.75,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 963
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 24.51,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 881
+    }
+   },
+   "jpeg-q60-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 10.73,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 935
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 5.64,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 846
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 7.34,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 970
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 6.1,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 921
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 5.83,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1029
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 15.69,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 933
+    }
+   },
+   "jpeg-q50-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 5.72,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1921
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2652
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 4.13,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1970
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2582
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 3217
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 8.34,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1982
+    }
+   },
+   "jpeg-q40-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 9.86,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1931
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 3.21,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 2975
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 6.37,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1923
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2777
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 4.27,
+     "feature": "luma",
+     "distance": 1,
+     "ms": 2013
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 3.21,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 2612
+    }
+   },
+   "jpeg-q75-100dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 8.77,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 742
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 6.53,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 772
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 9.23,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 837
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 7.36,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 806
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 7.72,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 825
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 11.66,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 797
+    }
+   },
+   "crop-top-third": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 9.05,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 448
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 6.82,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 491
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 8.85,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 502
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 8.17,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 469
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 8.0,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 438
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 9.14,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 497
+    }
+   },
+   "crop-4x3in": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 2.89,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 482
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 2.39,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 524
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 2.79,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 543
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 2.66,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 455
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 2.68,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 567
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 3.02,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 545
+    }
+   },
+   "crop-3x2in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 747
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 624
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 663
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 645
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 640
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 1021
+    }
+   },
+   "crop-2.5x1.5in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 688
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 479
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 562
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 530
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 582
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 910
+    }
+   },
+   "grayscale-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 8.22,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1933
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2849
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 4.93,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1840
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2417
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 2.95,
+     "feature": "luma",
+     "distance": 2,
+     "ms": 3256
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 9.56,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 2225
+    }
+   },
+   "grayscale-jpeg-q75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 6.21,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1984
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2707
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 4.6,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 1898
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "ms": 2252
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 2.77,
+     "feature": "luma",
+     "distance": 1,
+     "ms": 3113
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 8.98,
+     "feature": "luma",
+     "distance": 0,
+     "ms": 2034
+    }
+   },
+   "rotate-90": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 24.66,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1910
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 13.87,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1893
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 21.36,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1808
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 19.82,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1528
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 20.33,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1962
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 29.5,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1866
+    }
+   },
+   "rotate-180": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 24.5,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 799
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 14.13,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 954
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 21.31,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 933
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 19.8,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 935
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 20.59,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 953
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 29.49,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 852
+    }
+   },
+   "skew-1.5deg": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 5.37,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 907
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 4.54,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1028
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 5.99,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 876
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 5.37,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1061
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 4.24,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 967
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 5.9,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 864
+    }
+   },
+   "skew-3deg-jpeg75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 21.93,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4454
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 13.3,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4320
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 17.81,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4196
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 15.91,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4092
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 16.88,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 5584
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 23.37,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 4356
+    }
+   },
+   "print-scan-sim": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "snr": 21.92,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 923
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "snr": 21.97,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1004
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "snr": 21.27,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 1008
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "snr": 20.18,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 989
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "snr": 22.4,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 940
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "snr": 22.92,
+     "feature": "chroma",
+     "distance": 0,
+     "ms": 981
+    }
+   }
+  }
+ },
+ "false_positives": {
+  "trials": 340,
+  "blind_false": 0,
+  "ledger_false": 0,
+  "details": [],
+  "unmarked_max_snr": {
+   "median": 2.485,
+   "p99": 25.372,
+   "max": 26.128
+  },
+  "marked_read_snr": {
+   "min": 1.68,
+   "p10": 4.39,
+   "median": 13.35
+  }
+ },
+ "known_grid": {
+  "interrogatories.pdf": {
+   "expected": "78EA990A79",
+   "got": "78EA990A79",
+   "snr": 43.01661108232937
+  },
+  "dense-exhibit.pdf": {
+   "expected": "B65C681F97",
+   "got": "B65C681F97",
+   "snr": 23.4054637644368
+  }
+ },
+ "detect_ms": {
+  "median": 1017,
+  "p90": 3605,
+  "max": 5810
+ },
+ "ledger_size": 1000
+}

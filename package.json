@@ -1,15 +1,17 @@
 {
   "name": "agentpoison",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Browser tool that prepares PDFs for sending so they are harder to feed into AI chat tools. Runs entirely on your own computer.",
+  "description": "Browser tool that prepares PDFs for sending: an AI notice, a traceable copy ID, and optional encryption to recipients' certificates. Runs entirely on your own computer.",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "assets": "node scripts/copy-assets.mjs",
     "dev": "npm run assets && vite",
     "build": "npm run assets && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e/app.e2e.mjs"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",

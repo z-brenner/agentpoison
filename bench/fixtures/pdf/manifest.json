@@ -1,0 +1,65 @@
+{
+  "interrogatories.pdf": {
+    "description": "Twelve interrogatories with caption, definitions and answer lines",
+    "bytes": 50818,
+    "tagged": true
+  },
+  "requests-for-production.pdf": {
+    "description": "Requests for production",
+    "bytes": 39354,
+    "tagged": true
+  },
+  "requests-for-admission.pdf": {
+    "description": "Requests for admission",
+    "bytes": 39547,
+    "tagged": true
+  },
+  "contract.pdf": {
+    "description": "Two-column master services agreement, 10 pt",
+    "bytes": 45926,
+    "tagged": true
+  },
+  "letter.pdf": {
+    "description": "Meet-and-confer letter with coloured letterhead",
+    "bytes": 39255,
+    "tagged": true
+  },
+  "dense-exhibit.pdf": {
+    "description": "180-row exception log at 7.5 pt",
+    "bytes": 248918,
+    "tagged": true
+  },
+  "financial-tables.pdf": {
+    "description": "Damages schedule: three shaded numeric tables",
+    "bytes": 72265,
+    "tagged": true
+  },
+  "multilingual.pdf": {
+    "description": "English, Spanish, Russian, Chinese, Arabic (RTL), Greek",
+    "bytes": 53869,
+    "tagged": true
+  },
+  "scanned.pdf": {
+    "description": "Interrogatories as a noisy, slightly skewed 200 dpi greyscale scan with no text layer",
+    "bytes": 673979,
+    "tagged": false,
+    "scanned": true
+  },
+  "signature-image.pdf": {
+    "description": "Signature page with drawn (image-like) signatures, no digital signature",
+    "bytes": 35714,
+    "tagged": true
+  },
+  "digitally-signed.pdf": {
+    "description": "Signature page with a PAdES digital signature (throwaway certificate)",
+    "bytes": 43427,
+    "tagged": true,
+    "signed": true
+  },
+  "accessible-pdfua.pdf": {
+    "description": "Interrogatories exported as PDF/UA-1 (tagged, accessible)",
+    "bytes": 40351,
+    "tagged": true,
+    "pdfua": true
+  }
+}

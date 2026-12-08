@@ -1,0 +1,4147 @@
+{
+ "when": "2026-12-07T23:46:33.854Z",
+ "chromium": "playwright bundled",
+ "outsideRequests": [],
+ "runs": [
+  {
+   "config": "standard-keep",
+   "fixture": "accessible-pdfua.pdf",
+   "ms": 980,
+   "output": "standard-keep/accessible-pdfua.pdf",
+   "overall": "ready",
+   "copyId": "F2ABA7F357",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.5 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "contract.pdf",
+   "ms": 677,
+   "output": "standard-keep/contract.pdf",
+   "overall": "ready",
+   "copyId": "C88706265D",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.4 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "dense-exhibit.pdf",
+   "ms": 1205,
+   "output": "standard-keep/dense-exhibit.pdf",
+   "overall": "ready",
+   "copyId": "AB9ED9F5BC",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.6 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "digitally-signed.pdf",
+   "ms": 484,
+   "output": "standard-keep/digitally-signed.pdf",
+   "overall": "ready",
+   "copyId": "F6283BBAAF",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.2."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.3 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "financial-tables.pdf",
+   "ms": 642,
+   "output": "standard-keep/financial-tables.pdf",
+   "overall": "ready",
+   "copyId": "34B95647C7",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 58.4."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.4 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "interrogatories.pdf",
+   "ms": 709,
+   "output": "standard-keep/interrogatories.pdf",
+   "overall": "ready",
+   "copyId": "A0A1110D46",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.4 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "letter.pdf",
+   "ms": 550,
+   "output": "standard-keep/letter.pdf",
+   "overall": "ready",
+   "copyId": "C04C8D9218",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 58.9."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.3 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "multilingual.pdf",
+   "ms": 506,
+   "output": "standard-keep/multilingual.pdf",
+   "overall": "ready",
+   "copyId": "B42D67A071",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.5."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.3 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "requests-for-admission.pdf",
+   "ms": 531,
+   "output": "standard-keep/requests-for-admission.pdf",
+   "overall": "ready",
+   "copyId": "DE578527FF",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.3 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "requests-for-production.pdf",
+   "ms": 527,
+   "output": "standard-keep/requests-for-production.pdf",
+   "overall": "ready",
+   "copyId": "AB71BECBBC",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.3 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "scanned.pdf",
+   "ms": 512,
+   "output": "standard-keep/scanned.pdf",
+   "overall": "ready",
+   "copyId": "93FD494E72",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.4, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The original was not tagged; nothing to keep."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.3 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "standard-keep",
+   "fixture": "signature-image.pdf",
+   "ms": 478,
+   "output": "standard-keep/signature-image.pdf",
+   "overall": "ready",
+   "copyId": "CBD251B2CC",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.2."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "0.3 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "accessible-pdfua.pdf",
+   "ms": 3729,
+   "output": "verified-keep/accessible-pdfua.pdf",
+   "overall": "ready",
+   "copyId": "75E4E1D48C",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.9."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.2."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 6.6."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.4 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "contract.pdf",
+   "ms": 3933,
+   "output": "verified-keep/contract.pdf",
+   "overall": "review",
+   "copyId": "35EF2F06DF",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.5."
+    },
+    {
+     "id": "mark-screen",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "mark-gray",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 3: PSNR 47.2 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.6 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "dense-exhibit.pdf",
+   "ms": 4220,
+   "output": "verified-keep/dense-exhibit.pdf",
+   "overall": "review",
+   "copyId": "9F01DC99B4",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.2."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.7."
+    },
+    {
+     "id": "mark-gray",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 3: PSNR 47.1 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.6 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "digitally-signed.pdf",
+   "ms": 3391,
+   "output": "verified-keep/digitally-signed.pdf",
+   "overall": "ready",
+   "copyId": "63DE0C260F",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.2."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 28.7."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 11.7."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.1."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.5."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.1 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "financial-tables.pdf",
+   "ms": 3575,
+   "output": "verified-keep/financial-tables.pdf",
+   "overall": "review",
+   "copyId": "15FF5DB4B3",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 58.4."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 27.4."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.9."
+    },
+    {
+     "id": "mark-screen",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "mark-gray",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.3 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "interrogatories.pdf",
+   "ms": 3611,
+   "output": "verified-keep/interrogatories.pdf",
+   "overall": "ready",
+   "copyId": "DF6000CC91",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.4."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.4."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.1."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 3: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.4 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "letter.pdf",
+   "ms": 3206,
+   "output": "verified-keep/letter.pdf",
+   "overall": "ready",
+   "copyId": "22996D6A61",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 58.9."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.3."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.8."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.3."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 4.6."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 46.9 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.0 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "multilingual.pdf",
+   "ms": 3726,
+   "output": "verified-keep/multilingual.pdf",
+   "overall": "ready",
+   "copyId": "C949E4EBE0",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 11.3."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.4."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.5."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.5 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "requests-for-admission.pdf",
+   "ms": 3762,
+   "output": "verified-keep/requests-for-admission.pdf",
+   "overall": "ready",
+   "copyId": "3E30CFD0DD",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 11.3."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 4.7."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 5.8."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.1 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.5 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "requests-for-production.pdf",
+   "ms": 3477,
+   "output": "verified-keep/requests-for-production.pdf",
+   "overall": "ready",
+   "copyId": "A0D0DCFB08",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.7."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 6.9."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 6.5."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.1 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.2 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "scanned.pdf",
+   "ms": 3654,
+   "output": "verified-keep/scanned.pdf",
+   "overall": "ready",
+   "copyId": "478CBC727B",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.4, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The original was not tagged; nothing to keep."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 11.1."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.6."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.3."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 3: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.4 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-keep",
+   "fixture": "signature-image.pdf",
+   "ms": 3647,
+   "output": "verified-keep/signature-image.pdf",
+   "overall": "ready",
+   "copyId": "F262BE5FBC",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.2."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 28.7."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 11.6."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.1."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.9."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.4 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "accessible-pdfua.pdf",
+   "ms": 4019,
+   "output": "verified-flat/accessible-pdfua.pdf",
+   "overall": "review",
+   "copyId": "1B7C03332E",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 52.7."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 26.4."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.3."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.9."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 6.5."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 27.9 dB, 1.19% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.4 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "contract.pdf",
+   "ms": 4212,
+   "output": "verified-flat/contract.pdf",
+   "overall": "review",
+   "copyId": "E833F4B909",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 68.3."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 23.9."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.6."
+    },
+    {
+     "id": "mark-screen",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "mark-gray",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "appearance",
+     "status": "warn",
+     "detail": "Worst page 2: PSNR 23.5 dB, 3.10% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.5 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "dense-exhibit.pdf",
+   "ms": 3879,
+   "output": "verified-flat/dense-exhibit.pdf",
+   "overall": "review",
+   "copyId": "16AEB12405",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 83.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 27.0."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.8."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.6."
+    },
+    {
+     "id": "mark-gray",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "appearance",
+     "status": "warn",
+     "detail": "Worst page 2: PSNR 22.0 dB, 5.82% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.1 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "digitally-signed.pdf",
+   "ms": 3514,
+   "output": "verified-flat/digitally-signed.pdf",
+   "overall": "review",
+   "copyId": "0030E38F37",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 26.6."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 26.2."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.4."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.2."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.4."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 30.9 dB, 0.54% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.1 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "financial-tables.pdf",
+   "ms": 3798,
+   "output": "verified-flat/financial-tables.pdf",
+   "overall": "review",
+   "copyId": "AA973F92E2",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 38.9."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 21.2."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.6."
+    },
+    {
+     "id": "mark-screen",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "mark-gray",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "appearance",
+     "status": "warn",
+     "detail": "Worst page 1: PSNR 23.3 dB, 4.12% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.2 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "interrogatories.pdf",
+   "ms": 4120,
+   "output": "verified-flat/interrogatories.pdf",
+   "overall": "review",
+   "copyId": "F149B5723B",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 72.9."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 26.9."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.3."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.0."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 6.7."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 27.9 dB, 1.19% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.4 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "letter.pdf",
+   "ms": 3981,
+   "output": "verified-flat/letter.pdf",
+   "overall": "review",
+   "copyId": "2380D425B1",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 53.1."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 26.0."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.4."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 3.1."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 4.0."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 27.0 dB, 1.39% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.4 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "multilingual.pdf",
+   "ms": 3662,
+   "output": "verified-flat/multilingual.pdf",
+   "overall": "review",
+   "copyId": "B26F95D70F",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 27.6."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 26.7."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 11.8."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 6.2."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.5."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 29.6 dB, 0.76% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.2 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "requests-for-admission.pdf",
+   "ms": 4159,
+   "output": "verified-flat/requests-for-admission.pdf",
+   "overall": "review",
+   "copyId": "6A2A5F31AD",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 50.1."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 25.1."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.2."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 3.8."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 5.3."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 26.1 dB, 1.53% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.6 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "requests-for-production.pdf",
+   "ms": 4246,
+   "output": "verified-flat/requests-for-production.pdf",
+   "overall": "review",
+   "copyId": "80F617F843",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 50.8."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 25.2."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.0."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 3.9."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 4.9."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 26.3 dB, 1.45% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.6 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "scanned.pdf",
+   "ms": 4171,
+   "output": "verified-flat/scanned.pdf",
+   "overall": "ready",
+   "copyId": "D166BDF381",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "info",
+     "detail": "The original was not tagged."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 67.2."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 25.7."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.3."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 3.9."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 3.8."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 48.3 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.6 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "verified-flat",
+   "fixture": "signature-image.pdf",
+   "ms": 3911,
+   "output": "verified-flat/signature-image.pdf",
+   "overall": "review",
+   "copyId": "719F6F3B5E",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "info",
+     "detail": "No, by design: pages are pictures. Only the notice is extractable."
+    },
+    {
+     "id": "tags",
+     "status": "warn",
+     "detail": "The original was tagged; flattened pages are not."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 27.0."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 26.4."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.9."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.2."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.7."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 30.9 dB, 0.54% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.5 s in this browser."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "accessible-pdfua.pdf",
+   "ms": 4013,
+   "output": "crypto-keep/accessible-pdfua.pdf",
+   "overall": "ready",
+   "copyId": "8B2008D343",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.5."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.3."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 6.9."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.5 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "8 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "71 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "contract.pdf",
+   "ms": 4048,
+   "output": "crypto-keep/contract.pdf",
+   "overall": "review",
+   "copyId": "CAF21E849E",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.3."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.8."
+    },
+    {
+     "id": "mark-gray",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 3: PSNR 47.2 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.6 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "12 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "76 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "dense-exhibit.pdf",
+   "ms": 4984,
+   "output": "crypto-keep/dense-exhibit.pdf",
+   "overall": "review",
+   "copyId": "7CDD4B3D75",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 11.7."
+    },
+    {
+     "id": "mark-screen",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "mark-gray",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 3: PSNR 47.1 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.8 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "11 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "369 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "digitally-signed.pdf",
+   "ms": 4108,
+   "output": "crypto-keep/digitally-signed.pdf",
+   "overall": "ready",
+   "copyId": "12769119A2",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.2."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 28.7."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.5."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.9."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.7."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.7 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "4 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "104 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "financial-tables.pdf",
+   "ms": 3898,
+   "output": "crypto-keep/financial-tables.pdf",
+   "overall": "review",
+   "copyId": "C71F5E5701",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 58.4."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.2."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.1."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.2."
+    },
+    {
+     "id": "mark-gray",
+     "status": "warn",
+     "detail": "Not read from page 1 after this change."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.3 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "8 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "119 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "interrogatories.pdf",
+   "ms": 4183,
+   "output": "crypto-keep/interrogatories.pdf",
+   "overall": "ready",
+   "copyId": "E1BF2745DD",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 12.3."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.9."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.5."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 3: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.7 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "12 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "84 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "letter.pdf",
+   "ms": 3973,
+   "output": "crypto-keep/letter.pdf",
+   "overall": "ready",
+   "copyId": "E89C9D487E",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 58.9."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.3."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.3."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 3.5."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 5.3."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 46.9 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.6 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "8 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "69 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "multilingual.pdf",
+   "ms": 3747,
+   "output": "crypto-keep/multilingual.pdf",
+   "overall": "ready",
+   "copyId": "F8525FC773",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.7."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.1."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.8."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.3 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "4 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "83 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "requests-for-admission.pdf",
+   "ms": 4265,
+   "output": "crypto-keep/requests-for-admission.pdf",
+   "overall": "ready",
+   "copyId": "1AFFDD0040",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 9.8."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 4.6."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 5.8."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.1 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.8 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "8 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "71 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "requests-for-production.pdf",
+   "ms": 3803,
+   "output": "crypto-keep/requests-for-production.pdf",
+   "overall": "ready",
+   "copyId": "5EE43F725F",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 2 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "2 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "2 before, 2 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 2 page(s) at 100 dpi; signal-to-noise 59.0."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 10.8."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 7.5."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 6.3."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 2: PSNR 47.1 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.4 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "8 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "71 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "scanned.pdf",
+   "ms": 4133,
+   "output": "crypto-keep/scanned.pdf",
+   "overall": "ready",
+   "copyId": "89D1139DF4",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.4, 3 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "3 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "3 before, 3 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The original was not tagged; nothing to keep."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 3 page(s) at 100 dpi; signal-to-noise 88.5."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 29.5."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 12.0."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 5.7."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.0."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 3: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.7 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "11 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "688 KB."
+    }
+   ]
+  },
+  {
+   "config": "crypto-keep",
+   "fixture": "signature-image.pdf",
+   "ms": 3898,
+   "output": "crypto-keep/signature-image.pdf",
+   "overall": "ready",
+   "copyId": "056A851F49",
+   "checks": [
+    {
+     "id": "active-content",
+     "status": "pass",
+     "detail": "Checked every object in the file."
+    },
+    {
+     "id": "reparse",
+     "status": "pass",
+     "detail": "PDF 1.7, 1 page(s)."
+    },
+    {
+     "id": "pdfjs-open",
+     "status": "pass",
+     "detail": "1 page(s)."
+    },
+    {
+     "id": "page-count",
+     "status": "pass",
+     "detail": "1 before, 1 after."
+    },
+    {
+     "id": "page-size",
+     "status": "pass",
+     "detail": "Page sizes and orientation match, so the copy prints at the same size."
+    },
+    {
+     "id": "notice-text",
+     "status": "pass",
+     "detail": "Text extraction returns the notice; it puts no ink on the page."
+    },
+    {
+     "id": "text-kept",
+     "status": "pass",
+     "detail": "100.0% of words found in the copy."
+    },
+    {
+     "id": "tags",
+     "status": "pass",
+     "detail": "The structure tree is kept; the added marks are artifacts."
+    },
+    {
+     "id": "mark-known",
+     "status": "pass",
+     "detail": "Read from 1 page(s) at 100 dpi; signal-to-noise 29.2."
+    },
+    {
+     "id": "mark-blind",
+     "status": "pass",
+     "detail": "Signal-to-noise 28.9."
+    },
+    {
+     "id": "mark-jpeg",
+     "status": "pass",
+     "detail": "Signal-to-noise 12.7."
+    },
+    {
+     "id": "mark-screen",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.7."
+    },
+    {
+     "id": "mark-gray",
+     "status": "pass",
+     "detail": "Signal-to-noise 8.0."
+    },
+    {
+     "id": "appearance",
+     "status": "pass",
+     "detail": "Worst page 1: PSNR 47.0 dB, 0.00% of pixels visibly different."
+    },
+    {
+     "id": "time",
+     "status": "info",
+     "detail": "3.5 s in this browser."
+    },
+    {
+     "id": "handler",
+     "status": "pass",
+     "detail": "Adobe.PubSec, adbe.pkcs7.s5, AES-256 (AESV3)"
+    },
+    {
+     "id": "recipients",
+     "status": "pass",
+     "detail": "1 recipient entry for 1 certificate(s)"
+    },
+    {
+     "id": "plaintext",
+     "status": "pass",
+     "detail": "4 sample phrase(s) checked."
+    },
+    {
+     "id": "wrapper-active",
+     "status": "pass",
+     "detail": "One attachment: the encrypted document."
+    },
+    {
+     "id": "wrapper-open",
+     "status": "pass",
+     "detail": "Readers that cannot decrypt show the cover page and its instructions."
+    },
+    {
+     "id": "wrapper-payload",
+     "status": "pass",
+     "detail": "65 KB."
+    }
+   ]
+  }
+ ]
+}
