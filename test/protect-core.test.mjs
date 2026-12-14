@@ -15,6 +15,7 @@ import {
   fillNotice,
   DEFAULT_NOTICE,
 } from '../src/protect-core.js';
+import { blindTwins } from '../src/watermark-core.js';
 import { latin1 } from '../src/pdf/inspect.js';
 import { have } from './helpers/tools.mjs';
 
@@ -33,6 +34,7 @@ test('copy IDs are 40 random bits in hex and the notice is filled', () => {
   const ids = new Set(Array.from({ length: 200 }, newCopyId));
   assert.equal(ids.size, 200);
   for (const id of ids) assert.match(id, /^[0-9A-F]{10}$/);
+  for (const id of ids) assert.deepEqual(blindTwins(id), [], id);
   const n = fillNotice(DEFAULT_NOTICE, { firm: 'F', recipient: '', copyId: 'ABCDEF0123' });
   assert.match(n, /copy ABCDEF0123-1 of this document was issued by F to its recipient/);
 });
