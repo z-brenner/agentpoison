@@ -10,9 +10,11 @@ pages, under the same degradations, to measure false positives.
 
 Marks: v1, v2, v3 are image marks (v1, v2 in the 3.5 x 2 inch "pairs" layout,
 v3 in the 2 x 1.75 inch "cells" layout). Vector marks are what the app
-writes: "vector" is the app's mark (pairs layout), "vector-cells" the cells
-layout tested for 0.4, "vector-cells-l2" the cells layout with twice the
-brightness change. Neither cells variant is shipped.
+writes: "vector" is the app's mark (pairs layout, tint 1, 1, 3 levels below
+white), "vector-l2" the pairs layout at tint 2, 2, 3, "vector-cells" the cells
+layout tested for 0.4, "vector-cells-l2" the cells layout at tint 2, 2, 3.
+Only "vector" is shipped. The 2, 2, 3 tint changes red and green more but is
+a more neutral grey, so its colour difference (CIEDE2000) is lower.
 
 Writes bench/results/watermark.json.
 """
@@ -40,9 +42,11 @@ CLI = ROOT / "bench" / "watermark" / "wm-cli.mjs"
 DPI = 200  # the app's default ("Sharp")
 VECTOR_MARKS = {  # name: overlay options
     "vector": {"layout": "pairs"},  # what the app writes (0.3 and 0.4)
+    "vector-l2": {"layout": "pairs", "tint": {"r": 2, "g": 2, "b": 3}},  # pairs at the more neutral tint, not shipped
     "vector-cells": {"layout": "cells"},  # tested for 0.4, not shipped
-    "vector-cells-l2": {"layout": "cells", "tint": {"r": 2, "g": 2, "b": 3}},  # the same at twice the tint
+    "vector-cells-l2": {"layout": "cells", "tint": {"r": 2, "g": 2, "b": 3}},  # cells at the more neutral tint
 }
+SAME_ID_AS = {"vector-l2": "vector", "vector-cells-l2": "vector-cells"}
 RNG = random.Random(4242)
 # Marks in the "cells" layout are read the way a reader would have to if that
 # layout were ever written: searching both layouts. The shipped reader searches
@@ -237,7 +241,9 @@ def main():
     for vm in vector_marks:
         for fx, idx in pages:
             name = f"{fx[:-4]}-p{idx + 1}"
-            cid = secrets.token_hex(5).upper()
+            # A variant of a mark reuses that mark's ID on the same page, so
+            # the comparison isn't confounded by how well one ID happens to read.
+            cid = ids.get((name, SAME_ID_AS.get(vm))) or secrets.token_hex(5).upper()
             ids[(name, vm)] = cid
             over_jobs.append({"key": f"{name}|{vm}", "op": "overlayPdf", "in": str(FIX / fx), "out": str(tmp / f"{name}.{vm}.pdf"), "id": cid, **VECTOR_MARKS[vm]})
     run_cli(over_jobs, args.workers)

@@ -145,8 +145,64 @@ In the app's own checks (page 1 read blind after re-encoding, pdf.js at 100 dpi)
 | accessible-pdfua | all pass | **read-back from the pages fails** (would block the download); blind page 1, JPEG 75, half-size and greyscale fail | half-size screenshot fails |
 | letter | all pass | not run | all pass |
 
-The pairs layout at levels 2, 2, 3 has not been measured. It may keep pairs'
-robustness at a lower colour difference.
+### The pairs layout at levels 2, 2, 3 (tested, not shipped)
+
+Measured on 14 December 2026: two runs of the bench above with the shipped mark
+and pairs at levels 2, 2, 3, the two given the same copy ID on each page so that
+differences between IDs do not enter the comparison
+(`bench/results/watermark-tint-a.json`, `-b.json`; compare with
+`python3 bench/watermark/compare_tint.py watermark-tint-a.json watermark-tint-b.json`).
+Twelve reads per condition per mark:
+
+| Condition | Shipped, blind | 2, 2, 3, blind | Shipped, register | 2, 2, 3, register |
+|---|---|---|---|---|
+| PNG, screenshots, JPEG 90/75/60, top-third crop, rotations, skews, print-scan | 12/12 each | 12/12 each | 12/12 each | 12/12 each |
+| JPEG quality 50 | 6/12 | 6/12 | 8/12 | 10/12 |
+| JPEG quality 40 | 8/12 | 8/12 | 11/12 | 12/12 |
+| Crop: 4 × 3 in | **10/12** | **4/12** | 12/12 | 12/12 |
+| Crop: 3 × 2 in | 0/12 | 0/12 | 12/12 | 12/12 |
+| Crop: 2.5 × 1.5 in | 0/12 | 0/12, 1 wrong | 0/12 | 0/12 |
+| Greyscale (PNG) | 6/12 | 9/12 | 10/12 | **12/12** |
+| Greyscale (JPEG 75) | 6/12 | 8/12 | 9/12 | **12/12** |
+| **Total** | 192/240 | 191/240, 1 wrong | 218/240 | **226/240** |
+| Mean ΔE00 | 1.03–1.07 | **0.66–0.69** | | |
+
+Why: the reader mostly uses the colour signal (blue against red and green),
+which text, being grey, hardly disturbs. Levels 1, 1, 3 put 2 levels of colour
+difference into a tinted cell; 2, 2, 3 put 1, so the colour signal halves
+(signal-to-noise 29.4 against 14.7 on every clean page) while the brightness
+signal doubles. Brightness is what survives greyscale and heavy JPEG, so those
+improve; blind reads of small colour crops, which sit near the 2.5 threshold,
+get worse. With the register, 2, 2, 3 read everything the shipped mark read,
+and 8 reads more. The one wrong ID was a blind read of an ID nobody issued, at
+signal-to-noise 2.81 with a printed false-match bound of 0.046; the app would
+show it as "possible copy … or a false reading". One case does not show whether
+2, 2, 3 produces such readings more often.
+
+In the app (three runs of the 12 fixtures each, the same machine): "points to
+review" on 6 of 36 copies against 10 of 36 with the shipped tint; the greyscale
+check passed 31 of 36 against 27; the screen-size check 32 of 36 for both.
+Pages compared with the original: PSNR 45.0 dB minimum against 46.9, because
+the change in brightness is larger, though the perceptual difference (ΔE00) is
+smaller. Not measured: physical printing, where the lightest tints may be
+dropped or dithered differently.
+
+### Copy IDs that cannot be read blind
+
+Looking into one app run in which `letter.pdf` failed even the plain blind read
+of page 1 found that its copy ID, `1E9D88D929`, can never be read blind, at any
+tint. Turned half round, its pattern reads as another valid ID, `0B17D4F95A`,
+exactly as strongly; the reader always reads the half-turned picture as a check
+on orientation, and with two equally strong answers it gives none. The same
+happens when another alignment of the upright tile passes the CRC. Of 300,000
+random IDs, 1,022 (0.34%, about 1 in 294) have such a twin. With the register
+they read normally, since only one of the two was issued.
+
+From this change on, the app does not issue such IDs: `newCopyId()` draws again
+when `blindTwins()` (in `src/watermark-core.js`) finds a twin. Copies issued
+earlier may carry one; for them a blind read gives no answer, never a wrong
+one, and the register reads them. The misses in the tables above include such
+IDs where they were drawn: the benchmark draws IDs at random.
 
 ## 4. Other ways of reading
 

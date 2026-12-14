@@ -1,0 +1,5595 @@
+{
+ "dpi": 200,
+ "pages": [
+  "interrogatories.pdf#1",
+  "dense-exhibit.pdf#1",
+  "letter.pdf#1",
+  "financial-tables.pdf#1",
+  "contract.pdf#1",
+  "scanned.pdf#1"
+ ],
+ "attacks": [
+  "png-200dpi",
+  "screenshot-110dpi",
+  "screenshot-72dpi",
+  "jpeg-q90-150dpi",
+  "jpeg-q75-150dpi",
+  "jpeg-q60-150dpi",
+  "jpeg-q50-150dpi",
+  "jpeg-q40-150dpi",
+  "jpeg-q75-100dpi",
+  "crop-top-third",
+  "crop-4x3in",
+  "crop-3x2in",
+  "crop-2.5x1.5in",
+  "grayscale-150dpi",
+  "grayscale-jpeg-q75",
+  "rotate-90",
+  "rotate-180",
+  "skew-1.5deg",
+  "skew-3deg-jpeg75",
+  "print-scan-sim"
+ ],
+ "visibility_ciede2000": {
+  "interrogatories-p1|vector": {
+   "changed_fraction": 0.3522,
+   "mean": 1.063,
+   "p99": 1.099,
+   "max": 29.115
+  },
+  "dense-exhibit-p1|vector": {
+   "changed_fraction": 0.3541,
+   "mean": 1.044,
+   "p99": 1.144,
+   "max": 1.366
+  },
+  "letter-p1|vector": {
+   "changed_fraction": 0.3524,
+   "mean": 1.047,
+   "p99": 1.12,
+   "max": 1.34
+  },
+  "financial-tables-p1|vector": {
+   "changed_fraction": 0.3527,
+   "mean": 1.048,
+   "p99": 1.132,
+   "max": 1.372
+  },
+  "contract-p1|vector": {
+   "changed_fraction": 0.3536,
+   "mean": 1.032,
+   "p99": 1.138,
+   "max": 1.437
+  },
+  "scanned-p1|vector": {
+   "changed_fraction": 0.3549,
+   "mean": 1.07,
+   "p99": 1.131,
+   "max": 1.19
+  },
+  "interrogatories-p1|vector-l2": {
+   "changed_fraction": 0.3522,
+   "mean": 0.668,
+   "p99": 0.739,
+   "max": 29.115
+  },
+  "dense-exhibit-p1|vector-l2": {
+   "changed_fraction": 0.3541,
+   "mean": 0.663,
+   "p99": 0.764,
+   "max": 1.506
+  },
+  "letter-p1|vector-l2": {
+   "changed_fraction": 0.3524,
+   "mean": 0.661,
+   "p99": 0.752,
+   "max": 1.506
+  },
+  "financial-tables-p1|vector-l2": {
+   "changed_fraction": 0.3527,
+   "mean": 0.664,
+   "p99": 0.754,
+   "max": 1.411
+  },
+  "contract-p1|vector-l2": {
+   "changed_fraction": 0.3536,
+   "mean": 0.655,
+   "p99": 0.758,
+   "max": 1.291
+  },
+  "scanned-p1|vector-l2": {
+   "changed_fraction": 0.3549,
+   "mean": 0.687,
+   "p99": 0.753,
+   "max": 0.834
+  }
+ },
+ "robustness": {
+  "vector|blind": {
+   "png-200dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 29.47,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 764
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 29.38,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 700
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 29.35,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 814
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 29.36,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 851
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 29.4,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 787
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 29.48,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 834
+    }
+   },
+   "screenshot-110dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 24.01,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 785
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 12.96,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 785
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 20.05,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 803
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 19.17,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 877
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 19.31,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 773
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 29.48,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 828
+    }
+   },
+   "screenshot-72dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 22.28,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 454
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 11.65,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 476
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 17.71,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 488
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 15.08,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 540
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 17.85,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 496
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 28.5,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 549
+    }
+   },
+   "jpeg-q90-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 26.35,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 891
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 18.97,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 796
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 23.93,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 773
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 23.84,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 855
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 24.38,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 898
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 28.56,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 766
+    }
+   },
+   "jpeg-q75-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 21.78,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 780
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 14.88,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 868
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 20.06,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 751
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 17.26,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 810
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 20.89,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 896
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 10.31,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.056396484375,
+     "ms": 2208
+    }
+   },
+   "jpeg-q60-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 11.33,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 818
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 5.53,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1814
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 7.68,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1839
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 6.33,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1427
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 5.92,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1848
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 15.97,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 760
+    }
+   },
+   "jpeg-q50-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 5.54,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2264
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2167
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 4.1,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2728
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2503
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 3032
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 8.92,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1914
+    }
+   },
+   "jpeg-q40-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 9.5,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1829
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 3.1,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2567
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 6.35,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2705
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2203
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 3155
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 3.61,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2279
+    }
+   },
+   "jpeg-q75-100dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 9.82,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 585
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 6.23,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1217
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 8.13,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 671
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 6.6,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1095
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 8.3,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 817
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 11.33,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 623
+    }
+   },
+   "crop-top-third": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 9.04,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 353
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 6.65,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 815
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 8.92,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 359
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 8.19,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 331
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 8.0,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 962
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 9.13,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 364
+    }
+   },
+   "crop-4x3in": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 2.89,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 352
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 706
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 2.76,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 403
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 2.66,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 307
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 2.66,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 348
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 3.02,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 337
+    }
+   },
+   "crop-3x2in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 413
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 465
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 389
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 368
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 422
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 584
+    }
+   },
+   "crop-2.5x1.5in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 230
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 289
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 306
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 235
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 292
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 392
+    }
+   },
+   "grayscale-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 8.4,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1644
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2364
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 4.98,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2925
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 1997
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 3134
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 8.83,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1761
+    }
+   },
+   "grayscale-jpeg-q75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 6.61,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2216
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2308
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 4.81,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2820
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2250
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 3116
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 9.03,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1803
+    }
+   },
+   "rotate-90": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 24.88,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1298
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 13.83,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1563
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 21.09,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1773
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 20.0,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1085
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 20.11,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1557
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 29.49,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1534
+    }
+   },
+   "rotate-180": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 24.72,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 799
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 14.11,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 874
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 21.27,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 806
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 20.52,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 798
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 20.41,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 845
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 29.49,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 802
+    }
+   },
+   "skew-1.5deg": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 6.07,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1705
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 4.51,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1316
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 5.53,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1867
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 5.02,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1481
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 3.79,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1716
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 5.93,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1869
+    }
+   },
+   "skew-3deg-jpeg75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 22.2,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.083740234375,
+     "ms": 3488
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 14.22,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.083740234375,
+     "ms": 3555
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 18.71,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.083740234375,
+     "ms": 3708
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 15.54,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.093994140625,
+     "ms": 3711
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 16.51,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.083740234375,
+     "ms": 4918
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 23.26,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.083740234375,
+     "ms": 3702
+    }
+   },
+   "print-scan-sim": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 22.59,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 696
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 21.91,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 798
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 19.68,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 883
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 20.29,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 786
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 22.43,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 783
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 22.09,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 782
+    }
+   }
+  },
+  "vector|ledger": {
+   "png-200dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 29.47,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2230
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 29.38,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1995
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 29.35,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2216
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 29.36,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1995
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 29.4,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2240
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 29.48,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2102
+    }
+   },
+   "screenshot-110dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 24.01,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2319
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 12.96,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2262
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 20.05,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2152
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 19.17,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2102
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 19.31,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2167
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 29.48,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2175
+    }
+   },
+   "screenshot-72dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 22.28,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1658
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 11.65,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1400
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 17.71,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1531
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 15.08,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1299
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 17.85,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1575
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 28.5,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1452
+    }
+   },
+   "jpeg-q90-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 26.35,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2021
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 18.97,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2015
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 23.93,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2025
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 23.84,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2068
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 24.38,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2172
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 28.56,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2143
+    }
+   },
+   "jpeg-q75-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 21.78,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1978
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 14.88,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1979
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 20.06,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2014
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 17.26,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1832
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 20.89,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2175
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 24.76,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1965
+    }
+   },
+   "jpeg-q60-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 11.33,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2397
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 5.53,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2310
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 7.68,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2290
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 6.33,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2077
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 5.92,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2701
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 15.97,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2299
+    }
+   },
+   "jpeg-q50-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 5.54,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2712
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 2.35,
+     "feature": "luma",
+     "distance": 5,
+     "layout": "pairs",
+     "bound": 1.1204974725842476e-05,
+     "ms": 2755
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 4.1,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3150
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 3215
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 3851
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 8.92,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2819
+    }
+   },
+   "jpeg-q40-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 9.5,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3018
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 3.07,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3252
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 6.35,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3377
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 5.77,
+     "feature": "luma",
+     "distance": 7,
+     "layout": "pairs",
+     "bound": 0.0005378387868404388,
+     "ms": 2946
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 4.31,
+     "feature": "luma",
+     "distance": 2,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3494
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 3.61,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2774
+    }
+   },
+   "jpeg-q75-100dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 9.82,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1813
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 6.23,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1571
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 8.13,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1638
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 6.6,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1793
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 8.3,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1795
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 11.33,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1639
+    }
+   },
+   "crop-top-third": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 9.04,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1207
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 6.65,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1311
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 8.92,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1181
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 8.19,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1066
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 8.0,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1454
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 9.13,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1150
+    }
+   },
+   "crop-4x3in": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 2.89,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 863
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 2.39,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 917
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 2.76,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 848
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 2.66,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 800
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 2.66,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 863
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 3.02,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 810
+    }
+   },
+   "crop-3x2in": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 1.08,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 586
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 0.97,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 603
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 1.02,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 613
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 1.01,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 527
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 0.98,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 805
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 1.1,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 573
+    }
+   },
+   "crop-2.5x1.5in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 1274
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 1272
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 1192
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 1293
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 1086
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 1879
+    }
+   },
+   "grayscale-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 8.4,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3030
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 2.7,
+     "feature": "luma",
+     "distance": 4,
+     "layout": "pairs",
+     "bound": 6.722984835505486e-05,
+     "ms": 2824
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 4.98,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3164
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2686
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 2.84,
+     "feature": "luma",
+     "distance": 3,
+     "layout": "pairs",
+     "bound": 1.6807462088763714e-05,
+     "ms": 3944
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 8.83,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2932
+    }
+   },
+   "grayscale-jpeg-q75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 6.61,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2760
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2769
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 4.81,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3707
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2615
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 2.65,
+     "feature": "luma",
+     "distance": 4,
+     "layout": "pairs",
+     "bound": 0.00016807462088763714,
+     "ms": 3479
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 9.03,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2903
+    }
+   },
+   "rotate-90": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 24.88,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1914
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 13.83,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1779
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 21.09,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2444
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 20.0,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1905
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 20.11,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2198
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 29.49,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1937
+    }
+   },
+   "rotate-180": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 24.72,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2164
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 14.11,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2104
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 21.27,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2364
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 20.52,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1864
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 20.41,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2263
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 29.49,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2200
+    }
+   },
+   "skew-1.5deg": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 6.07,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2209
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 4.51,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2238
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 5.53,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2262
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 5.02,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1857
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 3.79,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2307
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 5.93,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2412
+    }
+   },
+   "skew-3deg-jpeg75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 22.2,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 4822
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 14.22,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 4494
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 18.71,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 4565
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 15.54,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 4905
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 16.51,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 5805
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 23.26,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 4688
+    }
+   },
+   "print-scan-sim": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 22.59,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2059
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 21.91,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1919
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 19.68,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2054
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 20.29,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1889
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 22.43,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2040
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 22.09,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1951
+    }
+   }
+  },
+  "vector-l2|blind": {
+   "png-200dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 14.72,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 797
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 14.68,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 826
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 14.66,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 780
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 14.65,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 780
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 14.66,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 894
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 15.28,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 971
+    }
+   },
+   "screenshot-110dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 13.57,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 795
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 9.76,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 697
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 12.33,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 759
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 11.74,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 833
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 11.88,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 834
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 14.75,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 870
+    }
+   },
+   "screenshot-72dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 13.16,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 497
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 9.03,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 541
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 11.5,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 489
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 10.1,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 426
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 11.29,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 481
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 14.58,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 530
+    }
+   },
+   "jpeg-q90-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 21.25,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 758
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 9.29,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 716
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 18.15,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 825
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 18.63,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 822
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 15.68,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 839
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 27.2,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 715
+    }
+   },
+   "jpeg-q75-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 17.61,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 660
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 8.42,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 770
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 13.83,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 825
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 14.41,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 852
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 12.75,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 759
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 22.44,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1003
+    }
+   },
+   "jpeg-q60-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 9.17,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 734
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 5.03,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1815
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 6.77,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1854
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 5.67,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1461
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 5.01,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1896
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 11.53,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 991
+    }
+   },
+   "jpeg-q50-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 7.16,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2449
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2288
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 5.47,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2790
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2385
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 3503
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 22.03,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1983
+    }
+   },
+   "jpeg-q40-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 10.26,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1784
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 3.4,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2307
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 7.0,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2808
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2654
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 3631
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 22.5,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1811
+    }
+   },
+   "jpeg-q75-100dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 8.13,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 682
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 5.1,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1193
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 6.95,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1200
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 5.85,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1163
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 6.23,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1409
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 9.81,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 709
+    }
+   },
+   "crop-top-third": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 4.56,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.02734375,
+     "ms": 666
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 3.91,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.02734375,
+     "ms": 692
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 4.52,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.0299072265625,
+     "ms": 833
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 4.29,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 763
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 4.23,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.02734375,
+     "ms": 874
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 4.61,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.02734375,
+     "ms": 886
+    }
+   },
+   "crop-4x3in": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 4.47,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.06494140625,
+     "ms": 486
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 739
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 3.53,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.0615234375,
+     "ms": 626
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 645
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 832
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 4.52,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.06494140625,
+     "ms": 650
+    }
+   },
+   "crop-3x2in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 349
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 372
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 359
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 286
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 423
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 462
+    }
+   },
+   "crop-2.5x1.5in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 255
+    },
+    "dense-exhibit-p1": {
+     "outcome": "WRONG",
+     "got": "477AB5AA46",
+     "method": "blind",
+     "snr": 2.81,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.046142578125,
+     "ms": 189
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 223
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 214
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 296
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 357
+    }
+   },
+   "grayscale-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 15.73,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1471
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 3.83,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2495
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 10.09,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1821
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2484
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 3374
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 21.83,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1813
+    }
+   },
+   "grayscale-jpeg-q75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 12.03,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1883
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 3.64,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 2665
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 8.16,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1975
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 2607
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 4162
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 21.39,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1920
+    }
+   },
+   "rotate-90": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 13.73,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.02734375,
+     "ms": 1483
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 10.09,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.02734375,
+     "ms": 1391
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 12.7,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.02734375,
+     "ms": 1470
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 12.09,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03759765625,
+     "ms": 1540
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 12.17,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.02734375,
+     "ms": 1650
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 14.88,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.02734375,
+     "ms": 1601
+    }
+   },
+   "rotate-180": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 13.67,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 783
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 10.26,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 687
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 12.69,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 788
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 12.36,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 904
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 12.17,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 1144
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 14.9,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 845
+    }
+   },
+   "skew-1.5deg": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 4.71,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.0264892578125,
+     "ms": 1507
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 3.77,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.0145263671875,
+     "ms": 1271
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 4.39,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.013671875,
+     "ms": 1084
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 3.86,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.03076171875,
+     "ms": 1496
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 2.73,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.011962890625,
+     "ms": 1561
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 5.2,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.02734375,
+     "ms": 1409
+    }
+   },
+   "skew-3deg-jpeg75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 16.2,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.083740234375,
+     "ms": 3714
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 6.83,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.083740234375,
+     "ms": 3637
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 11.86,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.083740234375,
+     "ms": 3585
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 10.86,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.093994140625,
+     "ms": 3721
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 11.24,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.073486328125,
+     "ms": 4869
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 20.9,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.083740234375,
+     "ms": 3661
+    }
+   },
+   "print-scan-sim": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "blind",
+     "snr": 14.67,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 767
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "blind",
+     "snr": 10.57,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 799
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "blind",
+     "snr": 12.65,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 790
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "blind",
+     "snr": 13.78,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 908
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "blind",
+     "snr": 13.56,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 849
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "blind",
+     "snr": 14.22,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.018798828125,
+     "ms": 781
+    }
+   }
+  },
+  "vector-l2|ledger": {
+   "png-200dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 14.72,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1898
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 14.68,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1927
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 14.66,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1952
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 14.65,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1929
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 14.66,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2187
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 15.28,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2303
+    }
+   },
+   "screenshot-110dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 13.57,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1987
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 9.76,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1863
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 12.33,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1755
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 11.74,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2002
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 11.88,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2003
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 14.75,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2068
+    }
+   },
+   "screenshot-72dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 13.16,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1219
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 9.03,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1157
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 11.5,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1325
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 10.1,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1311
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 11.29,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1531
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 14.58,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1634
+    }
+   },
+   "jpeg-q90-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 21.25,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2116
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 9.29,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1659
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 18.15,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2025
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 18.63,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2112
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 15.68,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2646
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 27.2,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2140
+    }
+   },
+   "jpeg-q75-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 17.61,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1947
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 8.42,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2000
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 13.83,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1897
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 14.41,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2006
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 12.75,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2383
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 22.44,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2331
+    }
+   },
+   "jpeg-q60-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 9.17,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2284
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 5.03,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2263
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 6.77,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2478
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 5.67,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2110
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 5.01,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2482
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 11.53,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2615
+    }
+   },
+   "jpeg-q50-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 7.16,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3005
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 2.74,
+     "feature": "luma",
+     "distance": 4,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3112
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 5.47,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3440
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 3635
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 3.32,
+     "feature": "luma",
+     "distance": 2,
+     "layout": "pairs",
+     "bound": 2.2409949451684952e-05,
+     "ms": 3541
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 22.03,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3638
+    }
+   },
+   "jpeg-q40-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 10.26,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3078
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 3.4,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2935
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 7.0,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3399
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 6.19,
+     "feature": "luma",
+     "distance": 8,
+     "layout": "pairs",
+     "bound": 0.00022409949451684952,
+     "ms": 3575
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 5.0,
+     "feature": "luma",
+     "distance": 1,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3902
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 22.5,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3466
+    }
+   },
+   "jpeg-q75-100dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 8.13,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1747
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 5.1,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1585
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 6.95,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1760
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 5.85,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1542
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 6.23,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2309
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 9.81,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1856
+    }
+   },
+   "crop-top-third": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 4.56,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1140
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 3.91,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1092
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 4.52,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1279
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 4.29,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1168
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 4.23,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1431
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 4.61,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 985
+    }
+   },
+   "crop-4x3in": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 1.45,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 723
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 1.22,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 626
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 1.39,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 606
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 1.34,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 876
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 1.34,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 801
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 1.51,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 789
+    }
+   },
+   "crop-3x2in": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 0.54,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 298
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 0.49,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 337
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 0.51,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 328
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 0.51,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 683
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 0.49,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 518
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 0.55,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 0.00017927959561347961,
+     "ms": 342
+    }
+   },
+   "crop-2.5x1.5in": {
+    "interrogatories-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 888
+    },
+    "dense-exhibit-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 889
+    },
+    "letter-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 908
+    },
+    "financial-tables-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 1029
+    },
+    "contract-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 1086
+    },
+    "scanned-p1": {
+     "outcome": "not read",
+     "got": null,
+     "method": null,
+     "snr": null,
+     "feature": null,
+     "distance": null,
+     "layout": null,
+     "bound": null,
+     "ms": 1482
+    }
+   },
+   "grayscale-150dpi": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 15.73,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3094
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 3.83,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2879
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 10.09,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3668
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 6.88,
+     "feature": "luma",
+     "distance": 1,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3025
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 6.44,
+     "feature": "luma",
+     "distance": 1,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 4394
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 21.83,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3059
+    }
+   },
+   "grayscale-jpeg-q75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 12.03,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3094
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 3.64,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2991
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 8.16,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3288
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 6.66,
+     "feature": "luma",
+     "distance": 5,
+     "layout": "pairs",
+     "bound": 7.843482308089733e-05,
+     "ms": 3292
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 5.39,
+     "feature": "luma",
+     "distance": 2,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 4371
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 21.39,
+     "feature": "luma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 3304
+    }
+   },
+   "rotate-90": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 13.73,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1904
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 10.09,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1774
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 12.7,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2002
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 12.09,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2062
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 12.17,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1751
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 14.88,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1815
+    }
+   },
+   "rotate-180": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 13.67,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1871
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 10.26,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1794
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 12.69,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1983
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 12.36,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2055
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 12.17,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2140
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 14.9,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1975
+    }
+   },
+   "skew-1.5deg": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 4.71,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1810
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 3.77,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1447
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 4.39,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1547
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 3.86,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1841
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 2.73,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1515
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 5.2,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2042
+    }
+   },
+   "skew-3deg-jpeg75": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 16.2,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 4568
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 6.83,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 4610
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 11.86,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 4763
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 10.86,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 5476
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 11.24,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 6547
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 20.9,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 5195
+    }
+   },
+   "print-scan-sim": {
+    "interrogatories-p1": {
+     "outcome": "read",
+     "got": "07E6CC4009",
+     "method": "ledger",
+     "snr": 14.67,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2105
+    },
+    "dense-exhibit-p1": {
+     "outcome": "read",
+     "got": "9E6A9A20F3",
+     "method": "ledger",
+     "snr": 10.57,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 1896
+    },
+    "letter-p1": {
+     "outcome": "read",
+     "got": "A12BBE45CC",
+     "method": "ledger",
+     "snr": 12.65,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2028
+    },
+    "financial-tables-p1": {
+     "outcome": "read",
+     "got": "40BBF153A2",
+     "method": "ledger",
+     "snr": 13.78,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2035
+    },
+    "contract-p1": {
+     "outcome": "read",
+     "got": "B68A53CEF1",
+     "method": "ledger",
+     "snr": 13.56,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2294
+    },
+    "scanned-p1": {
+     "outcome": "read",
+     "got": "C7F60DCEDB",
+     "method": "ledger",
+     "snr": 14.22,
+     "feature": "chroma",
+     "distance": 0,
+     "layout": "pairs",
+     "bound": 5.602487362921238e-06,
+     "ms": 2162
+    }
+   }
+  }
+ },
+ "false_positives": {
+  "trials": 340,
+  "blind_false": 0,
+  "ledger_false": 0,
+  "details": [],
+  "unmarked_max_snr": {
+   "median": 2.479,
+   "p99": 25.372,
+   "max": 26.128
+  },
+  "marked_read_snr": {
+   "min": 0.49,
+   "p10": 3.53,
+   "median": 11.5
+  }
+ },
+ "known_grid": {
+  "interrogatories.pdf": {
+   "expected": "F0B68DF2C2",
+   "got": "F0B68DF2C2",
+   "snr": 43.6134165666279
+  },
+  "dense-exhibit.pdf": {
+   "expected": "9FC68CCBD7",
+   "got": "9FC68CCBD7",
+   "snr": 23.672754191549217
+  }
+ },
+ "detect_ms": {
+  "median": 1814,
+  "p90": 3727,
+  "max": 5997
+ },
+ "ledger_size": 1000,
+ "marks": [
+  "vector",
+  "vector-l2"
+ ]
+}
