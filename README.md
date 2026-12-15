@@ -35,7 +35,7 @@ Earlier versions offered three modes, including encryption to recipients' certif
 The AgentPoison Bench (`bench/`) drives the built app over twelve synthetic legal documents, exactly as a user would, then measures the copies with eight independent PDF tools, OCR and pyHanko. The full tables are in [`docs/benchmark-results.md`](docs/benchmark-results.md). In short:
 
 - Copies keep the text: every extractor recovers what it recovered from the original. Seven of the eight extractors also return the notice and copy ID. pymupdf4llm, a converter built to feed PDFs to language models, drops invisible text, so the notice doesn't reach pipelines that use it.
-- Copies differ from the original only by the faint copy-ID tint: 46–47 dB PSNR in PDFium on every page. Tags and structure are kept.
+- Copies differ from the original only by the faint copy-ID tint, 2–3 levels below white: 44.6–45.3 dB PSNR in PDFium on the twelve test documents, and a mean ΔE00 of 0.66–0.69 on the tinted pixels. Tags and structure are kept.
 - The copy ID was read from every copy, from the PDF and from page 1 alone, and never from an unmarked original. With the register, page images were read in 110 of 120 degraded versions (0.3: 100), with no wrong ID and no false match in 340 reads of unmarked pages. Heavy JPEG compression, crops under about 3 × 2 inches and greyscale still defeat it some of the time. The bench has caught the detector returning wrong IDs during development (a turned page, a destroyed mark, a tile layout the app does not write); each was fixed and is described in [`docs/error-rates.md`](docs/error-rates.md) and the results.
 - About 4 seconds per document, almost all of it the checks. No request left the machine.
 

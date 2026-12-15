@@ -86,7 +86,8 @@ one more reason the cells layout is not shipped.
 ## 3. Reading from the page pattern: misses
 
 Page 1 of six fixtures (sparse, dense, coloured, tabular, contract, scanned),
-rendered at 200 dpi by PDFium with the app's vector mark, then degraded. Each
+rendered at 200 dpi by PDFium with the 0.4 app's vector mark (levels 1, 1, 3;
+the 0.5 tint is compared below), then degraded. Each
 cell is correct reads out of 6. The register holds the true ID among 1,000.
 
 | Condition | 0.3 blind | 0.3 register | 0.4 blind | **0.4 register** |
@@ -129,7 +130,7 @@ else:
 
 | | Blind | Register | Wrong IDs | Mean ΔE00 |
 |---|---|---|---|---|
-| Shipped mark (pairs, levels 1, 1, 3) | 96/120 | 110/120 | 0 | 1.03–1.07 |
+| 0.4 mark (pairs, levels 1, 1, 3) | 96/120 | 110/120 | 0 | 1.03–1.07 |
 | Cells, levels 1, 1, 3 | 73/120 | 90/120 | 5 | 1.03–1.07 |
 | Cells, levels 2, 2, 3 | 73/120 | 94/120 | 0 | 0.66–0.69 |
 
@@ -139,22 +140,24 @@ the shipped mark's. ΔE00 weighs colour more than lightness.
 
 In the app's own checks (page 1 read blind after re-encoding, pdf.js at 100 dpi):
 
-| Fixture | pairs (shipped) | cells, 1, 1, 3 | cells, 2, 2, 3 |
+| Fixture | pairs, 1, 1, 3 (0.4) | cells, 1, 1, 3 | cells, 2, 2, 3 |
 |---|---|---|---|
 | interrogatories | all pass | JPEG 75 and greyscale fail | half-size screenshot fails |
 | accessible-pdfua | all pass | **read-back from the pages fails** (would block the download); blind page 1, JPEG 75, half-size and greyscale fail | half-size screenshot fails |
 | letter | all pass | not run | all pass |
 
-### The pairs layout at levels 2, 2, 3 (tested, not shipped)
+### The pairs layout at levels 2, 2, 3 (shipped from 0.5)
 
 Measured on 14 December 2026: two runs of the bench above with the shipped mark
 and pairs at levels 2, 2, 3, the two given the same copy ID on each page so that
 differences between IDs do not enter the comparison
 (`bench/results/watermark-tint-a.json`, `-b.json`; compare with
-`python3 bench/watermark/compare_tint.py watermark-tint-a.json watermark-tint-b.json`).
+`python3 bench/watermark/compare_tint.py watermark-tint-a.json watermark-tint-b.json`; in those files `vector` is the 1, 1, 3 mark and `vector-l2` the 2, 2, 3 one).
+The app writes 2, 2, 3 from version 0.5. Copies made by 0.3 and 0.4 keep the
+old tint; the reader reads both.
 Twelve reads per condition per mark:
 
-| Condition | Shipped, blind | 2, 2, 3, blind | Shipped, register | 2, 2, 3, register |
+| Condition | 1, 1, 3 (0.4), blind | 2, 2, 3 (0.5), blind | 1, 1, 3 (0.4), register | 2, 2, 3 (0.5), register |
 |---|---|---|---|---|
 | PNG, screenshots, JPEG 90/75/60, top-third crop, rotations, skews, print-scan | 12/12 each | 12/12 each | 12/12 each | 12/12 each |
 | JPEG quality 50 | 6/12 | 6/12 | 8/12 | 10/12 |
@@ -182,9 +185,10 @@ show it as "possible copy … or a false reading". One case does not show whethe
 In the app (three runs of the 12 fixtures each, the same machine): "points to
 review" on 6 of 36 copies against 10 of 36 with the shipped tint; the greyscale
 check passed 31 of 36 against 27; the screen-size check 32 of 36 for both.
-Pages compared with the original: PSNR 45.0 dB minimum against 46.9, because
-the change in brightness is larger, though the perceptual difference (ΔE00) is
-smaller. Not measured: physical printing, where the lightest tints may be
+Pages compared with the original: PSNR 45.0 dB minimum against 46.9 in the
+app's check (pdf.js); in PDFium at 100 dpi, every page of the 12 fixtures,
+44.6–45.3 dB against 46.2–47.2. PSNR falls because the change in brightness is
+larger, though the perceptual difference (ΔE00) is smaller. Not measured: physical printing, where the lightest tints may be
 dropped or dithered differently.
 
 ### Copy IDs that cannot be read blind

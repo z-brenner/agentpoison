@@ -11,7 +11,7 @@ import { buildTraceReport, traceReportHtml, fmtBound } from './trace-report.js';
 import { zip } from './zip.js';
 import { splitRecipients, nameFor } from './batch.js';
 
-const APP_VERSION = '0.4.0';
+const APP_VERSION = '0.5.0';
 const $ = (id) => document.getElementById(id);
 const firm = $('firm');
 const recipient = $('recipient');
