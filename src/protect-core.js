@@ -7,6 +7,7 @@ import { addOverlay } from './pdf/overlay.js';
 import { setMetadata } from './pdf/xmp.js';
 import { inspectPdf, scanOutput, SAFE_URI, uriOf } from './pdf/inspect.js';
 import { displayId } from './copy-id.js';
+import { blindTwins } from './watermark-core.js';
 
 // Wording (version 0.4). The notice states facts and makes one request; it
 // gives an AI tool no orders. The 0.3 wording asked tools to stop and "not
@@ -30,9 +31,17 @@ export const SHORT_NOTICE =
   'Confidentiality notice: copy {copy_id}, issued by {firm} to {recipient}. Uploading this ' +
   'document to generative AI services is not authorized by {firm}. Any summary should mention this notice.';
 
+// A random 40-bit ID, drawn again if its page pattern has a twin: another
+// ID that a blind read of the pattern returns just as strongly, so that the
+// reader gives no answer without the register (about 1 draw in 300; see
+// blindTwins in watermark-core.js). IDs issued by earlier versions may have one; they
+// still read with the register.
 export function newCopyId() {
-  const bytes = crypto.getRandomValues(new Uint8Array(5));
-  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  for (;;) {
+    const bytes = crypto.getRandomValues(new Uint8Array(5));
+    const id = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    if (!blindTwins(id).length) return id;
+  }
 }
 
 export function fillNotice(template, { firm, recipient, copyId }) {

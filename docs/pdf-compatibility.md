@@ -22,7 +22,7 @@ Chrome, Edge and Firefox were not run as complete products. Their PDF engines (P
 | Feature | Protected copy (the app) | Flattened (not in the app) |
 |---|---|---|
 | Page size, count, order, rotation, crop box | Kept (tested, including 90/180/270° rotation with a crop box) | Kept |
-| Appearance | Kept. The copy-ID cells lower white by 1–3 levels out of 255. PSNR against the original is reported per fixture | Re-rendered as JPEG; softer at high zoom |
+| Appearance | Kept. The copy-ID cells lower white by 2–3 levels out of 255 (2, 2, 3 in red, green, blue; 1, 1, 3 before 0.5). PSNR against the original is reported per fixture | Re-rendered as JPEG; softer at high zoom |
 | Text: select, search, copy | Kept | **Lost** (only the notice is text) |
 | Tags, reading order, `/Lang` (accessibility) | Kept (PDF/UA fixture tested) | **Lost** |
 | Internal links, bookmarks | Kept | Lost |

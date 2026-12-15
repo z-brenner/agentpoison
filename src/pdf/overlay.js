@@ -25,11 +25,14 @@ import { CELL_PT, tilePattern } from '../watermark-core.js';
 import { printable, wrap } from './text.js';
 
 // Levels removed from white paper, per channel. Whole levels round cleanly in
-// 8-bit renderers (255 -> 254, 254, 252) and give both a colour and a
-// brightness signal, like the image watermark's v2 tint. Blue 3 rather than 2
-// after the benchmark: the colour signal had been a third weaker than the
-// image watermark's, with visibility to spare (docs/benchmark-results.md).
-export const VECTOR_TINT = { r: 1, g: 1, b: 3 };
+// 8-bit renderers (255 -> 253, 253, 252) and give both a colour signal (blue
+// against red and green) and a brightness signal. 2, 2, 3 since version 0.5;
+// 0.3 and 0.4 used 1, 1, 3. The more neutral grey has the lower perceptual
+// difference (mean CIEDE2000 0.66-0.69 against 1.03-1.07) and twice the
+// brightness signal, so greyscale and heavy JPEG read better with the
+// register; the colour signal is half, so blind reads of small colour crops
+// read worse (docs/error-rates.md, section 3). The reader reads both.
+export const VECTOR_TINT = { r: 2, g: 2, b: 3 };
 // 'pairs' (3.5 x 2 in tile). The shorter 'cells' tile (2 x 1.75 in) is
 // neither written nor read by default; it is kept for the benchmark, where it
 // read worse than 'pairs' and its blind readings returned wrong IDs

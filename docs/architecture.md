@@ -73,7 +73,7 @@ A batch runs this flow once per file and recipient: recipients are separated by 
 
 ## Reading a copy ID
 
-The ID is 40 random bits plus a 16-bit CRC, written as a repeating grid of faint quarter-inch cells (`src/watermark-core.js`). In text (the notice) it is written with a check character, `7F3A9C21E0-5`. A text reading whose check character does not match is reported as garbled and never matched. The reader tries, in order: the notice text, the document metadata, then the pattern in the page pictures.
+The ID is 40 random bits plus a 16-bit CRC, written as a repeating grid of faint quarter-inch cells (`src/watermark-core.js`). An ID is drawn again if another alignment or the half turn of its pattern also passes the CRC (`blindTwins`), since a blind read could not tell the two apart; about 1 random ID in 300 is redrawn. In text (the notice) it is written with a check character, `7F3A9C21E0-5`. A text reading whose check character does not match is reported as garbled and never matched. The reader tries, in order: the notice text, the document metadata, then the pattern in the page pictures.
 
 Two tile layouts exist. "pairs" (3.5 × 2 in, each bit a pair of cells, one darker) is what the app writes. "cells" (2 × 1.75 in, each bit one cell) was tested for 0.4 and is neither written nor searched by default: it was weaker, and searching a layout no copy uses only adds chances for a false match (`docs/error-rates.md`). The reader searches `READ_LAYOUTS` (`['pairs']`); the bench passes `layouts` to test cells.
 

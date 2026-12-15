@@ -17,6 +17,7 @@ import {
   registerTail,
   MIN_SNR,
   LEDGER_MAX_BOUND,
+  blindTwins,
 } from '../src/watermark-core.js';
 
 // A synthetic letter page at `dpi`: off-white paper with dark "text" bars.
@@ -276,4 +277,30 @@ test('only the layouts the app writes are searched unless asked, and the bound c
   assert.equal(reg?.id, 'C0FFEE1234');
   assert.equal(reg.trials, 2 * MAX_SEARCH_TRIALS);
   assert.throws(() => detectRGBA(img, { layouts: ['nonsense'] }), /unknown layout/);
+});
+
+test('an ID with a blind twin reads only with the register, and the twin is the half-turned reading', () => {
+  // 1E9D88D929's pattern, turned half round, is 0B17D4F95A's (found in the 0.4 app benchmark).
+  assert.deepEqual(blindTwins('1E9D88D929'), ['0B17D4F95A']);
+  assert.deepEqual(blindTwins('0B17D4F95A'), ['1E9D88D929']);
+  const img = page(150, 7);
+  embedRGBA(img, '1E9D88D929', 150 / 72);
+  assert.equal(detectRGBA(clone(img), { rotations: false }), null);
+  assert.equal(detectRGBA(clone(img), { rotations: false, knownIds: ['1E9D88D929', '0123456789'] })?.id, '1E9D88D929');
+});
+
+test('blindTwins agrees with the reader on random IDs', () => {
+  // Every ID without twins in a sample reads blind; the rate of IDs with twins is about 1 in 300.
+  let twins = 0;
+  for (let i = 0; i < 20000; i++) {
+    const id = (i * 2654435761 >>> 0).toString(16).padStart(8, '0').toUpperCase() + 'A5';
+    if (blindTwins(id).length) twins++;
+  }
+  assert.ok(twins > 20 && twins < 150, `${twins} of 20000`);
+  for (const id of ['0123456789', 'ABCDEF0123', 'C362934333']) {
+    assert.deepEqual(blindTwins(id), []);
+    const img = page(150, 3);
+    embedRGBA(img, id, 150 / 72);
+    assert.equal(detectRGBA(img, { rotations: false })?.id, id);
+  }
 });

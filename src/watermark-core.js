@@ -150,6 +150,40 @@ export function bitsToId(bits) {
   return Array.from(bytes.subarray(0, 5), (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
+/**
+ * IDs that a blind read of copyId's pattern could return just as strongly.
+ * A blind read decodes every alignment of the tile (56 of them) and always
+ * also reads the half-turned picture, as a check on orientation. If another
+ * alignment, upright or half-turned, also passes the CRC, the two readings
+ * are equally strong and the reader gives no answer (see pick()): that ID
+ * can be read only with the register. About 1 random ID in 300 is like this
+ * in the pairs layout. In pairs a half turn reverses rows and pairs and swaps
+ * each pair's cells, which inverts the bit; in cells it does not invert.
+ * @returns {string[]} the twins, empty for an ID that reads blind unambiguously
+ */
+export function blindTwins(copyId, layoutName = 'pairs') {
+  const L = LAYOUTS[layoutName];
+  const R = L.rows;
+  const C = L.cols;
+  const bits = idToBits(copyId);
+  const tile = Uint8Array.from({ length: BITS }, (_, p) => bits[BIT_AT[p]]);
+  const flip = L.unit === 2 ? 1 : 0;
+  const half = Uint8Array.from({ length: BITS }, (_, p) => flip ^ tile[(R - 1 - Math.floor(p / C)) * C + (C - 1 - (p % C))]);
+  const out = new Uint8Array(BITS);
+  const twins = new Set();
+  for (const pic of [tile, half]) {
+    for (let b = 0; b < R; b++) {
+      for (let a = 0; a < C; a++) {
+        // the mapping collect() uses for alignment (b, a)
+        for (let r = 0; r < R; r++) for (let u = 0; u < C; u++) out[BIT_AT[((r + b) % R) * C + ((u + a) % C)]] = pic[r * C + u];
+        const id = bitsToId(out);
+        if (id && id !== copyId.toUpperCase()) twins.add(id);
+      }
+    }
+  }
+  return [...twins];
+}
+
 // Position within a cell (0..1) to strength (0..1): full in the middle,
 // fading out over the outer fifth on each side, so cells have no edges.
 function feather(t) {
